@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sapphire">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AETHERIA — Fantasy RPG Character Screen</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="aether-canvas" aria-hidden="true"></canvas>
+
+  <div id="app-shell" class="app-shell">
+    <!-- Top Classic JRPG Command Header -->
+    <header class="ff-window top-bar">
+      <div class="top-brand">
+        <div class="crystal-crest" aria-hidden="true">
+          <svg viewBox="0 0 36 36">
+            <defs>
+              <linearGradient id="crestGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="40%" stop-color="#87e8ff" />
+                <stop offset="100%" stop-color="#2c6fe8" />
+              </linearGradient>
+            </defs>
+            <polygon points="18,2 30,18 18,34 6,18" fill="url(#crestGrad)" stroke="#fff4cc" stroke-width="1.3" />
+            <polygon points="18,6 24,18 18,30 12,18" fill="#ffffff" opacity="0.32" />
+            <line x1="6" y1="18" x2="30" y2="18" stroke="#ffffff" stroke-width="0.9" opacity="0.55" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-kicker">AETHERIA · DAWNBREAKERS</div>
+          <h1 id="screen-title" class="brand-title">CHARACTER STATUS</h1>
+        </div>
+      </div>
+
+      <nav id="tab-nav" class="tab-nav" role="tablist" aria-label="Character Sections">
+        <!-- Rendered by app.js -->
+      </nav>
+
+      <div class="top-meta">
+        <div class="meta-controls">
+          <button id="btn-theme" class="ff-mini-btn" type="button" title="Cycle Classic Window Color">
+            <span class="theme-swatch"></span>
+            <span id="theme-label">SAPPHIRE</span>
+          </button>
+          <button id="btn-audio" class="ff-mini-btn" type="button" title="Toggle UI Sound Effects">
+            <span id="audio-icon" class="audio-dot on"></span>
+            <span id="audio-label">SFX ON</span>
+          </button>
+        </div>
+        <div class="meta-readout">
+          <div class="meta-pill">
+            <span class="meta-k">TIME</span>
+            <span id="play-time" class="meta-v tabular">42:18:09</span>
+          </div>
+          <div class="meta-pill gil-pill">
+            <span class="meta-k">GIL</span>
+            <span id="gil-count" class="meta-v tabular gold-text">48,750</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Two-Column RPG Character Interface -->
+    <div class="workspace-grid">
+      <!-- Left Party Roster Sidebar -->
+      <aside class="ff-window party-sidebar" aria-label="Active Party">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <span class="diamond-mark"></span>
+            <h2 class="panel-title">ACTIVE PARTY</h2>
+          </div>
+          <div class="party-quick-tools">
+            <button id="btn-spar" class="ff-micro-btn warn" type="button"
+                    data-help="Simulate a skirmish hit to test HP warning glows, Poison cleansing, Limit charge, and Curaga healing.">
+              SPAR
+            </button>
+            <button id="btn-rest" class="ff-micro-btn heal" type="button"
+                    data-help="Rest at the Save Crystal to fully restore party HP, MP, and cleanse afflictions.">
+              CRYSTAL REST
+            </button>
+          </div>
+        </div>
+
+        <div id="party-list" class="party-list" role="listbox" aria-label="Select Party Member">
+          <!-- Rendered by app.js -->
+        </div>
+
+        <div class="location-plate">
+          <div class="loc-row">
+            <span class="loc-label">LOCATION</span>
+            <span class="loc-val">Aetherium Spire · Upper Nave</span>
+          </div>
+          <div class="loc-row sub">
+            <span class="loc-label">CRYSTAL</span>
+            <span class="loc-val cyan-text">Save Point Active</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Character Screen Stage -->
+      <main id="main-stage" class="main-stage" aria-live="polite">
+        <!-- Active Tab View Rendered by app.js -->
+      </main>
+    </div>
+
+    <!-- Bottom Contextual Help & Keybind Ribbon -->
+    <footer class="ff-window help-bar">
+      <div class="help-message">
+        <span class="help-gem" aria-hidden="true">◆</span>
+        <span id="help-text">Select a party member or switch tabs to inspect stats, equip gear, link Crystals, and cast White Magic.</span>
+      </div>
+      <div class="keybind-hints" aria-hidden="true">
+        <span><kbd>[</kbd><kbd>]</kbd> Hero</span>
+        <span><kbd>Q</kbd><kbd>E</kbd> Tabs</span>
+        <span><kbd>R</kbd> Row</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Field Spell Target Selector Modal -->
+  <div id="cast-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cast-modal-title">
+    <div class="ff-window modal-dialog">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <span class="diamond-mark"></span>
+          <h2 id="cast-modal-title" class="panel-title">SELECT TARGET</h2>
+        </div>
+        <button id="btn-close-modal" class="ff-micro-btn" type="button">ESC · CANCEL</button>
+      </div>
+      <div id="cast-modal-body" class="cast-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast-host" class="toast-host" aria-live="status"></div>
+
+  <!-- Ordered Classic Scripts (works over both file:// and http:// with zero CORS issues) -->
+  <script src="src/audio.js"></script>
+  <script src="src/portraits.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/engine.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

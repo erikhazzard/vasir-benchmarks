@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astral Conclave — Character &amp; Armory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Uniform 1.5px stroke geometric icon sprite (icons & marks only — never illustration art) -->
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-crystal" viewBox="0 0 24 24">
+      <path d="M12 2L18.5 9L12 22L5.5 9L12 2Z" />
+      <path d="M5.5 9H18.5" />
+      <path d="M12 2V22" />
+    </symbol>
+    <symbol id="icon-job-drg" viewBox="0 0 24 24">
+      <path d="M12 2L16 8L12 11L8 8L12 2Z" />
+      <path d="M12 11V22" />
+      <path d="M6 13L12 16L18 13" />
+    </symbol>
+    <symbol id="icon-job-ast" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="7" />
+      <path d="M12 2V22" />
+      <path d="M2 12H22" />
+      <path d="M6.5 6.5L17.5 17.5" />
+      <path d="M17.5 6.5L6.5 17.5" />
+    </symbol>
+    <symbol id="icon-job-mch" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 3V6M12 18V21M3 12H6M18 12H21" />
+      <path d="M5.6 5.6L7.8 7.8M16.2 16.2L18.4 18.4M18.4 5.6L16.2 7.8M7.8 16.2L5.6 18.4" />
+    </symbol>
+    <symbol id="icon-slot-rhand" viewBox="0 0 24 24">
+      <path d="M19 3L9 13" />
+      <path d="M15 3H19V7" />
+      <path d="M6 12L12 18" />
+      <path d="M4 20L8 16" />
+    </symbol>
+    <symbol id="icon-slot-lhand" viewBox="0 0 24 24">
+      <path d="M12 3L19 6V12C19 16.5 15.8 19.8 12 21C8.2 19.8 5 16.5 5 12V6L12 3Z" />
+      <path d="M12 7V17" />
+    </symbol>
+    <symbol id="icon-slot-head" viewBox="0 0 24 24">
+      <path d="M5 14C5 9 8 5 12 5C16 5 19 9 19 14V18L15 16L12 18L9 16L5 18V14Z" />
+      <path d="M12 5V12" />
+    </symbol>
+    <symbol id="icon-slot-body" viewBox="0 0 24 24">
+      <path d="M8 4L12 6L16 4L20 8L18 12V20H6V12L4 8L8 4Z" />
+      <path d="M12 6V20" />
+    </symbol>
+    <symbol id="icon-slot-hands" viewBox="0 0 24 24">
+      <path d="M7 13V6.5C7 5.7 7.7 5 8.5 5C9.3 5 10 5.7 10 6.5V11" />
+      <path d="M10 10V5.5C10 4.7 10.7 4 11.5 4C12.3 4 13 4.7 13 5.5V10" />
+      <path d="M13 10.5V6.5C13 5.7 13.7 5 14.5 5C15.3 5 16 5.7 16 6.5V13" />
+      <path d="M7 13L5.5 15L7 20H16.5L18 13H16" />
+    </symbol>
+    <symbol id="icon-slot-acc" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="6" />
+      <path d="M9.5 6L12 3L14.5 6L12 8.5L9.5 6Z" />
+    </symbol>
+    <symbol id="icon-tier-1" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="5" />
+    </symbol>
+    <symbol id="icon-tier-2" viewBox="0 0 24 24">
+      <path d="M12 4L20 12L12 20L4 12L12 4Z" />
+    </symbol>
+    <symbol id="icon-tier-3" viewBox="0 0 24 24">
+      <path d="M12 3L19.5 18H4.5L12 3Z" />
+    </symbol>
+    <symbol id="icon-tier-4" viewBox="0 0 24 24">
+      <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+    </symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V11" />
+    </symbol>
+    <symbol id="icon-unlock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2" />
+      <path d="M8 11V7C8 4.8 9.8 3 12 3C13.8 3 15.3 4.2 15.8 5.8" />
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="6.5" />
+      <path d="M16 16L20.5 20.5" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6L18 18" />
+      <path d="M18 6L6 18" />
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 3L14.2 9.8L21 12L14.2 14.2L12 21L9.8 14.2L3 12L9.8 9.8L12 3Z" />
+    </symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" />
+      <circle cx="9" cy="10" r="1.2" />
+      <circle cx="13" cy="8" r="1.2" />
+      <circle cx="15.5" cy="12" r="1.2" />
+    </symbol>
+    <symbol id="icon-theme" viewBox="0 0 24 24">
+      <path d="M20 14.5C18.6 15.4 16.9 16 15 16C10 16 6 12 6 7C6 5.1 6.6 3.4 7.5 2C4.3 3.5 2 6.8 2 10.7C2 16.1 6.4 20.5 11.8 20.5C15.7 20.5 19 18.2 20 14.5Z" />
+    </symbol>
+    <symbol id="icon-elem-fire" viewBox="0 0 24 24">
+      <path d="M12 3C14 6.5 18 8.5 18 13.5C18 17.1 15.3 20 12 20C8.7 20 6 17.1 6 13.5C6 10.5 8 8.5 9.5 7C9.5 9.5 11 10.5 12 3Z" />
+    </symbol>
+    <symbol id="icon-elem-ice" viewBox="0 0 24 24">
+      <path d="M12 2V22M4.9 6L19.1 18M19.1 6L4.9 18" />
+    </symbol>
+    <symbol id="icon-elem-bolt" viewBox="0 0 24 24">
+      <path d="M13 2L5 13H12L11 22L19 11H12L13 2Z" />
+    </symbol>
+    <symbol id="icon-elem-wind" viewBox="0 0 24 24">
+      <path d="M4 9H16.5C18 9 19 8 19 6.5C19 5 18 4 16.5 4C15.2 4 14.2 4.8 14 6" />
+      <path d="M3 13H18.5C20 13 21 14 21 15.5C21 17 20 18 18.5 18C17.2 18 16.2 17.2 16 16" />
+      <path d="M5 17H12" />
+    </symbol>
+    <symbol id="icon-elem-earth" viewBox="0 0 24 24">
+      <path d="M3 19L9.5 7L14 14.5L17 10L21 19H3Z" />
+    </symbol>
+    <symbol id="icon-elem-water" viewBox="0 0 24 24">
+      <path d="M12 3C12 3 6 10.2 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10.2 12 3 12 3Z" />
+    </symbol>
+  </svg>
+
+  <div class="layout-shell">
+    <!-- Top Party & System Bar -->
+    <header class="party-bar ui-surface ui-surface--elevation-3">
+      <div class="party-bar__brand">
+        <span class="party-bar__emblem" aria-hidden="true">
+          <svg class="ui-icon ui-icon--lg"><use href="#icon-crystal"></use></svg>
+        </span>
+        <div>
+          <p class="party-bar__overline">Astral Conclave</p>
+          <h1 class="party-bar__heading">Character &amp; Armory</h1>
+        </div>
+      </div>
+
+      <div class="party-bar__roster" role="tablist" aria-label="Active party members" id="party-tablist">
+        <button class="party-bar__tab is-selected" type="button" role="tab" aria-selected="true" data-char-id="caelum">
+          <svg class="ui-icon"><use href="#icon-job-drg"></use></svg>
+          <span>
+            <span class="party-bar__tab-name">Caelum Vane</span>
+            <span class="party-bar__tab-meta">Lv. 64 · Dragoon</span>
+          </span>
+        </button>
+        <button class="party-bar__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-char-id="lyra">
+          <svg class="ui-icon"><use href="#icon-job-ast"></use></svg>
+          <span>
+            <span class="party-bar__tab-name">Lyra Solis</span>
+            <span class="party-bar__tab-meta">Lv. 63 · Astromancer</span>
+          </span>
+        </button>
+        <button class="party-bar__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-char-id="balthier">
+          <svg class="ui-icon"><use href="#icon-job-mch"></use></svg>
+          <span>
+            <span class="party-bar__tab-name">Balthier Thorne</span>
+            <span class="party-bar__tab-meta">Lv. 64 · Machinist</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="party-bar__utilities">
+        <div class="party-bar__currencies ui-surface ui-surface--elevation-1" aria-label="Party resources">
+          <span class="party-bar__currency">
+            <span id="gil-amount">148,920</span>
+            <span class="party-bar__currency-unit">Gil</span>
+          </span>
+          <span class="party-bar__currency">
+            <span id="shard-amount">34</span>
+            <span class="party-bar__currency-unit">Astral Shards</span>
+          </span>
+        </div>
+
+        <button class="ui-button ui-button--ghost" type="button" id="btn-palette" aria-pressed="false">
+          <svg class="ui-icon ui-icon--sm"><use href="#icon-palette"></use></svg>
+          <span id="palette-label">Rarity: Standard</span>
+        </button>
+
+        <button class="ui-button ui-button--ghost" type="button" id="btn-theme" aria-pressed="false">
+          <svg class="ui-icon ui-icon--sm"><use href="#icon-theme"></use></svg>
+          <span id="theme-label">Archive Light</span>
+        </button>
+
+        <button class="ui-button" type="button" id="btn-optimize">
+          <svg class="ui-icon ui-icon--sm"><use href="#icon-spark"></use></svg>
+          <span>Review Optimal Gear</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column Character & Armory Surface -->
+    <main class="layout-columns" id="character-main">
+      <!-- COLUMN 1: Character Vessel & 6 Labeled Equipment Slots -->
+      <section class="vessel-panel ui-surface ui-surface--elevation-2" aria-labelledby="vessel-heading">
+        <div class="panel-head">
+          <h2 class="panel-head__title" id="vessel-heading">Vessel &amp; Loadout</h2>
+          <span class="panel-head__meta" id="vessel-soul">Soul of the Wyrm</span>
+        </div>
+
+        <div class="vessel-hero">
+          <div class="vessel-hero__top">
+            <div class="vessel-hero__identity">
+              <span class="vessel-hero__crest" aria-hidden="true">
+                <svg class="ui-icon ui-icon--lg"><use id="hero-job-icon" href="#icon-job-drg"></use></svg>
+              </span>
+              <div>
+                <h3 class="vessel-hero__name" id="hero-name">Caelum Vane</h3>
+                <p class="vessel-hero__job" id="hero-job">Azure Dragoon · Frontline Vanguard</p>
+              </div>
+            </div>
+            <div class="vessel-hero__rank">
+              <span class="vessel-hero__level" id="hero-level">Lv. 64</span>
+              <span class="vessel-hero__ilv" id="hero-ilv">Avg iLv 255</span>
+            </div>
+          </div>
+
+          <div class="vital-list">
+            <div class="vital-meter">
+              <div class="vital-meter__row">
+                <span class="vital-meter__label">HP</span>
+                <span class="vital-meter__numbers">
+                  <span id="vital-hp-text">5,339 / 5,650</span>
+                  <span class="stat-delta stat-delta--up" id="vital-hp-delta">▲ +120</span>
+                </span>
+              </div>
+              <div class="vital-meter__track" aria-hidden="true">
+                <div class="vital-meter__fill vital-meter__fill--hp" id="vital-hp-bar" style="--meter-scale: 0.945;"></div>
+              </div>
+            </div>
+
+            <div class="vital-meter">
+              <div class="vital-meter__row">
+                <span class="vital-meter__label">MP</span>
+                <span class="vital-meter__numbers">
+                  <span id="vital-mp-text">740 / 740</span>
+                  <span class="stat-delta stat-delta--up" id="vital-mp-delta">▲ +20</span>
+                </span>
+              </div>
+              <div class="vital-meter__track" aria-hidden="true">
+                <div class="vital-meter__fill vital-meter__fill--mp" id="vital-mp-bar" style="--meter-scale: 1;"></div>
+              </div>
+            </div>
+
+            <div class="vital-meter">
+              <div class="vital-meter__row">
+                <span class="vital-meter__label">Limit Gauge</span>
+                <span class="vital-meter__numbers">
+                  <span id="vital-lb-text">Tier II · 78%</span>
+                </span>
+              </div>
+              <div class="vital-meter__track" aria-hidden="true">
+                <div class="vital-meter__fill vital-meter__fill--lb" id="vital-lb-bar" style="--meter-scale: 0.78;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="layout-stack layout-stack--tight">
+          <div class="layout-cluster layout-cluster--between">
+            <span class="panel-head__meta">Click a slot to filter compatible gear</span>
+            <span class="panel-head__meta" id="materia-summary">9 Materia Resonances</span>
+          </div>
+          <div class="equip-list" id="equip-slot-list" role="listbox" aria-label="Equipped gear slots">
+            <!-- Populated immediately on boot and synchronized on interaction -->
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 2: Astral Armory & Live Item Comparison Dock -->
+      <section class="armory-panel ui-surface ui-surface--elevation-2" aria-labelledby="armory-heading">
+        <div class="panel-head">
+          <h2 class="panel-head__title" id="armory-heading">Astral Armory</h2>
+          <span class="panel-head__meta" id="armory-count">26 of 26 Armaments</span>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Filter armory by equipment slot" id="slot-filter-tabs">
+          <button class="filter-tabs__tab is-selected" type="button" role="tab" aria-selected="true" data-slot="all">All (26)</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="rhand">Right Hand</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="lhand">Left Hand</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="head">Head</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="body">Body</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="hands">Hands</button>
+          <button class="filter-tabs__tab" type="button" role="tab" aria-selected="false" tabindex="-1" data-slot="acc">Accessory</button>
+        </div>
+
+        <div class="armory-controls">
+          <div class="ui-field">
+            <span class="ui-field__icon" aria-hidden="true">
+              <svg class="ui-icon ui-icon--sm"><use href="#icon-search"></use></svg>
+            </span>
+            <label class="sr-only" for="armory-search">Search armory by name, trait, or element</label>
+            <input class="ui-field__input" id="armory-search" type="search" placeholder="Search name, element, or trait…" autocomplete="off">
+            <button class="ui-field__clear is-hidden" type="button" id="armory-search-clear" aria-label="Clear search query">
+              <svg class="ui-icon ui-icon--sm"><use href="#icon-close"></use></svg>
+            </button>
+          </div>
+
+          <div>
+            <label class="sr-only" for="armory-sort">Sort armory items</label>
+            <select class="ui-select" id="armory-sort">
+              <option value="ilv">Sort: Item Level</option>
+              <option value="rarity">Sort: Rarity Tier</option>
+              <option value="power">Sort: Combat Gain</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="armory-list ui-surface ui-surface--sunken" id="armory-list" role="listbox" aria-label="Armory items">
+          <!-- Populated with Armory rows -->
+        </div>
+
+        <div class="item-inspector" id="item-inspector" aria-live="polite">
+          <!-- Populated with selected item comparison, replacement target & primary CTA -->
+        </div>
+      </section>
+
+      <!-- COLUMN 3: Live Attributes, Combat Pillars & Elemental Affinities -->
+      <section class="stats-panel ui-surface ui-surface--elevation-2" aria-labelledby="stats-heading">
+        <div class="panel-head">
+          <h2 class="panel-head__title" id="stats-heading">Attributes &amp; Affinities</h2>
+          <span class="panel-head__meta" id="exp-next">Next Lv. 14,280 EXP</span>
+        </div>
+
+        <div class="preview-banner" id="preview-banner">
+          <span id="preview-banner-text">Showing equipped stats for Caelum Vane</span>
+          <span class="ui-numeric" id="preview-banner-slot">Active Vessel</span>
+        </div>
+
+        <div class="stats-tabs" role="tablist" aria-label="Character statistics views" id="stats-tablist">
+          <button class="stats-tabs__btn is-selected" type="button" role="tab" aria-selected="true" aria-controls="view-attributes" id="tab-attributes" data-view="attributes">
+            Combat &amp; Stats
+          </button>
+          <button class="stats-tabs__btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="view-affinities" id="tab-affinities" data-view="affinities">
+            Affinities &amp; Ward
+          </button>
+          <button class="stats-tabs__btn" type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="view-traits" id="tab-traits" data-view="traits">
+            Traits &amp; Materia
+          </button>
+        </div>
+
+        <!-- View 1: Derived Combat Numbers & Core Attributes -->
+        <div class="stats-view" id="view-attributes" role="tabpanel" aria-labelledby="tab-attributes">
+          <div class="combat-grid" id="combat-pillars">
+            <!-- Populated with Attack, Defense, Mag. Potency, Mag. Defense, Speed, Crit -->
+          </div>
+
+          <div class="stat-table" role="table" aria-label="Core character attributes">
+            <div class="stat-table__head" role="row">
+              <span role="columnheader">Attribute</span>
+              <span class="stat-table__num" role="columnheader">Current</span>
+              <span class="stat-table__num" role="columnheader">Preview</span>
+              <span class="stat-table__num" role="columnheader">Delta</span>
+            </div>
+            <div id="core-stat-rows" role="rowgroup">
+              <!-- Populated with STR, VIT, DEX, MAG, MND, SPD, LCK -->
+            </div>
+          </div>
+        </div>
+
+        <!-- View 2: Elemental Resistances & Status Immunities -->
+        <div class="stats-view is-hidden" id="view-affinities" role="tabpanel" aria-labelledby="tab-affinities">
+          <div class="layout-stack layout-stack--tight">
+            <span class="panel-head__meta">Astral &amp; Umbral Elemental Resistances</span>
+            <div class="affinity-grid" id="affinity-grid">
+              <!-- Populated with Fire, Ice, Lightning, Wind, Earth, Water -->
+            </div>
+          </div>
+
+          <div class="layout-stack layout-stack--tight">
+            <span class="panel-head__meta">Status Ailment Wards</span>
+            <div class="ward-list" id="ward-list">
+              <!-- Populated with Status immunities & wards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- View 3: Active Soul Crystal Abilities & Equipment Resonance -->
+        <div class="stats-view is-hidden" id="view-traits" role="tabpanel" aria-labelledby="tab-traits">
+          <div class="trait-list" id="trait-list">
+            <!-- Populated with active weapon/armor passive traits & linked Materia -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Review & Confirmation Modal (Dismantle or Optimal Loadout Review — XAG 115) -->
+  <dialog class="confirm-modal ui-surface ui-surface--elevation-5" id="confirm-modal" aria-labelledby="modal-title" aria-describedby="modal-desc">
+    <div class="confirm-modal__body">
+      <h2 class="confirm-modal__title" id="modal-title">Dismantle Armament</h2>
+      <p class="confirm-modal__desc" id="modal-desc"></p>
+      <div class="confirm-modal__summary" id="modal-summary"></div>
+      <div class="confirm-modal__actions">
+        <button class="ui-button ui-button--ghost" type="button" id="modal-cancel">Keep Armament</button>
+        <button class="ui-button ui-button--danger" type="button" id="modal-confirm">Dismantle Item</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Undo & Feedback Toast (XAG 115: reversible destructive actions) -->
+  <aside class="undo-toast ui-surface ui-surface--elevation-4" id="undo-toast" role="status" aria-live="polite">
+    <span class="undo-toast__message" id="toast-message"></span>
+    <button class="ui-button ui-button--ghost" type="button" id="toast-undo">Undo Dismantle</button>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>

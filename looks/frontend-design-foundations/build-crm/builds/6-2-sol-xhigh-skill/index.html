@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fc">
+  <meta name="description" content="Keel is a local sales workspace for contacts and deals.">
+  <title>Deals pipeline · Keel</title>
+  <link rel="icon" href="assets/keel.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" aria-hidden="true" focusable="false" class="ui-symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-keel" viewBox="0 0 32 32">
+      <path d="M6 14.5 18.4 6l-.5 5.6L6 19.7Zm0 7.5L25.5 8.6 25 14.2 6 27.2Zm10.5 0 9-6.2-.5 5.6-8.5 5.8Z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-3.9M15 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h16M7 12h10m-7 5h4"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4m-5 3h18"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m10 6-6 6 6 6m-6-6h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2c0 8.8 7.2 16 16 16a2 2 0 0 0 2-2v-3l-5-2-2 2a13 13 0 0 1-6-6l2-2Z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M13 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8Zm0 0v-6a2 2 0 0 1 2-2h6M7 8h10M7 12h3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l4.5-1 11-11a3.2 3.2 0 0 0-4.5-4.5l-11 11Z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 21h18M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16M9 7h.01M15 7h.01M9 11h.01M15 11h.01M9 15h.01M15 15h.01m-3 6v-3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18m-9-1v3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 4.5 3 17.2A2 2 0 0 0 4.7 20h14.6a2 2 0 0 0 1.7-2.8L13.7 4.5a2 2 0 0 0-3.4 0ZM12 9v4m0 3h.01"/></symbol>
+  </svg>
+
+  <a class="crm-shell__skip" href="#main">Skip to content</a>
+  <div class="crm-shell">
+    <aside class="crm-sidebar">
+      <a class="crm-brand" href="#pipeline" aria-label="Keel home">
+        <span class="crm-brand__mark"><svg class="crm-brand__icon" aria-hidden="true"><use href="#i-keel"></use></svg></span>
+        <span class="crm-brand__name">Keel<span class="crm-brand__period">.</span></span>
+      </a>
+      <nav class="crm-sidebar__nav" aria-label="Main navigation">
+        <span class="crm-sidebar__label">Workspace</span>
+        <a class="crm-sidebar__link" href="#pipeline" data-nav="pipeline">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-board"></use></svg> Pipeline
+        </a>
+        <a class="crm-sidebar__link" href="#contacts" data-nav="contacts">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-users"></use></svg> Contacts
+        </a>
+      </nav>
+      <div class="crm-account">
+        <span class="ui-avatar ui-avatar--blue" aria-hidden="true">JC</span>
+        <div>
+          <p class="crm-account__name">Jamie Chen</p>
+          <p class="crm-account__team">Sales team</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="crm-shell__body">
+      <header class="crm-topbar">
+        <nav class="crm-topbar__trail" aria-label="Breadcrumb" id="breadcrumb"></nav>
+        <button class="crm-topbar__search" type="button" data-action="search" aria-label="Search contacts and deals">
+          <svg class="ui-icon" aria-hidden="true"><use href="#i-search"></use></svg>
+          <span class="crm-topbar__placeholder">Search workspace…</span>
+          <kbd class="crm-topbar__shortcut" id="shortcut">Ctrl K</kbd>
+        </button>
+      </header>
+      <main class="crm-page" id="main" tabindex="-1"></main>
+      <noscript><p class="crm-page">Enable JavaScript to open the Keel workspace.</p></noscript>
+    </div>
+  </div>
+
+  <dialog class="ui-modal" id="modal" aria-labelledby="modal-title">
+    <div class="ui-surface ui-surface--elevation-5">
+      <div class="ui-modal__content" id="modal-content"></div>
+    </div>
+  </dialog>
+  <div class="ui-feedback" id="feedback" role="status" aria-live="polite"></div>
+</body>
+</html>

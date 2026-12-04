@@ -1,0 +1,106 @@
+/* ==========================================================================
+   LAYOUT PRIMITIVES — Tier 3 Compositional Primitives
+   Each primitive owns ONE spatial job and composes by nesting.
+   ========================================================================== */
+
+@layer layout {
+  .layout-shell {
+    width: 100%;
+    max-width: var(--shell-max-width);
+    margin-inline: auto;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .layout-workspace {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--ledger-width);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .layout-workspace__rail,
+  .layout-workspace__stage,
+  .layout-workspace__ledger {
+    min-width: 0;
+  }
+
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .layout-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .layout-cluster--tight {
+    gap: var(--space-2);
+  }
+
+  .layout-grid {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .layout-grid--slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-grid--affinities {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .layout-grid--abilities {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .layout-grid--vitals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  /* Breakpoints belong where content breaks */
+  @media (max-width: 74rem) {
+    .layout-workspace {
+      grid-template-columns: minmax(0, 1fr) var(--ledger-width);
+    }
+
+    .layout-workspace__rail {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .layout-workspace {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout-grid--vitals {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 40rem) {
+    .layout-shell {
+      padding: var(--space-3);
+      gap: var(--space-3);
+    }
+
+    .layout-grid--slots,
+    .layout-grid--abilities {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout-grid--affinities {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

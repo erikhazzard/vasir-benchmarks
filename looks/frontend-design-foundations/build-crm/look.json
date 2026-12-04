@@ -1,0 +1,2653 @@
+{
+ "skill": "frontend-design-foundations",
+ "case": "build-crm",
+ "title": "A CRM for a small sales team",
+ "task": "Create a UI for a CRM for a small sales team: contacts, a deals pipeline, and a page for one contact. Make up the data. It should open straight from `index.html` in a browser, with no build step.",
+ "date": "2026-11-17",
+ "dimensions": [
+  "clear",
+  "crafted",
+  "distinct",
+  "complete",
+  "glance"
+ ],
+ "shots": [
+  {
+   "name": "contacts-desktop",
+   "title": "Contacts, desktop"
+  },
+  {
+   "name": "pipeline-desktop",
+   "title": "Deals pipeline, desktop"
+  },
+  {
+   "name": "contact-desktop",
+   "title": "One contact, desktop"
+  },
+  {
+   "name": "contacts-phone",
+   "title": "Contacts, phone"
+  },
+  {
+   "name": "pipeline-phone",
+   "title": "Deals pipeline, phone"
+  },
+  {
+   "name": "contact-phone",
+   "title": "One contact, phone"
+  }
+ ],
+ "pairs": [
+  {
+   "slug": "6-2-astra-ultra",
+   "label": "Astra 6.2 ultra",
+   "model": "codex:gpt-6.2-astra@ultra",
+   "without": {
+    "key": "6-2-astra-ultra-plain",
+    "open": "index.html#contacts",
+    "minutes": 20.9,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-astra-ultra-skill",
+    "open": "index.html#contacts",
+    "minutes": 17.9,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/app.md",
+     "references/interface/interface.md",
+     "references/typography.md",
+     "references/motion.md",
+     "references/html-css/references/shadows.md",
+     "references"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 70,
+      "crafted": 79,
+      "distinct": 83,
+      "complete": 58,
+      "glance": 57
+     },
+     "with": {
+      "clear": 71,
+      "crafted": 80,
+      "distinct": 66,
+      "complete": 60,
+      "glance": 61
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 80,
+      "crafted": 87,
+      "distinct": 86,
+      "complete": 75,
+      "glance": 68
+     },
+     "with": {
+      "clear": 83,
+      "crafted": 88,
+      "distinct": 75,
+      "complete": 76,
+      "glance": 72
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 82,
+      "distinct": 85,
+      "complete": 68,
+      "glance": 54
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 86,
+      "distinct": 81,
+      "complete": 67,
+      "glance": 58
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second covers more of what a salesperson needs between calls: status pills, last-contact dates, saved views, filter and sort, and all five pipeline stages visible at once on desktop. Its deep green sidebar, serif display type and botanical art feel designed for this product. First is clean and very readable, with tappable email and phone links, but its contacts list has no status or recency, and its glossy ribbon banner feels generic."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Fieldwork gives a salesperson more to act on at a glance: the contacts list shows status chips, owner and last-contact date, the five-stage pipeline fits across the desktop screen with a total for each stage, and the contact page is fuller. Relay is clean and its sans-serif numbers are easier to read, but its contacts list leaves out status and recency, its pipeline has only four stages, and its stock orange-ribbon banner and plainer styling make it look less designed for this product than Fieldwork's consistent look."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Relay is quicker to scan, with stronger text hierarchy, more visible desktop contacts, and useful company and role information on mobile. Its clearly marked phone/email links and more legible deal values suit a salesperson between calls, though the mobile pipeline summary occupies too much space."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Fieldwork feels more cohesive and covers the sales workflow better, with visible contact status, last-contact dates, saved views, and pipeline ownership filtering. Its compact phone pipeline summary and two-column contact details use space better between calls, although Relay’s bolder typography is easier to scan."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Relay feels purpose-built for a small sales team between calls, pairing crisp, immediately scannable typography and high-contrast pipeline metrics with practical touches like pinned contacts, company logos on every deal card, visible deal owners, and clickable phone and email links. Fieldwork's botanical editorial aesthetic and spindly condensed serif numerals hurt quick legibility and introduce mobile layout glitches—such as misaligned KPI baselines on Contacts and cramped summary stats on Pipeline—while omitting useful between-call context like company names on mobile contacts and close dates on a contact's deals."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Relay is much faster to scan between calls, pairing crisp sans-serif typography, high-contrast pipeline totals, and color-coded company badges with practical details like pinned contacts, clickable phone and email links, a board-or-list toggle, and deal owners on every card. Although Fieldwork adds useful contact metadata such as status tags and last-contacted dates, its narrow editorial serif weakens numerical legibility and its layouts suffer from cramped wrapped pipeline columns, clipped desktop contact details, and misaligned mobile KPI numbers."
+    }
+   ]
+  },
+  {
+   "slug": "6-2-astra-xhigh",
+   "label": "Astra 6.2 xhigh",
+   "model": "codex:gpt-6.2-astra@xhigh",
+   "without": {
+    "key": "6-2-astra-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 23.6,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-astra-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 38.3,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/interface/app.md",
+     "references/interface/interface.md",
+     "references/motion.md",
+     "references/html-css/html-css.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 75,
+      "distinct": 60,
+      "complete": 58,
+      "glance": 54
+     },
+     "with": {
+      "clear": 64,
+      "crafted": 76,
+      "distinct": 50,
+      "complete": 62,
+      "glance": 54
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 79,
+      "crafted": 83,
+      "distinct": 66,
+      "complete": 72,
+      "glance": 68
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 86,
+      "distinct": 63,
+      "complete": 74,
+      "glance": 63
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 68,
+      "crafted": 78,
+      "distinct": 76,
+      "complete": 65,
+      "glance": 56
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 85,
+      "distinct": 60,
+      "complete": 72,
+      "glance": 48
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second puts the useful information first: the pipeline opens with KPI cards and labeled, tagged deal cards showing owner and close date, and the contact page groups deals and activity into clean cards that also hold up on a phone. First is tidy and adapts better to the phone contacts list, where second's table cuts off the email column, but its large decorative hero banners push the actual contacts and deals below the fold for a salesperson who is barely looking."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Second fits the phone better: its contacts list shrinks to name, status and star, while first's table is cut off at the edge with emails half-hidden. Its contact columns also help more between calls (Customer/Prospect/Lead status and last-contacted date, versus first's column of every-row \"1 open deal\"), though first's pipeline is richer with KPI sparklines, deal-type tags and owner names, and second's big decorative header banners waste space at the top of the screen."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second’s tighter hierarchy, informative contacts list, distinct pipeline stages, and compact contact history make it easier to regain context between calls. Its cohesive visual design outweighs the clipped mobile contacts table, while first devotes too much space to banners and leaves other pipeline stages out of sight on mobile."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The first makes better use of space, keeping contact details, deal values, named owners, and recent notes easy to scan between calls. Its phone tables are cramped, but the second’s oversized banners and spacious contact layout push useful records and conversation history too far down."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second build feels purpose-built for a small sales team—skipping decorative hero banners for immediately scannable KPI cards, prominent deal values, deal-type tags, named owners, and a sidebar monthly target—while packing a contact's details, deal, and recent meeting notes cleanly above the fold even on a phone. Although its mobile contacts table awkwardly clips the email column and the first build handles that narrow table more cleanly alongside helpful contact statuses and portraits, the first build's space-heavy banners, unlabeled contact-avatar deal cards, and pushed-down mobile call notes make it slower to scan between calls."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The first build is far easier to scan between calls, pairing higher density, color-coded pipeline stages with bold deal amounts, deal-type tags, named owners, and a sidebar monthly target with a phone contact view that keeps contact details, the active deal, and recent meeting notes all above the fold. Although the second build adapts the mobile contacts table cleanly without clipping emails and adds thoughtful touches like contact portraits, status badges, and recently viewed people, its oversized hero banners waste prime space, mute deal values while making Edit contact the loudest action, and push the latest call note off-screen on a phone."
+    }
+   ]
+  },
+  {
+   "slug": "6-2-sol-xhigh",
+   "label": "Sol 6.2 xhigh",
+   "model": "codex:gpt-6.2-sol@xhigh",
+   "without": {
+    "key": "6-2-sol-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 13.4,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-sol-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 14.8,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/interface/interface.md",
+     "references/html-css/html-css.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 76,
+      "distinct": 60,
+      "complete": 63,
+      "glance": 55
+     },
+     "with": {
+      "clear": 67,
+      "crafted": 63,
+      "distinct": 46,
+      "complete": 66,
+      "glance": 54
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 77,
+      "crafted": 84,
+      "distinct": 75,
+      "complete": 71,
+      "glance": 64
+     },
+     "with": {
+      "clear": 77,
+      "crafted": 82,
+      "distinct": 60,
+      "complete": 75,
+      "glance": 63
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 82,
+      "distinct": 68,
+      "complete": 71,
+      "glance": 54
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 73,
+      "distinct": 64,
+      "complete": 72,
+      "glance": 52
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Bloom adapts better to a phone: its contacts list drops to name plus a colored status pill that can be read at a glance. Keel's phone table cuts off the status column, and its contact-page breadcrumb wraps awkwardly. Keel's desktop is denser and more businesslike, with a weighted forecast and a Negotiation stage, but Bloom is just as polished and covers the job. Its decorative hero banners take up space without being a real problem."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Keel looks more like a working sales tool: the contacts list shows more rows with owner and status filters, the pipeline has five stages with owner avatars plus a forecast and closed-won summary that reads at a glance, and the contact page makes email and phone tappable links. Bloom is more polished on phone, where Keel's contacts table cuts off the status column and its breadcrumb wraps badly, but bloom's decorative hero banners take up space that should go to the data, so Keel is ahead overall."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Keel’s clearer typography, visible ownership, explicit filters, and useful deal context better support a salesperson scanning between calls. Its clipped contact columns and oversized pipeline summary on phones narrow the advantage, while bloom’s mobile contact list fits more cleanly."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Keel’s calmer hierarchy, readable desktop text, visible ownership, and concrete follow-up notes make sales context quicker to grasp between calls. Bloom has a stronger visual identity and adapts its phone contacts table better, but its decorative banners and small desktop record text make everyday work harder to scan."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Keel feels purpose-built for a small sales team between calls, with crisp typography, high-density contacts right at the top of the screen, multi-rep ownership and filters across contacts and deals, weighted pipeline forecasting, and clickable phone and email links. While bloom handles narrow phone layouts more cleanly—avoiding the clipped status column on Keel's mobile contacts table—it wastes half the viewport on decorative lavender banners and 3D illustration, paginates a 12-person list at six rows, and omits team ownership completely."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Keel looks purpose-built for a small sales team between calls, putting dense contacts, team owners and filters, clickable phone and email links, and a scannable five-stage pipeline with weighted forecast immediately at a glance. Bloom feels more like a generic lavender SaaS template whose oversized hero banners and 3D illustration push contacts into a cramped six-row paginated table while omitting team ownership entirely, though Keel does need a quick mobile fix for its clipped contacts status column and wrapping breadcrumb."
+    }
+   ]
+  },
+  {
+   "slug": "6-astra-ultra",
+   "label": "Astra 6 ultra",
+   "model": "codex:gpt-6-astra@ultra",
+   "without": {
+    "key": "6-astra-ultra-plain",
+    "open": "index.html#contacts",
+    "minutes": 19,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-astra-ultra-skill",
+    "open": "index.html#contacts",
+    "minutes": 14.9,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/typography.md",
+     "references/motion.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 70,
+      "distinct": 34,
+      "complete": 64,
+      "glance": 52
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 69,
+      "distinct": 68,
+      "complete": 65,
+      "glance": 54
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 76,
+      "distinct": 52,
+      "complete": 68,
+      "glance": 49
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 85,
+      "distinct": 74,
+      "complete": 80,
+      "glance": 61
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 64,
+      "crafted": 68,
+      "distinct": 62,
+      "complete": 72,
+      "glance": 46
+     },
+     "with": {
+      "clear": 65,
+      "crafted": 66,
+      "distinct": 78,
+      "complete": 75,
+      "glance": 48
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second uses plain page titles and a denser contacts table showing about eight rows above the fold, and its pipeline includes a Won column, so a salesperson glancing between calls gets far more information at once than from first's slogan headings ('People, first.', 'Make the next move.') and four airy rows. First has the warmer, more distinctive look and handles the table better on a phone, but its phone stat rows wrap badly and each pipeline card carries a clunky stage dropdown, which outweighs second's clipped Status column on phone and its decorative, identical sparklines."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Second fits the job better: it shows follow-ups due, a weighted forecast, the contact on each deal card, and a contact page with the deal and a \"Next up\" task to mark complete, and its phone contacts table cuts down to name and status instead of being clipped. First is more polished and consistent, but it looks like a generic purple template with decorative sparklines and a phone table that cuts off the status column, while second's slogan headings and cramped phone stat rows cost it some clarity at a glance."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Gather’s stronger contrast, distinct visual identity, and visible follow-ups, related deal, and stage controls make sales work easier to understand between calls. Both devote too much phone space to summaries, but Gather presents contact details and statuses more cleanly, while Folio’s faint text and clipped mobile table hinder scanning."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Gather has stronger contrast, more readable deal cards, and a contact page that puts the linked deal and due follow-up in plain sight. Folio shows more records on desktop, but its faint text, clipped contact statuses on phones, and colliding mobile pipeline totals make scanning between calls harder."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Gather feels purpose-built for a salesperson between calls, surfacing active deals, a concrete next-up action, pinned contacts, job titles, weighted forecasting, and contact names with inline stage controls directly where needed, whereas Folio hides deals behind a contact tab, omits contact names on deal cards, and pads its KPI cards with identical fake sparklines (including an upward arrow next to USD). Even though Folio fits more rows and deal cards above the fold on desktop and Gather's three-column mobile KPI strip gets cramped, Gather's warmer bespoke hierarchy and unclipped mobile contact list make it the clearer product to ship."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Folio is much easier to scan at a glance on desktop and mobile, pairing direct headings and clean 2x2 mobile metrics with a denser contacts list and a full five-stage pipeline (including Won) instead of Gather's slogan headers, single-card-per-column board, and colliding mobile KPI text. Gather does design a stronger desktop contact page—surfacing the active deal and a concrete next task alongside notes without Folio's identical fake sparklines, hidden Deals tab, clipped desktop sidebar footer, or cut-off mobile status pills—but Folio's far stronger list, pipeline, and mobile layouts make it the better build to ship."
+    }
+   ]
+  },
+  {
+   "slug": "6-astra-xhigh",
+   "label": "Astra 6 xhigh",
+   "model": "codex:gpt-6-astra@xhigh",
+   "without": {
+    "key": "6-astra-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 16.4,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-astra-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 19.7,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/typography.md",
+     "references/html-css/html-css.md",
+     "references/motion.md",
+     "references/interface/interface.md",
+     "references/interface/app.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 68,
+      "distinct": 57,
+      "complete": 72,
+      "glance": 50
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 66,
+      "distinct": 78,
+      "complete": 76,
+      "glance": 61
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 81,
+      "distinct": 69,
+      "complete": 74,
+      "glance": 58
+     },
+     "with": {
+      "clear": 77,
+      "crafted": 82,
+      "distinct": 83,
+      "complete": 79,
+      "glance": 64
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 70,
+      "crafted": 70,
+      "distinct": 67,
+      "complete": 78,
+      "glance": 54
+     },
+     "with": {
+      "clear": 73,
+      "crafted": 74,
+      "distinct": 84,
+      "complete": 79,
+      "glance": 58
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second looks made for this product, with a serif and terracotta identity, compact stats and a \"Today's focus\" task list beside the contacts. A rep between calls gets more at a glance there: overdue last-contact dates show in red, and the contact page has a linked deal with a stage bar and the next follow-up, though on the phone the contacts table runs off the right edge and the search placeholders are cut off. First is tidy but looks like a generic SaaS template: its grey-green text is faint and hard to read, its stat cards carry filler lines and push the pipeline down on the phone, and its phone breadcrumbs show as empty \"/ /\" slashes."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first has its own warm, relationship-focused look, with larger type and a clear hierarchy that a salesperson can take in at a glance. Its 'Today's focus' tasks and the contact page's linked deal and next step suit someone working between calls. The second looks like a generic dashboard template: its text is tiny and grey, its stat cards push the pipeline down on the phone, and its phone breadcrumb shows a stray '/ /'. The first's one real flaw is that its contacts table runs off the side of the phone screen."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Stronger contrast, readable deal cards, and visible follow-up tasks make the second build easier to scan between calls, while its typography and restrained palette give it a coherent identity. Its compact summaries expose contacts and pipeline cards sooner on phones, though the mobile contact page puts conversation history too far down."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first combines more readable desktop text and a distinctive visual identity with contact history, linked deals, and next follow-ups visible together. Both phone layouts clip horizontal content, but the first gets contacts and deal cards onscreen sooner, while the second spends too much space on summary cards for someone between calls."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build feels purpose-built for a small sales team between calls, pairing a distinctive warm aesthetic with compact typographic metrics that surface today's follow-ups beside Contacts, nearly two rows of deal cards with a weighted forecast in the pipeline, and contact details, conversation history, deal stage, and the next task all above the fold on the contact page. By contrast, the first build reads like a generic SaaS template whose oversized KPI cards bury the contacts list and crowd out deal cards on mobile, alongside broken orphan-slash breadcrumbs on every phone screen—flaws that easily outweigh the second build's minor search-placeholder and mobile table-edge clipping."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build feels purposefully designed for a small sales team between calls, using warm editorial restraint, compact metrics, a Today's focus follow-up rail on Contacts, and a three-column contact page that puts call notes, linked deals, and next actions all above the fold. Despite minor clipping on the first build's mobile contacts table and search placeholders, it clearly beats the second build, whose generic KPI-card grids bury the pipeline on desktop and phone alongside broken double-slash mobile breadcrumbs and a clipped desktop sidebar footer."
+    }
+   ]
+  },
+  {
+   "slug": "6-1-sol-xhigh",
+   "label": "Sol 6.1 xhigh",
+   "model": "codex:gpt-6.1-sol@xhigh",
+   "without": {
+    "key": "6-1-sol-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 16.1,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-1-sol-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 26.1,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 75,
+      "distinct": 60,
+      "complete": 68,
+      "glance": 52
+     },
+     "with": {
+      "clear": 64,
+      "crafted": 67,
+      "distinct": 62,
+      "complete": 70,
+      "glance": 52
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 81,
+      "distinct": 67,
+      "complete": 72,
+      "glance": 59
+     },
+     "with": {
+      "clear": 69,
+      "crafted": 81,
+      "distinct": 75,
+      "complete": 72,
+      "glance": 48
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 60,
+      "crafted": 78,
+      "distinct": 73,
+      "complete": 66,
+      "glance": 46
+     },
+     "with": {
+      "clear": 62,
+      "crafted": 68,
+      "distinct": 79,
+      "complete": 75,
+      "glance": 46
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second titles each page plainly with 'Contacts', 'Deals pipeline' and the contact's own name, and on the phone it turns the contacts list into readable rows with status chips, so a salesperson between calls can find what they need quickly. First uses slogan headlines like 'The person behind the partnership.' as page titles, and on the phone the contact list is a squeezed table pushed below the stats with the first row barely in view, with an email address that breaks mid-word; second's main weakness is very small, faint text on desktop."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First uses plain page titles ('Contacts', 'Deals pipeline'), and the contact page opens with the person's name, role, company and status, so a salesperson glancing between calls knows where they are right away. That holds on the phone too, where the contact list and the contact's name show near the top. Second has a more distinctive look and covers more of the job, with a Won column, follow-ups due and a Log call button. But its headings are slogans ('The person behind the partnership.') instead of names, and on the phone the hero and stats push the lists and kanban below the fold, with clipped table columns and a wrapped email address."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Relate’s direct headings, prominent contact identity, and consistent hierarchy make it easier to scan between calls. Its phone layouts reveal multiple contacts and complete deal cards where Folio’s oversized slogans and summaries bury the work, though Relate’s small, pale desktop text needs stronger readability."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Relate uses direct page titles and brings contact details, list rows, and deal cards into view sooner, especially on phones—a better fit for quick checks between calls. Folio has stronger contrast and useful follow-up cues, but oversized slogans and summary blocks bury the working content on mobile."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Relate puts clear functional titles—including the contact's name—at the top of every screen and shows five recent timeline items above the fold on desktop, whereas Folio replaces every page title with marketing slogans that waste space and slow down scanning between calls. Relate also holds up far better on a phone, keeping five contacts, two deal cards, and the contact details plus note composer cleanly in view, while Folio pushes all deal cards off-screen, clips the mobile tabs and rows, and breaks the contact's email mid-word despite nice desktop touches like a Won column and Log call button."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Relate leads with clear, task-focused headings and far stronger information hierarchy—putting Sarah Miller's full profile, company context, note composer, and five recent activity items immediately above the fold on desktop, whereas Folio spends prime space on landing-page slogans that demote the contact's name and crowd out details and history. On mobile the difference is even sharper: Relate keeps five complete contacts with status badges, two full pipeline deal cards, and cleanly formatted contact details plus the activity composer visible without scrolling, while Folio clips the third contacts tab, breaks the email address mid-word, and leaves only half a contact row and zero deal cards above the fold."
+    }
+   ]
+  },
+  {
+   "slug": "fable-5-2-xhigh",
+   "label": "Fable xhigh",
+   "model": "claude:claude-fable-5-2@xhigh",
+   "without": {
+    "key": "fable-5-2-xhigh-plain",
+    "open": "index.html#/contacts",
+    "minutes": 29.1,
+    "costUsd": 11.3375144,
+    "fixes": []
+   },
+   "with": {
+    "key": "fable-5-2-xhigh-skill",
+    "open": "index.html#/contacts",
+    "minutes": 38.1,
+    "costUsd": 15.911033799999997,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 76,
+      "crafted": 79,
+      "distinct": 64,
+      "complete": 82,
+      "glance": 60
+     },
+     "with": {
+      "clear": 77,
+      "crafted": 70,
+      "distinct": 66,
+      "complete": 74,
+      "glance": 68
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 82,
+      "crafted": 85,
+      "distinct": 74,
+      "complete": 83,
+      "glance": 69
+     },
+     "with": {
+      "clear": 81,
+      "crafted": 79,
+      "distinct": 70,
+      "complete": 81,
+      "glance": 72
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 78,
+      "distinct": 77,
+      "complete": 85,
+      "glance": 58
+     },
+     "with": {
+      "clear": 83,
+      "crafted": 74,
+      "distinct": 83,
+      "complete": 80,
+      "glance": 68
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "First is the more finished product throughout: the pipeline cards show the next step and any overdue warnings, the contact page puts the next steps, deals and activity side by side, and the phone layouts stay compact with a 2x2 stats grid and wrapped filters. Second does a better job of putting overdue next steps in front of a busy rep, but its pipeline header is awkward (the dropdown floats above a misaligned Add deal button), the phone pipeline spends a whole screen on stacked stats before any deal shows, and its contact page looks thin."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Second is the more finished and complete product. Its pipeline cards show the next step, overdue and quiet warnings, owner colours and a 'Needs attention' filter, and its contact page adds a checklist of next steps with due dates, KPI tiles, deals and the other people at the same company, all in a consistent, carefully made dark theme. First is cleaner and easier to scan for overdue follow-ups, and on the phone it puts the next step first, but it is plainer, its pipeline header is awkwardly placed, and it covers less of the job, so it falls a little short of second."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Daybook surfaces overdue follow-ups in the contacts list and prioritizes the next step and call logging on the contact page, including on mobile, making the between-call job immediately clear. Marlow Cargo offers a more compact pipeline and richer visible controls, but Daybook’s stronger contrast and clearer task hierarchy outweigh its overly tall mobile pipeline summary."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "slight",
+     "why": "Daybook makes overdue follow-ups, next actions, and call logging easier to grasp, especially on the phone contact page—a better fit for a salesperson between calls. Marlow Cargo has more polished styling and a stronger pipeline, but its phone contact page devotes the visible space to metrics and details while next steps and activity are absent."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Marlow Cargo is more polished and covers the small-team sales workflow much more completely, especially in its pipeline—with one-click rep and attention filters, next steps and overdue warnings directly on deal cards, and a compact mobile layout that keeps deals on screen—alongside a richer contact brief with multi-step checklists, deal history, and recently viewed navigation. Although Daybook smartly sorts its contacts list by overdue next steps and puts the follow-up and call logger first on mobile contact pages (where Marlow Cargo places contact details ahead of them), it is held back by thinner pipeline cards with truncated names, misaligned stacked controls in the desktop pipeline header, a wrapped activity tab on mobile, and stacked KPI cards that push the mobile pipeline off-screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Marlow Cargo is consistently better crafted across both desktop and mobile and covers far more of the sales job, with color-coded owners, one-click owner and needs-attention filters, pipeline search, next steps on deal cards, a multi-step checklist, and a 2x2 mobile pipeline summary that keeps cards visible. While Daybook has calmer daylight readability, smarter overdue-task surfacing in Contacts, and better mobile contact priority than Marlow Cargo's details-first mobile stack, its misaligned desktop pipeline header, truncated card names, and vertically stacked mobile KPIs that push the pipeline almost off-screen hold it back."
+    }
+   ]
+  },
+  {
+   "slug": "opus-5-5-xhigh",
+   "label": "Opus 5.5 xhigh",
+   "model": "claude:claude-opus-5-5@xhigh",
+   "without": {
+    "key": "opus-5-5-xhigh-plain",
+    "open": "index.html#/contacts",
+    "minutes": 24.4,
+    "costUsd": 5.8690684,
+    "fixes": []
+   },
+   "with": {
+    "key": "opus-5-5-xhigh-skill",
+    "open": "index.html#/contacts",
+    "minutes": 29.4,
+    "costUsd": 7.0766676,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 70,
+      "distinct": 52,
+      "complete": 80,
+      "glance": 60
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 72,
+      "distinct": 67,
+      "complete": 83,
+      "glance": 70
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 76,
+      "distinct": 44,
+      "complete": 78,
+      "glance": 58
+     },
+     "with": {
+      "clear": 82,
+      "crafted": 84,
+      "distinct": 68,
+      "complete": 80,
+      "glance": 69
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 68,
+      "distinct": 48,
+      "complete": 78,
+      "glance": 46
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 83,
+      "distinct": 80,
+      "complete": 81,
+      "glance": 68
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second is built around what a salesperson needs between calls: next steps with due dates, overdue and stalled warnings, a 'Needs follow-up' filter, quota pace, and a prominent 'Mark done' on the contact page, all in a distinctive, readable type system. First is a polished but generic dark dashboard: its contact page opens with four mostly empty stat cards ($0, $0, None), its activity filter says 'Deals 2' while the deals panel shows 1, and the phone stage pill is clipped, though second has its own small flaws (an awkward name wrap on phone and an 'Owner' header that sits lower than the others)."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First is built around what a salesperson needs between calls: every contact row shows the next step and its due date, overdue and stalled items are flagged in red or amber, the pipeline shows a quota bar with a today marker, and the contact page opens on the next step with a Mark done button. Second is polished but looks like a generic dark SaaS dashboard, and it has visible flaws: the Won column is cut off on desktop, the 'Former customer' pill is clipped on the phone, and the contact page gives four large cards to $0, $0 and None."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Daybook’s deliberate typography, clearer hierarchy, and prominent next steps and overdue warnings make it easier to act between calls. Both mobile pipelines bury deals beneath metrics, but Daybook’s contact page exposes contact details and follow-up context while Relay fills most of the screen with summary cards."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Daybook makes next steps, overdue follow-ups, and contact actions easier to spot, with stronger contrast and a clear hierarchy tailored to daily sales work. Relay looks polished, but its mobile contact page gives summary cards excessive space, while Daybook brings the next action and activity logging into view much sooner."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "Daybook feels purpose-built for a salesperson between calls, foregrounding overdue and missing next steps in the contacts list, stalled deals and quota pace on a cleanly fitted pipeline, and copyable contact details, the next step, and activity logging above the fold on both desktop and phone. Relay feels like a generic dark SaaS template with glaring responsive and layout flaws, including a clipped Won column and truncated cards on desktop, a mid-word wrapped email, missing company names and a clipped stage pill on mobile contacts, and four largely empty stat cards pushing all actionable context off the mobile contact screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Daybook feels purpose-built for a salesperson between calls, surfacing next steps, overdue and stalled warnings, a quota-pacing bar, and copyable contact info with an activity composer right above the fold on both desktop and phone. Relay reads more like a generic dark-mode template with demo-reset chrome and suffers from layout defects across views, clipping the Won column and truncating contact names on desktop pipeline, breaking an email mid-word on the contact page, and dropping company names while burying contact details under empty stat cards on mobile."
+    }
+   ]
+  },
+  {
+   "slug": "sonnet-5-5-xhigh",
+   "label": "Sonnet 5.5 xhigh",
+   "model": "claude:claude-sonnet-5-5@xhigh",
+   "without": {
+    "key": "sonnet-5-5-xhigh-plain",
+    "open": "index.html#/contacts",
+    "minutes": 12.1,
+    "costUsd": 1.8572303000000001,
+    "fixes": []
+   },
+   "with": {
+    "key": "sonnet-5-5-xhigh-skill",
+    "open": "index.html#/contacts",
+    "minutes": 21.1,
+    "costUsd": 3.4343136000000003,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 60,
+      "distinct": 38,
+      "complete": 72,
+      "glance": 50
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 73,
+      "distinct": 66,
+      "complete": 77,
+      "glance": 72
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 76,
+      "distinct": 43,
+      "complete": 73,
+      "glance": 60
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 83,
+      "distinct": 75,
+      "complete": 84,
+      "glance": 73
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 68,
+      "crafted": 64,
+      "distinct": 50,
+      "complete": 74,
+      "glance": 46
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 80,
+      "distinct": 82,
+      "complete": 78,
+      "glance": 65
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second points a salesperson to what needs doing: a next step on the contact page with a Mark done button, overdue warnings for deals past their close date, and an amber flag on contacts not reached for weeks. Its phone layouts are rebuilt for the small screen, while first squeezes the desktop table onto the phone so the status badges are cut off, wraps its header awkwardly and leaves a KPI card on its own row, and its dark dashboard style is competent but generic next to second's more distinctive look."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Tallybook reads in a glance and works on both screen sizes: the phone contact list shrinks to just the name and the open deal value, overdue and stale items are flagged in amber and red, and the contact page leads with a 'Next step' card, which suits a rep between calls. Tern's desktop shows more data, but it looks like a generic dark dashboard and has visible flaws: the search placeholder is cut off, the dropdowns are unstyled browser defaults, the phone contact table is cramped with its status column clipped, and one segment of the stage bar is missing its label."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Tallybook feels designed for a salesperson between calls, with a prominent next step, a clear overdue-deal warning, and easily scanned mobile contact rows. Tern has a polished desktop layout, but its cramped mobile contacts table and lengthy pipeline summaries make the essential work harder to reach at a glance."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Tallybook’s clearer hierarchy, explicit next step, and prominent overdue-deal warning help a salesperson see what needs attention between calls. Its distinctive, consistent styling and mobile contacts with visible deal values outweigh its roomy phone layout; Tern’s mobile pipeline pushes actual deals far below the summaries."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "Tallybook feels purposefully designed for a busy sales team, using progressive stage bars, color-coded owners, amber stale-contact flags, a bold red overdue alert, and a prominent Next Step card so key priorities register at a glance. It also holds together cleanly across desktop and phone, whereas Tern suffers from a truncated search placeholder, inconsistent card wrapping, a two-row wrapped mobile header, a clipped status pill on mobile contacts, and oversized KPI blocks that push mobile pipeline deals off-screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "Tallybook feels intentionally designed for a salesperson between calls, with crisp visual hierarchy, inline pipeline totals and overdue alerts, stale-contact warnings, and a prominent next-step card that stay scannable on both desktop and mobile. Tern looks like a generic dark-mode dashboard and suffers from visible layout flaws across screens, including a truncated search placeholder, inconsistently wrapping pipeline cards, a redundant Log activity button, and mobile KPI cards that leave an orphaned slot while pushing the pipeline nearly off screen."
+    }
+   ]
+  },
+  {
+   "slug": "gemini-4-carbon-high",
+   "label": "Gemini 4 Carbon high",
+   "model": "gemini:gemini-4-carbon@high",
+   "without": {
+    "key": "gemini-4-carbon-high-plain",
+    "open": "index.html#contacts",
+    "minutes": 38.2,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "gemini-4-carbon-high-skill",
+    "open": "index.html#contacts",
+    "minutes": 45.2,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 54,
+      "distinct": 56,
+      "complete": 82,
+      "glance": 52
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 57,
+      "distinct": 73,
+      "complete": 75,
+      "glance": 48
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 67,
+      "distinct": 54,
+      "complete": 77,
+      "glance": 51
+     },
+     "with": {
+      "clear": 62,
+      "crafted": 67,
+      "distinct": 76,
+      "complete": 66,
+      "glance": 44
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 58,
+      "distinct": 76,
+      "complete": 79,
+      "glance": 44
+     },
+     "with": {
+      "clear": 62,
+      "crafted": 56,
+      "distinct": 81,
+      "complete": 80,
+      "glance": 44
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Canopy covers more of what a salesperson needs between calls. Its follow-up tags (Tomorrow, Due today, 3d overdue), idle and stale flags, pinned deal notes, task list and quota tracker show what to do next, and on a phone the actual content appears first, although its contacts table gets squeezed and cut off there. Kestrel has the more distinctive and polished look, with its warm dark theme and serif headings, but on a phone the whole sidebar fills the first screen of every page, the nav labels run into their counts, and the fourth pipeline column is cut off on desktop, so it is harder to use when you are barely looking."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Canopy does more of a salesperson's job at a glance: its light, high-contrast screens put due-today, overdue and next follow-up badges on every contact, along with deal stage, owner and tasks, and on a phone the content comes first even though the contacts table gets cramped and cut off. Kestrel looks more distinctive and restrained on desktop, but its small grey-on-dark text is harder to scan quickly, and on a phone the whole first screen is navigation, with labels run together like \"Deals pipeline7\"."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Canopy makes between-call work easier to scan with stronger contrast, explicit follow-up dates, clear deal cards, and pinned sales context on the contact page. Its phone contacts table is cramped and clipped, but it exposes useful information much sooner than Kestrel, whose oversized mobile navigation pushes the work below the screen."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Canopy supports quick work between calls with stronger contrast, explicit follow-up deadlines, and a pinned contact brief alongside deals and tasks. Kestrel looks distinctive, but muted text and oversized phone navigation bury essential information, while Canopy exposes useful content sooner despite its clipped mobile tables."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Canopy is far better designed for a salesperson working between calls, surfacing overdue follow-ups, close dates, team pipeline totals, checkable tasks, and a pinned pre-call brief at a glance while keeping contacts, deal cards, and context immediately visible on mobile. Despite minor tightness in Canopy's desktop deal-card footers and mobile top-bar breadcrumb, Kestrel suffers from much more disruptive flaws—an uncollapsed mobile sidebar with colliding labels that pushes all primary content off-screen, a clipped Negotiation column on desktop, and awkward copy like 'Preattentive stall alert'."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Canopy is far more glanceable and purpose-built for a salesperson between calls, surfacing follow-up due badges, deal stages, close dates, and a pinned pre-call context brief alongside tasks without burying context below an oversized composer. Despite cramped pipeline card footers and a squeezed mobile top bar, Canopy keeps real work immediately visible on a phone by collapsing its sidebar, whereas Kestrel dumps its full uncollapsed sidebar with run-together labels over the top half of every mobile screen, clips its Negotiation column on desktop, and leaks jargon like 'Preattentive stall alert'."
+    }
+   ]
+  },
+  {
+   "slug": "antigravity-gemini-4-neon-xhigh",
+   "label": "Gemini 4 Neon xhigh in Antigravity",
+   "model": "antigravity:gemini-4-neon@xhigh",
+   "without": {
+    "key": "antigravity-gemini-4-neon-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 14.7,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "antigravity-gemini-4-neon-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 21.8,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 75,
+      "distinct": 63,
+      "complete": 85,
+      "glance": 57
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 76,
+      "distinct": 68,
+      "complete": 85,
+      "glance": 70
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 77,
+      "crafted": 83,
+      "distinct": 61,
+      "complete": 86,
+      "glance": 61
+     },
+     "with": {
+      "clear": 83,
+      "crafted": 87,
+      "distinct": 81,
+      "complete": 86,
+      "glance": 76
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 68,
+      "crafted": 75,
+      "distinct": 77,
+      "complete": 85,
+      "glance": 46
+     },
+     "with": {
+      "clear": 81,
+      "crafted": 77,
+      "distinct": 84,
+      "complete": 85,
+      "glance": 63
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second is built around what a salesperson needs between calls: overdue follow-up badges, an Attention section, and an overdue banner at the top of the contact page with Mark done. Its serif type gives it a look of its own, and on the phone the contacts become cards and the stats a compact 2x2 grid. First is polished and rich on desktop but dense and generic SaaS in look, and on the phone it stacks four full-width stat cards before any content and leaves the contacts as a desktop table cut off at the edge."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Alder is built around what a salesperson needs between calls: the contacts list is sorted by next follow-up with red overdue chips, the sidebar keeps an Attention section, and the contact page opens on an overdue banner with Mark done and Reschedule, all in a calm, distinctive style that reads at a glance and adapts well to the phone, with contacts becoming cards and pipeline stages stacking. Kestrel has more features, such as tasks, a timeline, quota and a board/list toggle, but it looks like a generic dashboard, its name varies between Kestrel, Alder Sales Team and Kestrel CRM, and on the phone four stacked KPI cards fill the first screen and push down a contacts table that was never adapted to the narrow width."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Alder makes the next sales action obvious through overdue follow-ups, explicit commitments, and prominent contact actions, with a cohesive typographic hierarchy across all three pages. Its phone layouts expose actual contacts and deal content sooner, while Kestrel’s stacked summary cards push the working lists below the screen."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Alder makes the next action obvious through overdue follow-ups, readable contact rows, and a prominent reminder on the contact page, with a cohesive, restrained visual identity. Kestrel has a useful desktop contact workspace, but its oversized mobile summary cards push contacts and deals below the visible screen, slowing a salesperson between calls."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Alder is far easier to scan between calls because its calm, tailored hierarchy puts overdue follow-ups, stalled deals, and next commitments front and center instead of burying them under boxed KPI cards and repetitive status pills. It also holds together cleanly on mobile with scannable contact cards and a compact pipeline summary, whereas Kestrel stacks four tall stat cards that push every contact and deal off the phone screen and shows rougher polish like duplicated logging controls, unstyled native dropdowns, and a cramped four-column contact view."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Alder shows stronger visual craft and glanceable hierarchy, pairing a calm, cohesive layout with immediate overdue follow-up callouts, stalled-deal flags, and responsive phone screens that keep contacts, deals, and urgent actions right above the fold. While Kestrel surfaces helpful desktop context like next steps on deal cards and recent activity on the contact page, its denser multi-card layout, unstyled native selects, and stacked mobile KPI cards that push every contact and deal off-screen make Alder the much more shippable build."
+    }
+   ]
+  },
+  {
+   "slug": "gemini-4-neon-xhigh",
+   "label": "Gemini 4 Neon xhigh",
+   "model": "gemini:gemini-4-neon@xhigh",
+   "without": {
+    "key": "gemini-4-neon-xhigh-plain",
+    "open": "index.html#contacts",
+    "minutes": 13.5,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "gemini-4-neon-xhigh-skill",
+    "open": "index.html#contacts",
+    "minutes": 41.1,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 74,
+      "distinct": 60,
+      "complete": 80,
+      "glance": 56
+     },
+     "with": {
+      "clear": 75,
+      "crafted": 67,
+      "distinct": 64,
+      "complete": 81,
+      "glance": 64
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 73,
+      "crafted": 79,
+      "distinct": 57,
+      "complete": 77,
+      "glance": 55
+     },
+     "with": {
+      "clear": 81,
+      "crafted": 84,
+      "distinct": 79,
+      "complete": 82,
+      "glance": 71
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 64,
+      "crafted": 75,
+      "distinct": 67,
+      "complete": 78,
+      "glance": 42
+     },
+     "with": {
+      "clear": 75,
+      "crafted": 71,
+      "distinct": 80,
+      "complete": 83,
+      "glance": 59
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second is built around what a salesperson needs between calls: the contacts list is sorted by next follow-up with overdue and due-today flags, the sidebar carries an overdue alert, the pipeline marks stalled and overdue deals, and the contact page opens on the overdue task and a log-activity box, so you can see what to do next at a glance. First is polished and its pipeline cards and deal-stage bars are well made, but it leads every page with generic stat cards that fill the whole phone screen before any contact or deal shows up, while second's small phone flaws (a dangling separator, a wrapped tab, a duplicate Add contact button) cost less."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build puts what a salesperson needs between calls up front: overdue and due-today follow-ups appear as red and amber tags in the contacts list, on the pipeline cards and at the top of the contact page, and its serif type and calm palette look made for this product. The second is polished and has a rich contact page, but it looks like a generic stat-card dashboard, and on a phone the stacked summary cards fill the whole first screen, so no contacts or deals show without scrolling."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first puts overdue follow-ups, concrete next actions, and activity history where a salesperson can quickly find them, with a distinctive and consistent visual hierarchy. Its phone layouts also reach actual contacts and pipeline cards sooner, while the second spends nearly the entire screen on stacked summary cards."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build makes overdue follow-ups, stalled deals, and the next action immediately visible, with distinctive typography and a coherent visual hierarchy across all three pages. Its phone contacts view actually reaches contact records, while the first spends the entire screen on summary cards and controls, slowing a salesperson between calls."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build is far better tailored to a salesperson between calls, surfacing overdue follow-ups and stalled deals at a glance while keeping a contact's overdue task, activity logger, recent call notes, and active deal all above the fold. By contrast, the first build buries contact tasks and call history below the fold on desktop and stacks four tall KPI cards on mobile that push every contact and deal completely off the initial screen, making the second build the one to ship despite a few minor mobile polish quirks."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build is designed around a salesperson's triage between calls: it surfaces overdue follow-ups and stalled deals immediately with restrained visual hierarchy, and keeps the overdue task, activity composer, call history, linked deal, and contact details all above the fold on the desktop contact page. By contrast, the second build's bulky four-card KPI strips push every contact and deal off-screen on mobile and push open tasks, activity history, and the note composer below the fold on desktop, alongside polish slips like clipped search placeholders and truncated activity rows."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Built on 17 November 2026 on the design package as it then stood, by the seven leading settings and by Astra 6.2 and Sol 6.2. Both sides were given the one request and nothing else. The case has no shell.",
+  "The plain builds by Opus xhigh and Astra 6 ultra are the ones saved from an earlier pass: a plain build does not depend on the skill, so it is not made twice. Every with-skill build was made on the current package.",
+  "Nothing was fixed in any build. Three with-skill builds, by Astra 6 at both settings and by Sol 6.1, ship their own fonts in a way a browser blocks when a page is opened from a file, which this request requires, so they are shown with fallback fonts.",
+  "Sol 6.1's first with-skill run built nothing: it read six of the skill's files and answered “What would you like me to work on?” after 20 seconds. That is a run that did not attempt the request, so it was set aside and the build was made once more. The build shown is the second.",
+  "Gemini 4 Carbon ran out of time on both builds, twice, at the case's first limit of 40 minutes. The limit was raised to 90, the same as the character screen's, and its two builds were made again; they took 38 and 45 minutes. Every other build was made under the 40 minute limit.",
+  "Gemini 4 Neon’s API builds were made on 25 November 2026, and its Antigravity builds were remade on 28 November 2026 with outbound network access and an unmentioned OpenAI key in the environment (matching Claude’s environment; neither CRM build generated images). The design package’s main file had gained four lines since 17 November, so Neon’s with-skill builds were made on that revision. Every build here was judged blind from its screenshots by three judges: Opus 5.5 xhigh, Sol 6.1 xhigh, and Gemini 4 Neon xhigh in Antigravity.",
+  "Ratings on this page are weighted for visual glance (glance 35%, distinct 25%, crafted 20%, clear 15%, complete 5%), while the per-build tables keep all five raw dimension scores visible. In addition, all 12 with-skill builds were compared directly against other models in a 3-regular blind desktop visual-glance tournament (18 matchups × 2 orders × 3 judges = 108 blind votes per case)."
+ ],
+ "shortTitle": "CRM",
+ "weights": {
+  "glance": 0.35,
+  "distinct": 0.25,
+  "crafted": 0.2,
+  "clear": 0.15,
+  "complete": 0.05
+ },
+ "tournament": {
+  "label": "Desktop visual glance",
+  "arm": "with",
+  "shots": [
+   "contacts-desktop",
+   "pipeline-desktop",
+   "contact-desktop"
+  ],
+  "judges": [
+   "claude:claude-opus-5-5@xhigh",
+   "codex:gpt-6.2-sol@xhigh",
+   "antigravity:gemini-4-neon@xhigh"
+  ],
+  "comparisons": [
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "First (Relay) opens calm and polished: it has generous spacing, photo avatars, branded company icons and a striking dark-green pipeline banner with an orange ribbon, so each screen has one obvious focal point. Second (Daybook) has a more distinctive serif identity and useful overdue cues, but at a glance it reads denser and less finished, with a crowded five-column board of truncated card text, the deals dropdown stacked awkwardly above the Add deal button, and the email address wrapping mid-word on the contact page."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay hits harder at first glance: the deep green hero band with the orange ribbon, three big pipeline numbers, company logos, photo avatars and generous white space make each screen read instantly and feel finished. Daybook's serif masthead and teal palette are tasteful and suited to the job, but its screens are mostly text, and the pipeline's five crowded columns of truncated cards under a four-stat strip feel denser and flatter to scan."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "slight",
+    "why": "Daybook's screens are calmer and read at once: the dark teal sidebar, large serif titles and roomy rows lead the eye straight to the overdue next steps, the pipeline fits all five stages without cut-off cards, and the contact page has one obvious focus in its next-step callout. Alder's warm paper palette and serif numbers look more editorial, but it fills each screen with tabs, filters, pill badges, Move links, cut-off follow-up text and a busy stack of buttons and fields, so it takes longer to see what matters."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "slight",
+    "why": "Daybook's dark teal sidebar and bold slab-serif headings give it a stronger identity at first glance, and its screens are calmer: the contact page centres on one overdue next step, and the contacts list reads as plain-language next actions. Alder has a refined warm-paper, editorial look, but every screen adds more tabs, filters, KPI strips and form controls, so it reads denser, even though Daybook has small flaws such as the awkwardly stacked pipeline header controls and a wrapped email address."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook opens calmer and is easier to take in at a glance: airy spacing, large serif names and dollar figures, and a five-column pipeline that fits on one screen give each page one obvious focus, such as the 'Next step' card on the contact page. Alder's warm paper palette and serif headings feel well designed, but every screen is packed with KPI strips, filters, Move controls, truncated follow-up text and side panels, so it reads as a dense dashboard rather than something a salesperson can scan between calls."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook's screens are calm and airy, with large serif names and dollar figures. Each one has a single obvious focal point: the five-column pipeline fits on one screen, the contacts table is easy to scan, and the contact page leads with one next step. Alder has a pleasant warm, paper-like palette and serif headings, but it piles on a sidebar, a KPI strip, tabs, filters, Move buttons, cut-off follow-up text and several badges, so it reads as a dense dashboard rather than a screen you take in at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "slight",
+    "why": "Tallybook has its own look: a tally-mark logo, serif headings and serif dollar figures, and a warm, calm palette. Each screen gives you one thing to look at first, such as the red past-due warning on the pipeline or the Next step card on the contact page. Keel is polished, and its navy pipeline banner has more punch, but with a left sidebar, bright-blue buttons and tightly spaced sans-serif text it looks more like a generic SaaS template than something designed for this product."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "slight",
+    "why": "Keel is very polished, and its dark navy forecast banner gives the pipeline a strong focal point, but the bright blue sidebar, chip and card styling reads as a well-made generic SaaS template. Tallybook's serif headings and money figures give it a ledger-like identity of its own, and it puts what a salesperson needs at a glance up front, such as the past-due deal alert, stale-contact flags and a single 'Next step' card, though its contact page is a bit busier and the email address breaks awkwardly onto two lines."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Folio has a clear art direction: a deep forest-green sidebar, a warm cream canvas, soft pastel status chips and editorial headlines, all applied the same way on every screen, so it feels made for a relationship-minded sales team rather than taken from a template. Keel is crisper and higher-contrast, with a strong navy pipeline banner and a contact page headed by the person's name, but its bright-blue-on-white look reads as a generic SaaS dashboard, which outweighs Folio's slightly busier stat strips and slogan headlines."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Second has a clear art direction of its own: a deep green sidebar, warm cream surfaces, muted status colours and its own copy, so it feels made for a relationship-focused sales team. First is cleaner and has a sharper hierarchy, with the contact's name as the hero and a strong navy summary band on the pipeline, but its stock blue SaaS styling looks like a polished generic template, and that costs it slightly more than second's denser stat strips and lighter, lower-contrast type cost second."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Folio's deep green sidebar and cream canvas make a confident, consistent identity, and its pipeline fits all five stages as calm, uniform cards that you take in at a glance. Gather's light, terracotta-accented layout is airy, and its contact page leads well with the person's name, but the stage dropdown inside every deal card and the denser three-column contact page make it read as more generic and busier."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Second has the stronger art direction: the deep forest-green sidebar against a cream canvas gives it a distinct, branded mood, and its pipeline cards are cleaner, with no per-card stage dropdowns, so the five columns read at a glance. First is warm, airy and well-spaced with a nice terracotta accent and a better name-first focal point on the contact page, but its light sidebar and form-heavy pipeline cards feel closer to a generic template."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "Gather opens with a warm, committed art direction: a terracotta brand mark, generous whitespace, large editorial headlines and three big stats that give each screen one calm focal point. Kestrel is carefully crafted and well suited to its domain, with serif titles and clear urgency cues, but its tight teal tables, small-text kanban cards and packed contact page read as a dense working dashboard rather than something you take in at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "First opens on a calm, warm, editorial composition: big friendly headlines, a soft coral accent, generous whitespace and a three-number stat strip, so each screen has one obvious focal point and reads at a glance. Second has more character in its serif headings and slate-teal palette, and its overdue alerts are well signalled, but the denser tables, pipeline bars, filters and many small labels make it feel busier and harder to take in at once."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "slight",
+    "why": "Folio opens on calm, airy screens with a soft hero band, an illustrated card stack, photo avatars and colorful company marks, so each page has immediate visual warmth and a single obvious focal title. Kestrel has a more distinctive editorial look, with serif headings, a muted teal palette and urgent overdue states, but its pipeline stats strip, text-heavy deal cards and crowded contact page feel denser and take longer to absorb at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "slight",
+    "why": "Folio looks the most polished the moment it opens: generous whitespace, photo avatars, colourful company logos, an illustrated header and a calm periwinkle palette make each screen easy to take in with no effort, though its hero banners lean toward a SaaS template. Kestrel has more distinctive art direction, with serif headings, muted teal tones and red overdue cues that give a clear focal point, but its tables, stat strips, filters and long deal cards pack in more text and numbers, so it reads busier and less inviting at first glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Second has a real art direction: a deep green sidebar, serif display headings, a warm cream and terracotta palette, and warm copy like 'Small team. Big relationships.', so it feels made for a small, close sales team. First is clean and polished, with photo avatars, company logos and a 3D hero illustration, but its periwinkle hero banners and standard SaaS layout read as a generic template, which outweighs second's small flaws such as an unstyled owner dropdown and a cut-off search placeholder."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build has a distinct, warm editorial look made for a relationship-focused team: a deep green sidebar, serif headings, terracotta accents and soft cream surfaces carry the same voice across all three screens. The second is polished and easy to scan, with photo avatars, colourful company logos and a 3D hero illustration, but its indigo-on-white SaaS styling and banner-plus-table layout read as a well-made generic template rather than a product with its own identity."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build has a warm art direction made for this product: a deep green sidebar, a cream canvas, serif headings and one terracotta accent. Each screen opens on a calm focal point, such as the big Contacts or Deals pipeline title above three large stats, with generous spacing that a salesperson can take in between calls. The second build's dark Kestrel theme looks competent but reads as a dense, generic ledger, with rows of dropdown filters, small grey secondary text, truncated card footers, a pipeline whose last column is cut off at the right edge, and a contact page dominated by a form, so nothing on screen stands out as the thing to look at first."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Second has a distinct, art-directed look: a warm cream canvas, a deep green sidebar, serif headings and generous spacing, and each screen has one calm focal point, such as the large deal amounts on pipeline cards that all fit on the screen and the quiet contact profile. First is a polished but generic dark dashboard in which dense multi-column tables, a stats strip, filter rows, a form-heavy contact page and a pipeline column cut off at the right edge compete for attention, so it reads as busier and less immediately glanceable."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "slight",
+    "why": "Kestrel's warm dark theme, serif headings and copper accent give it a stronger mood, but it has visible craft slips: the pipeline's Negotiation column is cut off at the right edge, owner avatars wrap awkwardly in the contacts table, and the contact page opens on a dense form instead of the person. Daybook is lighter and more conventional, yet it gives each screen one clear focal point (the oversized $1.35M pipeline total, the Next step card on the contact page), and its wide display type, double-rule details and tidy columns fit the screen without breaking."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "clear",
+    "why": "Daybook opens on crisp, high-contrast screens, each with one obvious focal point: a bold display headline, a large $1.35M pipeline figure, and a highlighted next step on the contact page, all set on calm spacing with ledger-style rules. Kestrel's warm dark serif look is moodier and more distinctive, but its small low-contrast text, rows of filters and buttons, truncated card text and clipped Negotiation column make it denser and harder to take in at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Second opens with a confident, art-directed look: a warm orange brand mark, a dark green pipeline hero with sculpted ribbon art, real avatars and company logos, and roomy cards, so each screen reads calm and is easy to take in at a glance. First has careful typography and is focused on the product, but it is a nearly monochrome blue-grey field of dense tables and figures, and its pipeline in particular stacks many numbers and warnings with no single focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay looks art-directed at first glance: a warm palette with an orange accent, real avatar photos and company logo marks, and a deep-green pipeline banner with a sculptural orange ribbon that gives each screen one focal point. Daybook has a distinctive display face and ledger-style rules, but its screens are walls of figures, weighted forecasts, warnings and stalled flags in a plain blue-and-grey palette, so they read as a dense working tool you have to scan rather than something you take in at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay looks branded and art-directed at a glance: it has a strong logo, photo avatars, colored company marks, a bold dark-green pipeline banner with an orange ribbon graphic, and generous white space, so each screen has one obvious focal point. Alder's warm paper tones and serif headings are tasteful, but every screen is packed with KPI rows, filters, badges, due-date notes and buttons, so it reads as a dense table rather than something you take in immediately."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay looks calm and polished at a glance: generous whitespace, a confident logo, photo avatars, coloured company marks and a pipeline hero banner with orange ribbon art and three large numbers, so the eye lands on one thing right away. Alder's serif headings and warm palette give it some character, but each screen is packed with filters, metric strips, truncated follow-up text, Move links and form controls, so it reads as busy rather than instantly readable."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "slight",
+    "why": "First opens on a warm, spacious composition with an editorial headline, a terracotta accent and soft cream surfaces, so every screen feels calm, polished and clearly branded. Second has a stronger product focus, with a serif wordmark and overdue next steps that pull the eye, but its denser rows, tightly packed pipeline cards and rough spots (a wrapped email address, truncated card text, a stray dropdown above Add deal) make it read as more utilitarian at first glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "slight",
+    "why": "Daybook's restrained deep-teal and serif art direction is built around what a salesperson needs between calls, so the overdue next steps in red become the one thing you see right away on the contacts list and the contact page. Gather has more surface warmth and drama with its terracotta palette and big editorial headlines, but it spends the screen on template chrome such as a workspace switcher, pinned contacts, a promo card, KPI strips and slogan copy, which pushes the actual contacts and deals down and spreads the focus."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "slight",
+    "why": "Folio has more polish and immediate impact, with photo avatars, company logos and a 3D illustration, but its large decorative hero banners and soft lavender style read as a generic SaaS template, and they take up about a third of each screen. Tallybook has a distinct editorial identity, with serif headings and a tally-mark logo, and each screen has one clear focus: big stage totals and a past-due alert on the pipeline, and a prominent next step on the contact page. That outweighs its plainer initials avatars and an awkwardly wrapped email address."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "slight",
+    "why": "Folio makes the stronger first impression: photo avatars, colored company logos, a 3D illustrated hero and tidy status chips make every screen feel rich and human, and its contact page is calm with one clear focal header. Tallybook has a more distinctive, ledger-like art direction with serif headings and money figures and a pipeline you take in at a glance, but its flat grey-blue surfaces and lack of imagery read as plainer, even though Folio's hero banners lean toward a familiar SaaS template and push content down."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "gemini:gemini-4-neon@xhigh",
+    "margin": "slight",
+    "why": "First has a distinct art direction, with serif display type, a muted teal-and-ink palette and warm status colours, and its red overdue alerts give the salesperson an obvious place to look; it looks designed for this sales desk, though it is denser and the pipeline's fifth column is cut off. Second is calmer and has a strong navy pipeline banner, but its bright blue, rounded-card look reads as a generic SaaS template, and its tightly tracked type and same-looking status chips leave each screen with less character and hierarchy."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "slight",
+    "why": "Keel opens on calm, airy screens with large confident type and one clear focal point on each: the navy pipeline banner with its big $153,300 total, a clean contacts table, and an uncluttered contact header. You take each in instantly, even though the blue-accent SaaS look is fairly generic. Kestrel has the more distinctive art direction, with a serif display face, muted teal palette and red overdue cues aimed at a salesperson. Its screens are denser, though: a metrics strip, a stacked bar, text-heavy deal cards, a clipped fifth pipeline column, and a contact page packed with a composer, tabs and several detail panels, so it takes more reading to grasp at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio pairs a warm cream canvas and deep green sidebar with large, friendly headlines and lots of spacing, so each screen has one calm focal point: the headline and stat strip, then a tidy table or kanban that is easy to scan. Kestrel's dark, serif, orange-accented look has more character, but its screens are denser and noisier: the pipeline's last column is cut off, card text is truncated, and the contact page is a heavy wall of forms, selects and dossier fields, so it takes more effort to read at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio's cream and forest-green palette, roomy spacing and big friendly headlines give each screen one calm focal point: the pipeline fits all five columns and the contact page reads at a glance. Kestrel's dark serif look has real character, but its pages are dense with filters, form fields and small grey text, and the pipeline's last column is cut off at the right edge, so it feels heavier and less polished to take in quickly."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Second has a distinct, deliberate art direction: a deep green sidebar, serif display headings, a warm cream background and a terracotta accent make it feel built for a relationship-focused small team rather than a generic SaaS dashboard, and its spacious pipeline cards and calm contact page are easy to read at a glance. First is clean and well made, but its cool grey-and-blue palette, dense full-width table and number-heavy pipeline header full of KPIs and stalled warnings read as a capable but generic, crowded business tool, with no single calm focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "First has a deliberate art direction: a deep green sidebar, a cream canvas, serif headings and a terracotta accent. The calm layout puts one large headline and three summary figures above roomy cards, so each screen reads instantly and looks made for a relationship-focused sales team. Second is crisp and competent but reads as a generic blue-accented SaaS dashboard, and its pipeline in particular is dense with dollar figures, win rates, warnings and stalled-deal notes that make the eye work before it finds a focal point."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s forest-green pipeline summary and orange ribbon give the board an immediate focal point, while its crisp typography and muted company icons make the cards easy to scan. Daybook’s overdue cues draw the eye to useful next steps, but Relay’s more generous spacing and clearer grouping make the contacts list and individual record feel calmer at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s orange ribbon gives the forest-green pipeline summary an immediate focal point, while generous spacing and small, colorful company marks make the contacts easy to scan. Daybook’s serif headings have character, but its tightly packed deal cards and repeated status labels make the pipeline harder to take in at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "antigravity:gemini-4-neon@xhigh",
+    "margin": "clear",
+    "why": "Alder’s warm paper tones, serif headings and fine rules give it the feel of a sales dossier, with clearly separated pipeline lanes and an overdue banner that catches the eye immediately. Daybook’s dark sidebar dominates its paler work area, and the tightly packed pipeline cards make individual deals harder to pick out at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "Daybook’s deep teal sidebar, bold serif headings, and open spacing give it a distinct identity and make the next step easy to spot on both contact screens. Alder’s extra tabs, badges, and repeated deal controls compete for attention across its otherwise polished screens."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook’s slim navigation, serif deal values, and recurring tally marks give it a distinct identity, while its even card rhythm and prominent next-step panel make the pipeline and contact page easy to scan. Alder’s warm palette has character, but its persistent sidebar, separate forecast strip, and busier deal cards compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "slight",
+    "why": "Tallybook’s compact top navigation, generous spacing and prominent serif figures make the contact rows and pipeline totals easy to scan. Alder’s warm palette and overdue banner give the contact page a strong focal point, but the persistent sidebar, KPI strip and busier deal cards divide attention across the other screens."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel’s navy pipeline banner, restrained status colors, and spacious contact timeline give each screen an immediate focal point. Tallybook’s serif headings add character, and its pale surfaces give key totals and actions less visual emphasis."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook’s serif figures, tally marks, and fine rules give all three screens a distinctive ledger style. Its compact pipeline summary keeps deal cards high on the page, and the contact page makes the next follow-up easy to spot between calls."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "slight",
+    "why": "Keel’s bold headings and restrained blue accents make the contact names, latest activity, and pipeline total easy to spot. Folio’s forest-green palette gives it more character, while its slogan headlines, metrics strip, and open note composer push the contact list and recent activity farther down."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel’s bold type gives each screen an immediate focal point, from the contact list and the named profile to the pipeline total set against a patterned navy banner. Folio’s forest-green palette and botanical branding have character, but its broad summaries and editorial headlines push the contacts and recent activity down the page."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Folio’s forest-green sidebar and soft sage accents give all three screens a coherent identity, and its compact deal cards make amounts and dates easy to scan across the pipeline. Gather gives the contact’s name a stronger focal point, but the repeated stage menus interrupt the rhythm of its deal board."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Folio’s forest-green sidebar and soft sage surfaces give the three screens a cohesive identity, and its compact pipeline cards make stages and deal values easy to scan. Gather makes the contact name a stronger focal point on the profile page, and its persistent sidebar callout and repeated stage selectors compete with the main content elsewhere."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "Gather’s warm neutrals, restrained terracotta accents, and generous spacing give the contact list, pipeline, and profile a calm, cohesive look with clear focal points. Kestrel’s serif headings add character, but the repeated alerts, dense controls, and crowded deal cards compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "Gather’s warm neutrals, rust accents, and generous spacing give all three views a coherent identity and make the contact name and deal values easy to pick out. Kestrel makes overdue work easy to spot, but its compact controls, repeated badges, and partially visible pipeline column make the screens feel busier on arrival."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio gives each screen a clear focal point, from the illustrated contact directory to the pipeline total and the contact’s portrait, then uses generous spacing and consistent typography to make the details easy to scan. Kestrel’s serif headings and overdue cues have character, but its dense deal cards, partially clipped pipeline column, and prominent activity form make the screens feel busier on opening."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio’s periwinkle headers, illustrated contact cards, and portraits give it a cohesive visual identity, while generous spacing makes the contacts, deal stages, and contact history easy to scan. Kestrel’s serif headings and overdue accents have character, but its dense deal cards and prominent note form compete for attention, and the last pipeline column is clipped."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "slight",
+    "why": "Gather’s forest-green sidebar, warm paper tones, and serif headings give all three screens a cohesive identity. Its prominent deal values and softly shaded lanes make the pipeline easy to scan, though the contacts list feels busier than Folio’s."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "slight",
+    "why": "Folio gives each page a clear focal point, and its portraits and company marks make contacts and deals easy to pick out between calls. Gather’s forest-green sidebar and serif headings give it a more distinctive personality, but its summary strips and side panels pull attention away from the main work."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Gather’s cream canvas, forest-green sidebar, and editorial serif headings give it a distinctive identity, while generous spacing makes contact rows and deal stages easy to scan. On the contact page, the profile, conversation, and next follow-up have clear places to land, while Kestrel’s dense dark panels and muted labels make the eye work harder."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Gather’s forest-green sidebar, warm ivory canvas, and expressive serif headings give it a distinct identity, while generous spacing makes contact names and deal values easy to spot. Kestrel’s dark palette is cohesive, but tightly packed rows and nested controls make the next action harder to pick out at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "clear",
+    "why": "Daybook’s crisp table rules make the contact list easy to scan, and the oversized pipeline total and prominent next-step panel give the other two screens clear focal points. Kestrel’s warm palette and serif headings give it character, but its muted labels and similarly shaded panels make deal and contact details harder to pick out."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "slight",
+    "why": "Daybook’s bold navy typography and crisp rules make the pipeline total, contact names and next steps immediately easy to pick out. Kestrel’s warm dark palette and serif headings give it a distinctive identity, though its muted labels and similarly weighted panels make the eye work harder."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s forest-green pipeline banner and orange ribbon create a distinctive focal point, and generous spacing makes the contact list and profile easy to scan. Daybook’s denser columns, repeated dividers, and competing figures make it harder to know where to look first."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s deep-green pipeline banner and orange ribbon give the board a distinct focal point, while generous spacing and small company marks make the cards and contact rows easy to scan. Daybook’s bold typography and prominent next step on the contact page work well, but the tightly packed figures and status cues make its list and pipeline busier at first glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s deep green pipeline banner and orange ribbon give the board a distinct focal point, while its generous spacing makes contact names and details easy to pick out. Alder’s serif headings and warm palette are cohesive, but its closely packed controls and secondary text compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay’s forest-green pipeline banner and orange ribbon make the totals the first thing you see, while generous spacing and consistent iconography keep the contacts list and detail page easy to scan. Alder’s serif headings and overdue cues give it character, but its dense tables and tightly packed controls make more elements compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "The second build’s warm neutrals, rust accents, and generous spacing give all three screens a distinct identity and make the main headings easy to find. Daybook’s closely ruled contact table and tightly packed deal cards make for a busier first glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "Gather’s warm neutrals, restrained rust accents, and generous spacing give the CRM a distinct identity and make contact names and deal values easy to pick out. Daybook’s overdue callout gives the contact page a strong focal point, but its tightly packed pipeline cards and clipped labels make the board slower to scan."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio’s lavender headers, crisp typography, and recurring portraits and company marks give the CRM a cohesive identity and make the contact profile and pipeline total immediately recognizable. Tallybook’s closely matched blue-gray panels and cards make its screens feel flatter and leave the eye with fewer cues about where to land."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook’s serif headings and deal values, double rules, and compact navigation give all three screens a coherent sales-ledger identity. The pipeline stages and the contact’s next step are immediately visible, while Folio’s large lavender banners draw the eye above the work."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel’s generous spacing and strong type hierarchy make the contact list and activity timeline easy to scan, and its navy summary anchors a pipeline with all five stages visible. Kestrel’s serif headings give it character, and its repeated urgency cues and text-heavy deal cards compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel uses generous spacing and strong type to make contact names easy to scan, gives the pipeline a clear focal point with its patterned navy summary, and fits all five stages on screen. Kestrel has distinctive serif headings and readily visible follow-up cues, but its denser cards and prominent activity form make the pipeline and contact page harder to take in at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio’s forest-green sidebar and soft status colors give it a distinct identity, while even spacing and clearly separated columns make the pipeline easy to scan. Kestrel’s low-contrast text, tightly packed contact rows, and cropped pipeline column make details harder to pick out at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "slight",
+    "why": "Folio’s forest-green sidebar, pale surfaces, and generous spacing give the three screens a cohesive look and make contact statuses and deal stages easy to spot. Kestrel has distinctive serif headings and rust accents, though its muted labels, denser rows, and clipped pipeline edge take more effort to scan."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Gather’s forest-green rail, warm paper palette, and serif headings give all three screens a distinctive identity. Its spacious pipeline cards and clearly divided contact profile are easier to take in at a glance, while Daybook’s dense rows and repeated bold figures compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Gather’s serif headings, warm paper tones, and forest-green sidebar give all three screens a distinct identity, while generous spacing makes contact names and deal stages easy to pick out. Daybook clearly flags next steps and overdue deals, but its dense rows and competing figures make the list and pipeline busier at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay makes a much stronger first impression with cohesive product art direction—pairing warm neutrals, real owner photos, color-coded company marks, and a striking forest-green pipeline banner with sculptural ribbon artwork that anchors the hierarchy effortlessly. Daybook has a thoughtful editorial teal-and-serif aesthetic, but it feels noticeably denser and less polished at a glance due to monochrome initials, cramped five-column pipeline cards with widespread text truncation, an awkwardly stacked pipeline header, and a mid-word email wrap on the contact page."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay delivers much stronger immediate art direction and visual polish across all three screens, uniting a warm stone-and-white palette, deep forest-green and vermilion accents, photographic team avatars, custom company marks, and a striking dark-green ribbon hero banner on the pipeline. Its airy four-column board and cleanly framed contact views read effortlessly at a glance, whereas Daybook feels flatter and more cramped, with misaligned stacked pipeline header controls, pervasive mid-word name truncation across its five-column board, and an awkward mid-word email wrap on the contact page."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "antigravity:gemini-4-neon@xhigh",
+    "margin": "clear",
+    "why": "Alder establishes a warmer, more bespoke editorial identity at first glance—combining parchment surfaces, refined serif headings and metric numerals, crisp double-rule headers, and four airy pipeline columns that scan effortlessly. While Daybook's contacts table is calmer and avoids text truncation, its visual polish is undercut by misaligned stacked header controls and a cramped five-column pipeline board, a mint-tinted overdue alert, and a mid-word wrapped email address on the contact page."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "antigravity:gemini-4-neon@xhigh",
+    "margin": "clear",
+    "why": "Alder achieves a warmer, more cohesive editorial polish across all three screens, pairing a calm parchment-and-stone palette, serif numerals, and spacious four-column pipeline cards that read effortlessly at a glance. While Daybook's high-contrast sidebar and uncluttered contacts list are strong, visible craft slips—like the awkwardly stacked header controls and tightly truncated five-column cards on the pipeline, plus a mid-word wrapped email on the contact page—break its visual composure."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook's minimal top navigation, refined ledger typography with serif numerals and double-rule dividers, and generous whitespace make all three screens immediately calm and scannable—most notably on the pipeline, where all five stages and every deal card fit cleanly above the fold with zero truncation. Although Alder has an appealing warm-stone and deep-teal palette, its persistent sidebar, extra filter tabs, KPI strip, and repeated card controls crowd the viewport, resulting in truncated follow-up text on contacts and clipped cards and activity entries at the bottom of the pipeline and contact screens."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook wins at first glance with a calm, sidebar-free layout whose generous spacing, serif dollar figures, and five-bar stage indicators let the entire five-stage pipeline, contacts table, and contact view read effortlessly above the fold. Although Alder has an appealing warm stone-and-teal palette, its persistent sidebar, pipeline KPI strip, extra toolbars, and denser three-column contact view add visual clutter that truncates table text and clips pipeline cards and activity entries at the viewport edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook immediately feels purpose-built and art-directed rather than templated, uniting a refined ledger aesthetic—editorial serif titles and currency figures, double hairline rules, progressive stage-bar meters, and a spacious full-width top bar—with restrained color that makes deal values, stale follow-ups, overdue alerts, and the contact's Next Step stand out effortlessly. Keel is crisp and well-aligned, with a striking dark navy summary banner on its pipeline, but reads more like a generic blue-and-white SaaS template whose sparse sidebar, duplicate contact search inputs, and repetitive status pills dilute first-glance hierarchy."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook feels genuinely art-directed rather than templated, pairing ledger-inspired serif headings and currency figures, double hairline dividers, progressive stage bars, and a full-width top bar that makes deal values, stale contacts, and overdue risk readable at a glance. Although the second build brings a punchy navy pipeline banner and a tidier contact detail screen without Tallybook's awkward email wrap or oversized empty note composer, its mostly empty two-link sidebar, redundant search and back chrome, and uniform blue status pills give it a more generic SaaS dashboard feel."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel delivers far stronger glanceability and calmer composition across every screen, opening straight onto a spacious contacts directory, a striking deep-navy focal banner above a fully visible pipeline board, and a balanced contact page anchored by the person's name, activity timeline, and active deal. While folio brings a warm, distinctive forest-green palette, its busier sidebar, stacked four-metric KPI strips, large empty note composer, and marketing-slogan headers crowd out and clip the core details a salesperson needs at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel delivers much calmer, more immediate glanceability across all three views, pairing restrained chrome with a clear focal hierarchy—from the uncluttered Contacts list and art-directed navy Pipeline banner to the name-first Contact page surfacing activity, details, and related deals at once. While folio has an appealing warm botanical palette, its slogan-style headlines, repeated four-metric bars and extra controls, and prominent empty note box crowd the top of each screen and push the actual contacts, deals, and conversation history down."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio delivers stronger immediate visual impact and cleaner figure-ground framing, pairing a deep forest-green sidebar and small-team roster with an airy alabaster workspace, warm ochre urgency accents, and distinct company badges. Its pipeline is also dramatically more glanceable and polished—fitting five full stages through Won with two compact cards per column—whereas Gather's pipeline is weighed down by redundant per-card stage dropdowns with clipped text that slice off the second row, outweighing Gather's better hero placement of the contact's name on the detail page."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio makes a stronger immediate visual impression, using a deep forest-green sidebar to frame a crisp off-white workspace with better top-bar alignment and a complete, unclipped sidebar layout. Its pipeline board is dramatically calmer and more glanceable—fitting five stages and ten uncluttered deal cards cleanly above the fold—whereas Gather feels flatter in contrast and loses polish to a cropped sidebar bottom and form-heavy stage dropdowns inside every deal card that chop off the second row, even though Gather handles the contact page's name-first headline hierarchy better."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "gemini:gemini-4-neon@xhigh",
+    "margin": "clear",
+    "why": "Kestrel feels genuinely art-directed for a sales desk, pairing crisp editorial serif headings, a restrained slate-and-petrol palette, and disciplined chrome with unmistakable focal cues—overdue badges, stalled-deal tags, a proportional pipeline bar, and a top action banner on the contact page—that make priorities readable in a glance. By contrast, gather. relies on warm but generic SaaS template tropes—a redundant top bar, motivational sidebar filler, oversized marketing headlines, and tall stat blocks—that push contacts and deals down the screen, leave deal urgency visually flat, and split the contact view across four competing vertical columns."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "gemini:gemini-4-neon@xhigh",
+    "margin": "clear",
+    "why": "Kestrel immediately reads as a bespoke editorial sales desk—pairing crisp serif display type, tabular numerals, and a restrained slate-and-teal palette with an instant visual hierarchy that spotlights overdue follow-ups, stalled deals, and proportional pipeline health without wasted chrome. While gather. uses a pleasant warm terracotta palette, its redundant top bar, sidebar promo card, and oversized KPI strips push the contacts list and single-row pipeline cards halfway down the screen, leaving items visually uniform with no immediate focal state."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio delivers stronger immediate visual polish and calm glanceability across all three views, pairing crisp portraits, distinct company marks, and a bespoke contacts hero with generous whitespace and a four-column pipeline that fits the desktop frame cleanly. Kestrel has a cohesive slate-and-serif palette, yet its monogram-only table, cramped select arrows, text-heavy deal cards with a clipped fifth pipeline column, and crowded contact-page composer make every screen noticeably denser and busier at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio delivers much stronger immediate visual impact and craft, pairing a cohesive soft-lavender banner system, custom spot illustration, photographic portraits, and distinct company marks with generous spacing across all three views. It also reads effortlessly at a glance—fitting its entire four-column pipeline cleanly in view beneath one focal value metric and keeping the contact page calm and uncluttered—whereas Kestrel's monogram-only rows, denser KPI and inline form controls, cramped native selects, and horizontally clipped pipeline column feel noticeably busier."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Gather makes a much stronger, more bespoke impression at first glance with its deep forest-green sidebar, warm ivory canvas, terracotta accents, and editorial serif hierarchy, culminating in a poised, immediately readable contact page tailored to a small team. Although Folio offers crisp micro-polish, calmer spacing on Contacts, and rich portraits and company marks, its familiar indigo-on-white SaaS aesthetic, tall gradient header banners, and sparse contact view make it feel closer to a generic template."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "slight",
+    "why": "Folio edges ahead at first glance with calmer, single-focus layouts on Contacts and Pipeline, richer imagery (photorealistic portraits, custom company logos, a clean card-stack hero graphic, and a color-coded pipeline bar), and spotless polish across its controls. Gather offers warmer, more distinctive editorial art direction with its dark green sidebar, serif typography, and better-composed contact page, but feels busier on the contacts screen with extra side panels and shows small polish flaws like a clipped search placeholder on the pipeline."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build immediately feels calmer and more editorial, pairing a deep forest-green sidebar with warm ivory surfaces, crisp serif headings, and airy spacing that make contacts, all four pipeline stages, and Maya's full profile readable in one effortless glance. While the second build has a handsome dark-mode aesthetic, its visual craft and hierarchy falter with the rightmost pipeline column clipped at the viewport edge, truncated card footers, inconsistent owner-cell wrapping in the contacts table, and an oversized note form that pushes Elena's conversation history down to the bottom of the screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second build has far stronger immediate visual appeal and craft, pairing a deep forest-green sidebar with a warm ivory canvas, refined serif typography, and airy hierarchy that makes contacts, all four pipeline stages, and a contact's recent context effortless to scan above the fold. By contrast, the first build feels dim and cramped at first glance, with low-contrast dark surfaces, a tall empty note form pushing the contact timeline to the bottom edge, and polish flaws including wrapped owner avatars, a right-clipped Negotiation column, and 'Preattentive stall alert' jargon."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "Daybook establishes a bespoke, high-contrast ledger aesthetic—complete with accounting double-rules, bold extended typography, and generous whitespace—that makes every screen immediately scannable, anchoring the pipeline with an unmistakable $1.35M hero figure and surfacing each contact's next step and overdue alerts at a glance. By contrast, Kestrel's dim dark-mode surfaces flatten visual hierarchy across equal-weight metrics and a form-heavy contact view, while visible craft flaws like clipped right-edge pipeline totals, truncated card summaries, and misaligned owner badges undermine its polish."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "clear",
+    "why": "Daybook delivers markedly stronger glanceability and visual hierarchy across all three views, pairing crisp daylight contrast and a cohesive double-ruled ledger motif with a dominant $1.35M pipeline headline, unclipped five-stage columns, and a calm contact page anchored by its next-step banner. While Kestrel has a stylish dark-editorial palette and serif headings, its lower-contrast metadata, equal-weight KPIs, clipped fourth pipeline column with truncated card footers, and heavier form chrome with competing coral CTAs make it slower and busier to read at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay makes a much stronger, more cohesive first impression with its warm stone, deep forest-green, and terracotta palette, photographic team avatars, custom company marks, and the art-directed ribbon hero banner on the pipeline view. Its generous spacing and calmer four-column layout make the contacts list and deals pipeline effortlessly scannable at a glance, whereas Daybook's monochrome gray chips, misaligned Owner column header, and cramped five-column pipeline with heavy numbers and repeated swap icons feel noticeably denser and more utilitarian despite a clean contact page."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay immediately lands as an art-directed product, pairing a warm off-white, deep forest green, and terracotta palette with bespoke ribbon artwork on the pipeline banner, photographic team avatars, custom company marks, and calm, well-spaced layouts. Daybook feels more utilitarian and visually crowded at first glance, with standard slate-and-blue styling, uniform grey square initials, a misaligned Owner table header, and a denser five-column pipeline, even though its individual contact page is cleanly structured."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay wins at first glance with stronger art direction and effortless scannability, pairing a crisp warm-neutral palette, photographic avatars, custom company marks, and a striking emerald-and-vermilion pipeline banner with generous, untruncated spacing. Although Alder has a refined warm-parchment editorial look and a structured contact dossier, its denser filter bars, wrapping and truncated card and table copy, and heavier concentration of inline controls make its screens noticeably busier to take in immediately."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Relay makes a much stronger first impression with cohesive brand art direction—pairing its forest-green and vermilion palette, photographic team avatars, custom company marks, and sculpted pipeline hero banner with generous breathing room. While Alder has a tasteful warm editorial palette and a well-structured contact dossier, its denser tables, repeated move controls, and truncated copy make the contacts and pipeline views feel busier and slower to scan at a glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "Daybook makes a stronger, more bespoke first impression with its deep teal sidebar, serif headings, and crisp hairline ledger framing, stripping away decorative chrome so each screen opens directly onto one unmistakable focal state—ranked overdue next steps, a full five-stage pipeline with a target bar, and an overdue next-step banner above the call logger. Gather has a pleasant warm palette and airy spacing, but marketing-style taglines, boilerplate workspace chrome, and oversized KPI bands eat half the viewport and push actual contacts and deals down to just four rows and one tall card per column, making it feel more like a generic SaaS template at a glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "Daybook pairs a dark pine sidebar, crisp serif headings, and a restrained ledger palette with immediate glanceability, letting a salesperson read overdue follow-ups, a full five-stage pipeline, and the contact's urgent next step the moment each screen opens. Although gather. has an appealing warm cream-and-terracotta palette and a balanced contact layout, its top chrome, marketing taglines, KPI banners, and sidebar filler card push the core contacts table and pipeline cards halfway down the screen so only four rows or one card per column appear above the fold."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Tallybook feels genuinely art-directed for a small sales team with its calm ledger aesthetic—pairing crisp serif titles and financial figures with double-rule dividers, top-bar framing that fits all five pipeline stages unclipped, and restrained semantic color that makes overdue deals, stale contacts, and a contact's next step pop at a glance. Although Folio brings warm portraits, custom company icons, and spotless polish, its familiar indigo-SaaS sidebar and oversized decorative hero banners eat vertical space—clipping pipeline cards and making the screens feel more like a generic modern template than an immediately readable sales workspace."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Folio delivers stronger immediate visual impact and polish across all three views through its cohesive lavender-and-indigo art direction, custom Contacts illustration, human portraits, distinct company marks, and focal segmented pipeline summary, paired with an effortlessly calm contact profile. Tallybook has clean editorial typography and fits its entire five-stage pipeline with clear overdue alerts above the fold, but feels more austere at a glance with repetitive initials circles, an empty note composer dominating the contact page, and an awkward mid-word email wrap."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Keel wins at first glance with calmer breathing room, sharper finishing polish, and an effortlessly scannable hierarchy across all three screens—anchored by a striking deep-navy pipeline summary banner above five cleanly fitting stage columns. Although Kestrel brings an appealing editorial serif and warm teal-and-paper palette, it feels noticeably busier and less composed at a glance, clipping the fifth pipeline column off the right edge, packing verbose cards and stacked form controls onto the contact view, and showing cramped select arrows."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The second build (Keel.) wins at first glance with calmer whitespace, sharper control polish, a bold navy pipeline banner that anchors the screen above five cleanly fitted columns, and a contact page that puts recent activity immediately in focus. Although Kestrel has a distinctive editorial serif-and-teal palette, its busier sidebar, horizontally clipped fifth pipeline column, cramped native select carets, and large always-open note composer make each screen noticeably denser and slower to scan between calls."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio makes a much calmer, more polished first impression with its deep forest sidebar, warm light canvas, generous whitespace, and a five-column deals pipeline that fits cleanly on screen with effortless hierarchy. Although Kestrel has distinctive dark editorial typography and gives the contact's name stronger headline prominence on the detail view, its denser low-contrast layouts feel heavier at a glance and are undermined by a clipped right-hand pipeline column, truncated card details, and uneven owner wrapping in the contacts table."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "Folio immediately feels calmer, fresher, and easier to scan between calls, pairing a deep forest-green sidebar with an airy warm-white workspace, generous spacing, and a five-column pipeline that fits cleanly at a glance. While Kestrel has an intentional dark editorial aesthetic, its lower-contrast surfaces feel heavier and less polished, undermined by visible layout flaws including a clipped Negotiation column on the pipeline, cramped truncated card footers, and wrapped owner badges in the contacts table."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build makes a much stronger immediate visual impression through its bespoke warm art direction—pairing a deep forest-green sidebar, ivory canvas, terracotta accents, and refined serif-and-sans typography—while keeping its four-column pipeline calmer and airier at a glance. Daybook shows admirable restraint with its double-rule ledger motif, bold $1.35M pipeline summary, and clear next-step focus on the contact page, but its cooler blue-and-grey palette, misaligned OWNER table header, and tighter five-column pipeline cards with repeated arrow icons look less visually polished overall."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The second build immediately feels genuinely art-directed for a small team, combining a deep forest sidebar, warm cream surfaces, terracotta accents, and refined serif-and-sans typography with airy, effortlessly readable pipeline cards and a balanced three-column contact page. Daybook is clean and structured with a subtle ledger motif, but its conventional cool-grey-and-blue palette, heavy wide display type, and denser five-column pipeline read as more utilitarian and template-like at first glance."
+   }
+  ]
+ }
+}

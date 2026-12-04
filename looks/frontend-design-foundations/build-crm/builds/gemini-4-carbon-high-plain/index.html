@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Canopy CRM — Vanguard Supply Sales Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <!-- Left Workspace Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-header">
+        <a href="#pipeline" class="brand-link" aria-label="Canopy CRM Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3L4 8.2V15.8L12 21L20 15.8V8.2L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12 12L20 8.2M12 12V21M12 12L4 8.2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title">Canopy</span>
+            <span class="brand-subtitle">Vanguard Supply</span>
+          </span>
+        </a>
+        <button type="button" class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Close navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Quick Command Search Trigger -->
+      <div class="sidebar-search-wrap">
+        <button type="button" class="cmd-trigger" id="cmdTrigger" title="Quick search (⌘K or /)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <span>Jump to contact or deal...</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+
+      <!-- Primary CRM Views -->
+      <nav class="sidebar-nav" aria-label="Main CRM views">
+        <div class="nav-group-label">Workspace</div>
+        <a href="#pipeline" class="nav-item" id="navPipeline" data-route="pipeline">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="5" height="16" rx="1.5"></rect>
+              <rect x="9.5" y="4" width="5" height="11" rx="1.5"></rect>
+              <rect x="16" y="4" width="5" height="14" rx="1.5"></rect>
+            </svg>
+          </span>
+          <span class="nav-label">Deals Pipeline</span>
+          <span class="nav-badge" id="navPipelineCount">0</span>
+        </a>
+
+        <a href="#contacts" class="nav-item" id="navContacts" data-route="contacts">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </span>
+          <span class="nav-label">Contacts</span>
+          <span class="nav-badge-group">
+            <span class="nav-alert-dot" id="navOverdueDot" hidden title="Contacts with overdue follow-ups"></span>
+            <span class="nav-badge" id="navContactsCount">0</span>
+          </span>
+        </a>
+
+        <a href="#contacts/c-elena" class="nav-item nav-item-contact" id="navContactRecord" data-route="contact-detail">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2.5"></rect>
+              <circle cx="12" cy="10" r="3"></circle>
+              <path d="M7 18c1.2-2.2 3-3.2 5-3.2s3.8 1 5 3.2"></path>
+            </svg>
+          </span>
+          <span class="nav-label-stack">
+            <span class="nav-label">Contact Profile</span>
+            <span class="nav-sublabel" id="navActiveContactName">Elena Rostova</span>
+          </span>
+        </a>
+      </nav>
+
+      <!-- Sales Team Filter -->
+      <div class="sidebar-section">
+        <div class="sidebar-section-header">
+          <span>Sales Team</span>
+          <button type="button" class="text-link-btn" id="clearRepFilterBtn" hidden>Show all</button>
+        </div>
+        <div class="rep-list" id="sidebarRepList"></div>
+      </div>
+
+      <!-- Pinned / Key Contacts -->
+      <div class="sidebar-section sidebar-section-grow">
+        <div class="sidebar-section-header">
+          <span>Starred Contacts</span>
+        </div>
+        <div class="pinned-contacts-list" id="sidebarPinnedContacts"></div>
+      </div>
+
+      <!-- Quota Attainment & Reset Footer -->
+      <div class="sidebar-footer">
+        <div class="quota-box" id="sidebarQuotaBox"></div>
+        <div class="sidebar-footer-actions">
+          <span class="workspace-date-hint">Anchor: May 15, 2025</span>
+          <button type="button" class="reset-btn" id="resetDemoBtn" title="Restore initial sample CRM data">Reset data</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Open navigation">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h18M3 12h18M3 18h18"></path>
+            </svg>
+          </button>
+          <div class="topbar-breadcrumb" id="topbarBreadcrumb"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="active-rep-pill" id="topbarRepPill" hidden></div>
+          <button type="button" class="btn btn-secondary btn-sm" id="topbarNewContactBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>New Contact</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm" id="topbarNewDealBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M12 5v14M5 12h14"></path>
+            </svg>
+            <span>New Deal</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="view-root" id="viewRoot" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Deal Inspector Slide-Over Drawer -->
+  <div class="drawer-overlay" id="dealDrawerOverlay" hidden>
+    <aside class="drawer" id="dealDrawer" role="dialog" aria-modal="true" aria-labelledby="dealDrawerTitle">
+      <div id="dealDrawerContent"></div>
+    </aside>
+  </div>
+
+  <!-- Add / Edit Contact Modal -->
+  <div class="modal-overlay" id="contactModalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalHeading">
+      <div class="modal-header">
+        <h2 id="contactModalHeading">New Contact</h2>
+        <button type="button" class="icon-btn" data-close-modal="contactModalOverlay" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="contactForm" class="modal-form">
+        <input type="hidden" id="cfId" />
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cfName">Full name <span class="req">*</span></label>
+            <input type="text" id="cfName" required placeholder="e.g. Nadia Patel" />
+          </div>
+          <div class="form-field">
+            <label for="cfRole">Title / Role <span class="req">*</span></label>
+            <input type="text" id="cfRole" required placeholder="e.g. VP of Supply Chain" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cfCompany">Company <span class="req">*</span></label>
+            <input type="text" id="cfCompany" required placeholder="e.g. Cascade Cold Freight" />
+          </div>
+          <div class="form-field">
+            <label for="cfIndustry">Industry</label>
+            <input type="text" id="cfIndustry" placeholder="e.g. 3PL & Warehousing" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cfEmail">Work email <span class="req">*</span></label>
+            <input type="email" id="cfEmail" required placeholder="nadia@company.com" />
+          </div>
+          <div class="form-field">
+            <label for="cfPhone">Direct phone</label>
+            <input type="text" id="cfPhone" placeholder="+1 (312) 555-0190" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="cfStatus">Buying role / Status</label>
+            <select id="cfStatus">
+              <option value="Decision Maker">Decision Maker</option>
+              <option value="Champion">Champion</option>
+              <option value="Economic Buyer">Economic Buyer</option>
+              <option value="Evaluator">Evaluator</option>
+              <option value="Active Buyer">Active Buyer</option>
+              <option value="Warm Lead">Warm Lead</option>
+              <option value="Customer">Customer</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="cfOwner">Assigned rep</label>
+            <select id="cfOwner"></select>
+          </div>
+          <div class="form-field">
+            <label for="cfLocation">City / Region</label>
+            <input type="text" id="cfLocation" placeholder="e.g. Denver, CO" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="cfCompanySize">Company size</label>
+            <input type="text" id="cfCompanySize" placeholder="e.g. 150 employees" />
+          </div>
+          <div class="form-field">
+            <label for="cfStack">Current system / stack</label>
+            <input type="text" id="cfStack" placeholder="e.g. NetSuite + Excel" />
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="cfSummary">Pinned sales context</label>
+          <textarea id="cfSummary" rows="3" placeholder="Key operational pain, timeline, budget authority, or intro context..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="contactModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="cfSubmitBtn">Save Contact</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- New Deal Modal -->
+  <div class="modal-overlay" id="dealModalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dealModalHeading">
+      <div class="modal-header">
+        <h2 id="dealModalHeading">Create New Deal</h2>
+        <button type="button" class="icon-btn" data-close-modal="dealModalOverlay" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="dealForm" class="modal-form">
+        <div class="form-field">
+          <label for="dfTitle">Deal name <span class="req">*</span></label>
+          <input type="text" id="dfTitle" required placeholder="e.g. Cascade 3-Hub Dispatch Rollout" />
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="dfContact">Primary contact <span class="req">*</span></label>
+            <select id="dfContact" required></select>
+          </div>
+          <div class="form-field">
+            <label for="dfCompany">Company <span class="req">*</span></label>
+            <input type="text" id="dfCompany" required placeholder="Auto-filled from contact" />
+          </div>
+        </div>
+        <div class="form-grid-3">
+          <div class="form-field">
+            <label for="dfValue">Annual value (USD) <span class="req">*</span></label>
+            <input type="number" id="dfValue" required min="1000" step="500" placeholder="48000" />
+          </div>
+          <div class="form-field">
+            <label for="dfStage">Pipeline stage</label>
+            <select id="dfStage"></select>
+          </div>
+          <div class="form-field">
+            <label for="dfCloseDate">Expected close <span class="req">*</span></label>
+            <input type="date" id="dfCloseDate" required value="2025-06-15" />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="dfOwner">Deal owner</label>
+            <select id="dfOwner"></select>
+          </div>
+          <div class="form-field">
+            <label for="dfPriority">Priority</label>
+            <select id="dfPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Standard">Standard</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="dfNextStep">Immediate next step</label>
+          <input type="text" id="dfNextStep" placeholder="e.g. Technical sandbox walkthrough on Tuesday" />
+        </div>
+        <div class="form-field">
+          <label for="dfNotes">Deal notes</label>
+          <textarea id="dfNotes" rows="2" placeholder="Scope, competing options, or commercial notes..."></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="dealModalOverlay">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add to Pipeline</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Command / Jump Palette (⌘K) -->
+  <div class="modal-overlay cmd-overlay" id="cmdModalOverlay" hidden>
+    <div class="cmd-dialog" role="dialog" aria-modal="true" aria-label="Quick search">
+      <div class="cmd-input-bar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input type="text" id="cmdSearchInput" placeholder="Search contacts, companies, or deals..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

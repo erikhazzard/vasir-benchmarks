@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Status — Chronicle of Valen</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/primitives.css">
+  <link rel="stylesheet" href="styles/components.css">
+</head>
+<body>
+  <a class="skip-link" href="#character-stage">Skip to character details</a>
+
+  <!-- Unified SVG Icon Sprite (1.5px stroke family + crisp filled 12px rarity marks) -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- UI & Navigation Icons -->
+      <symbol id="icon-cursor-diamond" viewBox="0 0 16 16">
+        <path d="M2 8L7 4L14 8L7 12L2 8Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="icon-crystal-mark" viewBox="0 0 24 24">
+        <path d="M12 2L18 9L12 22L6 9L12 2Z"></path>
+        <path d="M6 9H18"></path>
+        <path d="M12 2V22"></path>
+      </symbol>
+      <symbol id="icon-undo" viewBox="0 0 24 24">
+        <path d="M9 7L4 12L9 17"></path>
+        <path d="M4 12H15C18.3 12 20 14 20 17"></path>
+      </symbol>
+      <symbol id="icon-contrast" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 3V21"></path>
+        <path d="M12 7L17 12L12 17"></path>
+      </symbol>
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path d="M12 3L14 9L20 11L14 13L12 19L10 13L4 11L10 9L12 3Z"></path>
+        <path d="M19 4V7"></path>
+        <path d="M17.5 5.5H20.5"></path>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="M20 20L16.2 16.2"></path>
+      </symbol>
+      <symbol id="icon-chevron-down" viewBox="0 0 24 24">
+        <path d="M6 9L12 15L18 9"></path>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6L18 18"></path>
+        <path d="M18 6L6 18"></path>
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect x="5" y="11" width="14" height="10" rx="2"></rect>
+        <path d="M8 11V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V11"></path>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7H20"></path>
+        <path d="M9 7V4H15V7"></path>
+        <path d="M6 7L7 20H17L18 7"></path>
+        <path d="M10 11V16"></path>
+        <path d="M14 11V16"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="M5 13L9.5 17.5L19 7"></path>
+      </symbol>
+      <symbol id="icon-row-formation" viewBox="0 0 24 24">
+        <path d="M4 7H14"></path>
+        <path d="M10 3L14 7L10 11"></path>
+        <path d="M20 17H10"></path>
+        <path d="M14 13L10 17L14 21"></path>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 12 12">
+        <path d="M6 2L10.5 8.5H1.5L6 2Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="icon-arrow-down" viewBox="0 0 12 12">
+        <path d="M6 10L10.5 3.5H1.5L6 10Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+
+      <!-- Equipment Slot Icons -->
+      <symbol id="icon-sword" viewBox="0 0 24 24">
+        <path d="M19 5L10 14"></path>
+        <path d="M15 4H20V9"></path>
+        <path d="M7 11L13 17"></path>
+        <path d="M8 16L5 19"></path>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3L19 6V12C19 16.5 16 19.8 12 21C8 19.8 5 16.5 5 12V6L12 3Z"></path>
+        <path d="M12 7V17"></path>
+      </symbol>
+      <symbol id="icon-helm" viewBox="0 0 24 24">
+        <path d="M5 14V11C5 7.1 8.1 4 12 4C15.9 4 19 7.1 19 11V14"></path>
+        <path d="M4 14H20L18 19H14L12 16L10 19H6L4 14Z"></path>
+        <path d="M12 4V11"></path>
+      </symbol>
+      <symbol id="icon-armor" viewBox="0 0 24 24">
+        <path d="M8 4L12 7L16 4L20 7L18 12L17 20H7L6 12L4 7L8 4Z"></path>
+        <path d="M12 7V20"></path>
+      </symbol>
+      <symbol id="icon-ring" viewBox="0 0 24 24">
+        <circle cx="12" cy="14" r="6"></circle>
+        <path d="M9 6L12 3L15 6L12 8L9 6Z"></path>
+      </symbol>
+
+      <!-- Heraldic Job Sigils (minimal single-weight geometric marks) -->
+      <symbol id="icon-crest-spellblade" viewBox="0 0 24 24">
+        <path d="M12 2L14 15H10L12 2Z"></path>
+        <path d="M7 15H17"></path>
+        <path d="M12 15V22"></path>
+        <path d="M5 9L8 11L5 13"></path>
+        <path d="M19 9L16 11L19 13"></path>
+      </symbol>
+      <symbol id="icon-crest-sage" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="7"></circle>
+        <path d="M12 2V6"></path>
+        <path d="M12 18V22"></path>
+        <path d="M2 12H6"></path>
+        <path d="M18 12H22"></path>
+        <path d="M12 8L14.5 12L12 16L9.5 12L12 8Z"></path>
+      </symbol>
+      <symbol id="icon-crest-dragoon" viewBox="0 0 24 24">
+        <path d="M12 2L16 10L12 8L8 10L12 2Z"></path>
+        <path d="M12 8V22"></path>
+        <path d="M5 13L12 16L19 13"></path>
+      </symbol>
+      <symbol id="icon-crest-machinist" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <circle cx="12" cy="12" r="8"></circle>
+        <path d="M12 2V4"></path>
+        <path d="M12 20V22"></path>
+        <path d="M2 12H4"></path>
+        <path d="M20 12H22"></path>
+        <path d="M12 8V12L15 14"></path>
+      </symbol>
+
+      <!-- Rarity Geometric Marks (crisp filled micro-shapes for 12px legibility) -->
+      <symbol id="icon-rarity-common" viewBox="0 0 12 12">
+        <circle cx="6" cy="6" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"></circle>
+      </symbol>
+      <symbol id="icon-rarity-rare" viewBox="0 0 12 12">
+        <path d="M6 1.5L10.5 6L6 10.5L1.5 6L6 1.5Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="icon-rarity-relic" viewBox="0 0 12 12">
+        <path d="M6 1L7.5 4.5L11 6L7.5 7.5L6 11L4.5 7.5L1 6L4.5 4.5L6 1Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+      <symbol id="icon-rarity-mythic" viewBox="0 0 12 12">
+        <path d="M6 1L9 4L6 7L3 4L6 1Z" fill="currentColor" stroke="none"></path>
+        <path d="M6 5L9 8L6 11L3 8L6 5Z" fill="currentColor" stroke="none"></path>
+      </symbol>
+
+      <!-- Elemental Icons (8 Final Fantasy elements) -->
+      <symbol id="icon-elem-fire" viewBox="0 0 24 24">
+        <path d="M12 3C15 7 18 10 18 14C18 17.5 15.3 20 12 20C8.7 20 6 17.5 6 14C6 11.2 7.8 9 9.5 7.5C9.5 9.5 10.5 10.5 11.5 11C11 8 11.5 5.2 12 3Z"></path>
+      </symbol>
+      <symbol id="icon-elem-ice" viewBox="0 0 24 24">
+        <path d="M12 3V21"></path>
+        <path d="M4.2 7.5L19.8 16.5"></path>
+        <path d="M19.8 7.5L4.2 16.5"></path>
+        <path d="M9.5 5.5L12 8L14.5 5.5"></path>
+        <path d="M9.5 18.5L12 16L14.5 18.5"></path>
+      </symbol>
+      <symbol id="icon-elem-lightning" viewBox="0 0 24 24">
+        <path d="M13 3L6 13H12L11 21L18 11H12L13 3Z"></path>
+      </symbol>
+      <symbol id="icon-elem-earth" viewBox="0 0 24 24">
+        <path d="M3 19L9 8L13.5 14.5L16.5 11L21 19H3Z"></path>
+      </symbol>
+      <symbol id="icon-elem-wind" viewBox="0 0 24 24">
+        <path d="M3 9H15C17 9 18.5 7.7 18.5 6C18.5 4.3 17 3 15 3C13.6 3 12.4 3.8 12 5"></path>
+        <path d="M3 14H18C19.8 14 21 15.2 21 17C21 18.8 19.8 20 18 20C16.6 20 15.5 19.2 15 18"></path>
+        <path d="M3 19H10"></path>
+      </symbol>
+      <symbol id="icon-elem-water" viewBox="0 0 24 24">
+        <path d="M12 3C12 3 6 10.2 6 14.5C6 17.8 8.7 20.5 12 20.5C15.3 20.5 18 17.8 18 14.5C18 10.2 12 3 12 3Z"></path>
+      </symbol>
+      <symbol id="icon-elem-holy" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4"></circle>
+        <path d="M12 2V5"></path>
+        <path d="M12 19V22"></path>
+        <path d="M2 12H5"></path>
+        <path d="M19 12H22"></path>
+        <path d="M5 5L7.2 7.2"></path>
+        <path d="M16.8 16.8L19 19"></path>
+        <path d="M19 5L16.8 7.2"></path>
+        <path d="M7.2 16.8L5 19"></path>
+      </symbol>
+      <symbol id="icon-elem-dark" viewBox="0 0 24 24">
+        <path d="M19 14.5A7.5 7.5 0 1 1 9.5 5A6 6 0 0 0 19 14.5Z"></path>
+      </symbol>
+
+      <!-- Status Effect Icons -->
+      <symbol id="icon-status-haste" viewBox="0 0 24 24">
+        <path d="M4 12H15"></path>
+        <path d="M11 7L16 12L11 17"></path>
+        <path d="M16 7L21 12L16 17"></path>
+      </symbol>
+      <symbol id="icon-status-shell" viewBox="0 0 24 24">
+        <path d="M12 4L19 8V15L12 20L5 15V8L12 4Z"></path>
+      </symbol>
+      <symbol id="icon-status-regen" viewBox="0 0 24 24">
+        <path d="M12 5V19"></path>
+        <path d="M5 12H19"></path>
+      </symbol>
+      <symbol id="icon-status-protect" viewBox="0 0 24 24">
+        <path d="M12 3L19 6V12C19 16.5 16 19.8 12 21C8 19.8 5 16.5 5 12V6L12 3Z"></path>
+      </symbol>
+      <symbol id="icon-status-silence" viewBox="0 0 24 24">
+        <path d="M5 15V9H9L14 5V19L9 15H5Z"></path>
+        <path d="M17 9L21 15"></path>
+        <path d="M21 9L17 15"></path>
+      </symbol>
+      <symbol id="icon-status-critical" viewBox="0 0 24 24">
+        <path d="M12 3L21 19H3L12 3Z"></path>
+        <path d="M12 10V14"></path>
+        <path d="M12 17H12.01"></path>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="layout-shell">
+    <!-- Top Screen Command Header -->
+    <div class="ui-surface ui-surface--elevation-2 ui-surface--framed">
+      <header class="screen-header">
+        <div class="screen-header__brand">
+          <div class="screen-header__mark" aria-hidden="true">
+            <svg class="ui-icon ui-icon--md">
+              <use href="#icon-crystal-mark"></use>
+            </svg>
+          </div>
+          <div class="screen-header__titles">
+            <span class="screen-header__eyebrow">Chronicle of Valen</span>
+            <h1 class="screen-header__title">Character Status</h1>
+          </div>
+        </div>
+
+        <div class="screen-header__controls">
+          <button
+            type="button"
+            id="undo-btn"
+            class="ui-button ui-button--secondary is-disabled"
+            disabled
+          >
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+              <use href="#icon-undo"></use>
+            </svg>
+            <span id="undo-label">Undo Change</span>
+          </button>
+
+          <button
+            type="button"
+            id="palette-btn"
+            class="ui-button ui-button--ghost"
+            aria-pressed="false"
+          >
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+              <use href="#icon-contrast"></use>
+            </svg>
+            <span id="palette-label">Palette: Standard</span>
+          </button>
+        </div>
+      </header>
+    </div>
+
+    <!-- Main Asymmetric 3-Zone Workspace -->
+    <div class="layout-workspace">
+      <!-- Left Rail: Active Party Roster -->
+      <nav class="layout-workspace__rail" aria-label="Party roster">
+        <div class="ui-surface ui-surface--elevation-2 ui-surface--framed">
+          <section class="party-rail">
+            <div class="party-rail__header">
+              <h2 class="party-rail__title">Active Party</h2>
+              <span class="party-rail__count" id="party-count">4 / 4</span>
+            </div>
+
+            <div class="party-rail__list" id="party-list" role="group" aria-label="Select party member">
+              <!-- Rendered by scripts/app.js -->
+            </div>
+
+            <div class="party-rail__footer">
+              <div class="party-rail__fund">
+                <span class="party-rail__fund-label">Treasury</span>
+                <span class="party-rail__fund-value" id="party-gil">48,250 Gil</span>
+              </div>
+              <p class="party-rail__location" id="party-location">Citadel of Aethel — Upper Cloister</p>
+            </div>
+          </section>
+        </div>
+      </nav>
+
+      <!-- Center Dominant Stage: Hero Identity + Tabbed Loadout / Abilities / Chronicle -->
+      <main id="character-stage" class="layout-workspace__stage">
+        <div class="layout-stack">
+          <!-- Hero Identity & Vitals Banner -->
+          <div class="ui-surface ui-surface--elevation-3 ui-surface--framed">
+            <section class="hero-banner" id="hero-banner" aria-label="Selected character summary">
+              <!-- Rendered by scripts/app.js -->
+            </section>
+          </div>
+
+          <!-- Tabbed Character Workspace -->
+          <div class="ui-surface ui-surface--elevation-2 ui-surface--framed">
+            <section class="stage-panel" aria-label="Character loadout and details">
+              <div class="ui-tab__list" id="stage-tablist" role="tablist" aria-label="Character sections">
+                <button
+                  type="button"
+                  id="tab-equipment"
+                  class="ui-tab__item is-selected"
+                  role="tab"
+                  aria-selected="true"
+                  aria-controls="panel-equipment"
+                  data-stage-tab="equipment"
+                >
+                  Equipment &amp; Armory
+                </button>
+                <button
+                  type="button"
+                  id="tab-abilities"
+                  class="ui-tab__item"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-abilities"
+                  data-stage-tab="abilities"
+                  tabindex="-1"
+                >
+                  Abilities &amp; Aetherite
+                </button>
+                <button
+                  type="button"
+                  id="tab-chronicle"
+                  class="ui-tab__item"
+                  role="tab"
+                  aria-selected="false"
+                  aria-controls="panel-chronicle"
+                  data-stage-tab="chronicle"
+                  tabindex="-1"
+                >
+                  Chronicle &amp; Mastery
+                </button>
+              </div>
+
+              <!-- Panel 1: Equipment Loadout + Armory Browser -->
+              <div
+                id="panel-equipment"
+                class="stage-panel__body"
+                role="tabpanel"
+                aria-labelledby="tab-equipment"
+              >
+                <div class="layout-stack">
+                  <section class="equip-loadout" aria-label="Equipped gear slots">
+                    <div class="equip-loadout__header">
+                      <h2 class="equip-loadout__title">Equipped Loadout</h2>
+                      <div class="layout-cluster layout-cluster--tight">
+                        <button
+                          type="button"
+                          id="optimize-btn"
+                          class="ui-button ui-button--secondary ui-button--compact"
+                        >
+                          <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                            <use href="#icon-sparkles"></use>
+                          </svg>
+                          <span>Optimize Gear</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="layout-grid layout-grid--slots" id="equip-slots">
+                      <!-- 6 labeled equipment slots rendered by scripts/app.js -->
+                    </div>
+                  </section>
+
+                  <section class="armory-browser" aria-label="Armory inventory and item comparison">
+                    <div class="armory-browser__header">
+                      <h2 class="armory-browser__title">Armory Satchel</h2>
+                      <span class="armory-browser__summary" id="armory-summary">Showing all gear</span>
+                    </div>
+
+                    <div class="ui-tab__list" id="armory-filter-tabs" role="tablist" aria-label="Filter armory by slot">
+                      <!-- Slot filter tabs rendered by scripts/app.js -->
+                    </div>
+
+                    <div class="armory-browser__toolbar">
+                      <div class="ui-input">
+                        <span class="ui-input__icon" aria-hidden="true">
+                          <svg class="ui-icon ui-icon--sm">
+                            <use href="#icon-search"></use>
+                          </svg>
+                        </span>
+                        <label class="sr-only" for="armory-search">Search armory items</label>
+                        <input
+                          id="armory-search"
+                          class="ui-input__control"
+                          type="search"
+                          placeholder="Search by item name, trait, or rarity…"
+                          autocomplete="off"
+                        >
+                        <button
+                          type="button"
+                          id="armory-search-clear"
+                          class="ui-input__clear is-hidden"
+                          aria-label="Clear search query"
+                        >
+                          <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                            <use href="#icon-close"></use>
+                          </svg>
+                        </button>
+                      </div>
+
+                      <div class="ui-select">
+                        <label class="sr-only" for="armory-sort">Sort armory items</label>
+                        <select id="armory-sort" class="ui-select__control">
+                          <option value="power">Sort: Highest Power</option>
+                          <option value="rarity">Sort: Rarity Tier</option>
+                          <option value="name">Sort: Name (A–Z)</option>
+                          <option value="equipped">Sort: Equipped First</option>
+                        </select>
+                        <span class="ui-select__chevron" aria-hidden="true">
+                          <svg class="ui-icon ui-icon--sm">
+                            <use href="#icon-chevron-down"></use>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div class="armory-browser__split">
+                      <div
+                        class="armory-browser__list"
+                        id="armory-list"
+                        role="listbox"
+                        aria-label="Armory items"
+                      >
+                        <!-- Armory rows rendered by scripts/app.js -->
+                      </div>
+
+                      <div class="ui-surface ui-surface--elevation-1">
+                        <aside class="item-inspector" id="item-inspector" aria-label="Selected item comparison">
+                          <!-- Live comparison inspector rendered by scripts/app.js -->
+                        </aside>
+                      </div>
+                    </div>
+                  </section>
+                </div>
+              </div>
+
+              <!-- Panel 2: Abilities & Aetherite Crystals -->
+              <div
+                id="panel-abilities"
+                class="stage-panel__body is-hidden"
+                role="tabpanel"
+                aria-labelledby="tab-abilities"
+              >
+                <div class="ability-deck" id="ability-deck">
+                  <!-- Rendered by scripts/app.js -->
+                </div>
+              </div>
+
+              <!-- Panel 3: Chronicle, Mastery & Status Resistances -->
+              <div
+                id="panel-chronicle"
+                class="stage-panel__body is-hidden"
+                role="tabpanel"
+                aria-labelledby="tab-chronicle"
+              >
+                <div class="chronicle-panel" id="chronicle-panel">
+                  <!-- Rendered by scripts/app.js -->
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+
+      <!-- Right Column: Persistent Live-Previewing Stat & Elemental Affinity Ledger -->
+      <aside class="layout-workspace__ledger" aria-label="Character attributes, combat parameters, and elemental affinities">
+        <div class="ui-surface ui-surface--elevation-2 ui-surface--framed">
+          <section class="stat-ledger" id="stat-ledger">
+            <!-- Rendered by scripts/app.js -->
+          </section>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Destructive Discard (XAG 115: Review -> Confirm -> Undo) -->
+  <div
+    id="discard-modal"
+    class="ui-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="discard-modal-title"
+    aria-describedby="discard-modal-desc"
+  >
+    <div class="ui-modal__backdrop" id="discard-modal-backdrop"></div>
+    <div class="ui-modal__container">
+      <div class="ui-surface ui-surface--elevation-5 ui-surface--framed">
+        <div class="ui-modal__panel">
+          <div class="ui-modal__header">
+            <h2 id="discard-modal-title" class="ui-modal__title">Discard Equipment</h2>
+            <button
+              type="button"
+              id="discard-modal-close"
+              class="ui-button ui-button--ghost ui-button--compact"
+              aria-label="Close discard dialog"
+            >
+              <svg class="ui-icon ui-icon--sm" aria-hidden="true">
+                <use href="#icon-close"></use>
+              </svg>
+            </button>
+          </div>
+
+          <p id="discard-modal-desc" class="ui-modal__body">
+            Removing this piece takes it out of your party armory. You can still restore it immediately from the undo banner.
+          </p>
+
+          <div class="ui-modal__summary" id="discard-modal-summary">
+            <!-- Populated with item name, rarity, slot -->
+          </div>
+
+          <div class="ui-modal__actions">
+            <button type="button" id="discard-cancel-btn" class="ui-button ui-button--secondary">
+              Keep Item
+            </button>
+            <button type="button" id="discard-confirm-btn" class="ui-button ui-button--danger-solid">
+              Discard Item
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Live Toast Region (with Undo support) -->
+  <div class="ui-toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="ui-toast__shell" id="toast-shell">
+      <div class="ui-surface ui-surface--elevation-4">
+        <div class="ui-toast__item" id="toast-item">
+          <div class="ui-toast__content">
+            <span class="ui-toast__message" id="toast-message"></span>
+          </div>
+          <div class="ui-toast__actions" id="toast-actions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/data.js" defer></script>
+  <script src="scripts/app.js" defer></script>
+</body>
+</html>

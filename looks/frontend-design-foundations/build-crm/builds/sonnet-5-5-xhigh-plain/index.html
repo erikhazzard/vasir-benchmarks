@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tern CRM</title>
+  <script>
+    // Set the theme before first paint so there's no flash: saved choice, else the OS setting.
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem('tern-theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/pipeline" aria-label="Tern home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 8h12M12 8v10"/></svg>
+        </span>
+        Tern
+      </a>
+
+      <nav class="nav" aria-label="Main">
+        <a class="nav-item" href="#/pipeline" data-nav="pipeline">
+          <span class="nav-icon" data-icon="kanban"></span>Pipeline
+          <span class="nav-count" id="count-deals" title="Open deals"></span>
+        </a>
+        <a class="nav-item" href="#/contacts" data-nav="contacts">
+          <span class="nav-icon" data-icon="users"></span>Contacts
+          <span class="nav-count" id="count-contacts" title="Contacts"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="nav-item theme-toggle" id="theme-toggle" type="button">
+          <span class="nav-icon" id="theme-icon"></span><span id="theme-label">Dark mode</span>
+        </button>
+        <div class="me">
+          <span class="avatar" aria-hidden="true">MO</span>
+          <span class="me-text">
+            <strong>Maya Okafor</strong>
+            <span>Head of Sales</span>
+          </span>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1">
+      <noscript><p style="padding:24px">Tern needs JavaScript to run. Nothing is sent anywhere; all data lives in this page.</p></noscript>
+    </main>
+  </div>
+
+  <div id="tip" class="tip" role="tooltip" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- New contact -->
+  <dialog id="contact-dialog" aria-labelledby="contact-dialog-title">
+    <form id="contact-form" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="contact-dialog-title">New contact</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="form-grid">
+        <label>First name<input name="first" required autocomplete="off"></label>
+        <label>Last name<input name="last" required autocomplete="off"></label>
+        <label class="span2">Email<input name="email" type="email" required autocomplete="off"></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="off"></label>
+        <label>Job title<input name="jobTitle" autocomplete="off"></label>
+        <label class="span2">Company<input name="company" list="company-list" required autocomplete="off"></label>
+        <label>Status
+          <select name="status">
+            <option value="lead">Lead</option>
+            <option value="prospect">Prospect</option>
+            <option value="customer">Customer</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </label>
+        <label>Owner<select name="owner"></select></label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Create contact</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="company-list"></datalist>
+
+  <!-- New deal -->
+  <dialog id="deal-dialog" aria-labelledby="deal-dialog-title">
+    <form id="deal-form" class="dialog-form">
+      <div class="dialog-head">
+        <h2 id="deal-dialog-title">New deal</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="form-grid">
+        <label class="span2">Deal name<input name="dealName" required autocomplete="off"></label>
+        <label class="span2">Contact<select name="contact" required></select></label>
+        <label>Value (USD)<input name="amount" type="number" min="0" step="100" required></label>
+        <label>Stage<select name="stage"></select></label>
+        <label>Expected close<input name="closeDate" type="date" required></label>
+        <label>Owner<select name="owner"></select></label>
+      </div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Create deal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

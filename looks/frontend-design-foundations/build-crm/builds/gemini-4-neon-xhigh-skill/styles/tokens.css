@@ -1,0 +1,394 @@
+/* ==========================================================================
+   Kestrel CRM — Design Tokens
+   Aesthetic direction: Editorial Architectural Ledger
+   All raw visual values live here. Components consume semantic tokens only.
+   ========================================================================== */
+
+@layer settings, base, layout, components, overrides;
+
+@layer settings {
+  :root {
+    /* ─────────────────────────────
+       Spacing (non-linear 4px base)
+       ───────────────────────────── */
+    --space-05: 0.125rem; /* 2px  */
+    --space-1: 0.25rem;   /* 4px  */
+    --space-2: 0.5rem;    /* 8px  */
+    --space-3: 0.75rem;   /* 12px */
+    --space-4: 1rem;      /* 16px */
+    --space-5: 1.5rem;    /* 24px */
+    --space-6: 2rem;      /* 32px */
+    --space-7: 3rem;      /* 48px */
+    --space-8: 4rem;      /* 64px */
+    --space-9: 6rem;      /* 96px */
+
+    /* ─────────────────────────────
+       Radii (concentric nesting math)
+       Outer - Padding = Inner:
+         16 - 8 = 8 (xl lane -> md card)
+         12 - 4 = 8 (lg menu -> md item)
+          8 - 4 = 4 (md track -> sm tab)
+       ───────────────────────────── */
+    --radius-sm: 0.25rem;   /* 4px  */
+    --radius-md: 0.5rem;    /* 8px  */
+    --radius-lg: 0.75rem;   /* 12px */
+    --radius-xl: 1rem;      /* 16px */
+    --radius-full: 9999px;
+
+    /* ─────────────────────────────
+       Z-index layers (named scale)
+       ───────────────────────────── */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+
+    /* ─────────────────────────────
+       Layout dimensions
+       ───────────────────────────── */
+    --nav-width: 15.5rem;        /* 248px */
+    --dossier-rail-width: 21rem; /* 336px */
+    --lane-min-width: 16.5rem;   /* 264px */
+    --measure-prose: 65ch;
+    --hit-min: 2.75rem;          /* 44px touch target floor */
+    --control-height-sm: 2rem;   /* 32px */
+    --control-height-md: 2.375rem; /* 38px */
+    --control-height-lg: 2.75rem;  /* 44px */
+    --textarea-min-height: 5.5rem;
+    --stage-bar-height: 0.5rem;  /* 8px */
+
+    /* ─────────────────────────────
+       Motion tokens (canonical names + Motion curves)
+       ───────────────────────────── */
+    --duration-0: 0ms;
+    --duration-100: 100ms;
+    --duration-125: 125ms;
+    --duration-150: 150ms;
+    --duration-200: 200ms;
+    --duration-250: 250ms;
+    --duration-300: 300ms;
+    --duration-spinner: 750ms;
+
+    --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);     /* ease-out-cubic (default) */
+    --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1); /* ease-in-out-cubic (movement) */
+    --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19); /* ease-in-cubic (permanent exit) */
+    --ease-snappy: cubic-bezier(0.165, 0.84, 0.44, 1);   /* ease-out-quart (toasts) */
+    --ease-hover: ease;
+
+    /* ─────────────────────────────
+       Typography (2 families, max 3 weights, 4px leading rhythm)
+       ───────────────────────────── */
+    --font-display: "Fraunces", Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --font-body: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", sans-serif;
+
+    --text-xs: 0.75rem;      /* 12px */
+    --text-sm: 0.875rem;     /* 14px */
+    --text-base: 1rem;       /* 16px */
+    --text-lg: 1.125rem;     /* 18px */
+    --text-xl: 1.25rem;      /* 20px */
+    --text-2xl: 1.75rem;     /* 28px */
+    --text-3xl: 1.875rem;    /* 30px */
+
+    --leading-xs: 1rem;      /* 16px */
+    --leading-sm: 1.25rem;   /* 20px */
+    --leading-base: 1.5rem;  /* 24px */
+    --leading-xl: 1.75rem;   /* 28px */
+    --leading-2xl: 2.25rem;  /* 36px */
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    --track-display: -0.02em;
+    --track-title: -0.012em;
+    --track-default: 0em;
+    --track-small: 0.01em;
+    --track-caps: 0.07em;
+
+    --numeric-features: "tnum" 1, "lnum" 1;
+
+    /* ─────────────────────────────
+       Semantic Colors — Light Mode Default
+       Neutrals tinted toward Prussian Ink hue (~202deg)
+       No pure #000, no pure #FFF, no untinted greys
+       ───────────────────────────── */
+    --color-surface: #F3F5F6;          /* architectural linen canvas */
+    --color-surface-alt: #E7ECEF;      /* recessed lanes, quiet rail */
+    --color-surface-raised: #FBFCFD;   /* crisp vellum cards & modals */
+    --color-surface-hover: #EDF1F4;    /* subtle row/item hover */
+    --color-surface-scrim: rgb(16 28 36 / 0.42);
+    --color-surface-sticky: rgb(243 245 246 / 0.88);
+
+    --color-text-primary: #132029;     /* deep Prussian-charcoal ink */
+    --color-text-secondary: #3E505D;   /* slate ink (~7.6:1 on canvas) */
+    --color-text-muted: #586B78;       /* drafting slate (~5.0:1 on canvas) */
+    --color-text-disabled: #7F919D;
+
+    --color-border: rgb(19 32 41 / 0.11);
+    --color-border-strong: rgb(19 32 41 / 0.22);
+    --color-border-hairline: rgb(19 32 41 / 0.08);
+
+    /* Primary Brand & Action — Prussian Ink */
+    --color-accent: #1B4D69;
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 86%, #0D1E28);
+    --color-accent-active: color-mix(in oklch, var(--color-accent) 78%, #0D1E28);
+    --color-accent-subtle: color-mix(in oklch, var(--color-accent) 10%, var(--color-surface));
+    --color-accent-on: #FBFCFD;
+
+    /* Selected / Current State — Deep Maritime Teal (distinct token) */
+    --color-selected: #0E6670;
+    --color-selected-surface: rgb(14 102 112 / 0.09);
+    --color-selected-border: rgb(14 102 112 / 0.32);
+
+    /* Success — Botanical Pine */
+    --color-success: #1E6B47;
+    --color-success-surface: rgb(30 107 71 / 0.10);
+    --color-success-border: rgb(30 107 71 / 0.26);
+
+    /* Warning — Ochre Amber */
+    --color-warning: #8F540E;
+    --color-warning-surface: rgb(143 84 14 / 0.11);
+    --color-warning-border: rgb(143 84 14 / 0.28);
+
+    /* Danger — Brick Crimson */
+    --color-danger: #B02A24;
+    --color-danger-hover: color-mix(in oklch, var(--color-danger) 86%, #240807);
+    --color-danger-surface: rgb(176 42 36 / 0.10);
+    --color-danger-border: rgb(176 42 36 / 0.28);
+    --color-danger-on: #FBFCFD;
+
+    /* Disabled controls */
+    --color-disabled-surface: #E3E8EC;
+    --color-disabled-border: rgb(19 32 41 / 0.08);
+
+    /* Stage telemetry bar tones (harmonized muted architectural inks) */
+    --color-stage-qualified: #6B8291;
+    --color-stage-discovery: #3A6B88;
+    --color-stage-proposal: #1B4D69;
+    --color-stage-negotiation: #0E6670;
+    --color-stage-won: #1E6B47;
+
+    /* Avatar monogram subtle tints (slate-harmonized, quiet) */
+    --color-avatar-a-bg: #DCE6EC;
+    --color-avatar-a-fg: #1B4D69;
+    --color-avatar-b-bg: #DAE8E4;
+    --color-avatar-b-fg: #1B5A46;
+    --color-avatar-c-bg: #EAE3D5;
+    --color-avatar-c-fg: #6E4A16;
+    --color-avatar-d-bg: #E7DFDF;
+    --color-avatar-d-fg: #6E2F2C;
+
+    /* ─────────────────────────────
+       Two-Stack Elevation Shadow System (shadows.md)
+       Light: ambient 1px ring + diffusion 1->3->6->12->24->48, spread -(blur/2)
+       Dark: inset catch-light + inset ring + dark grounding stack
+       ───────────────────────────── */
+    --shadow-color: rgb(19 32 41 / 0.065);
+    --shadow-focus-halo: 0 0 0 2px color-mix(in srgb, var(--color-accent) 22%, transparent);
+
+    /* Dark mode shadow color tokens */
+    --dm-hi-base: rgb(255 255 255 / 0.02);
+    --dm-hi-mid: rgb(255 255 255 / 0.05);
+    --dm-hi-high: rgb(255 255 255 / 0.08);
+    --dm-hi-peak: rgb(255 255 255 / 0.11);
+
+    --dm-ring-base: rgb(255 255 255 / 0.03);
+    --dm-ring-mid: rgb(255 255 255 / 0.05);
+    --dm-ring-high: rgb(255 255 255 / 0.07);
+
+    --dm-drop: rgb(0 0 0 / 0.22);
+
+    --dm-outline-3: rgb(0 0 0 / 0.12);
+    --dm-outline-4: rgb(0 0 0 / 0.14);
+    --dm-outline-5: rgb(0 0 0 / 0.16);
+    --dm-outline-6: rgb(0 0 0 / 0.18);
+    --dm-outline-7: rgb(0 0 0 / 0.20);
+
+    /* Light structure tokens */
+    --shadow-light-elevation-0:
+      0px 0px 0px 1px var(--shadow-color);
+
+    --shadow-light-elevation-1:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color);
+
+    --shadow-light-elevation-2:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color);
+
+    --shadow-light-elevation-3:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color);
+
+    --shadow-light-elevation-4:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color);
+
+    --shadow-light-elevation-5:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color),
+      0px 24px 24px -12px var(--shadow-color);
+
+    --shadow-light-elevation-6:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color),
+      0px 24px 24px -12px var(--shadow-color),
+      0px 48px 48px -24px var(--shadow-color);
+
+    /* Dark structure tokens */
+    --shadow-dark-elevation-0: none;
+
+    --shadow-dark-elevation-1:
+      inset 0 0 0 1px var(--dm-ring-base);
+
+    --shadow-dark-elevation-2:
+      inset 0 1px 0 0 var(--dm-hi-base),
+      inset 0 0 0 1px var(--dm-ring-base),
+      0 1px 1px -0.5px var(--dm-drop);
+
+    --shadow-dark-elevation-3:
+      inset 0 1px 0 0 var(--dm-hi-mid),
+      inset 0 0 0 1px var(--dm-ring-base),
+      0 0 0 1px var(--dm-outline-3),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop);
+
+    --shadow-dark-elevation-4:
+      inset 0 1px 0 0 var(--dm-hi-mid),
+      inset 0 0 0 1px var(--dm-ring-mid),
+      0 0 0 1px var(--dm-outline-4),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop);
+
+    --shadow-dark-elevation-5:
+      inset 0 1px 0 0 var(--dm-hi-high),
+      inset 0 0 0 1px var(--dm-ring-mid),
+      0 0 0 1px var(--dm-outline-5),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop);
+
+    --shadow-dark-elevation-6:
+      inset 0 1px 0 0 var(--dm-hi-high),
+      inset 0 0 0 1px var(--dm-ring-high),
+      0 0 0 1px var(--dm-outline-6),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop),
+      0 24px 24px -12px var(--dm-drop);
+
+    --shadow-dark-elevation-7:
+      inset 0 1px 0 0 var(--dm-hi-peak),
+      inset 0 0 0 1px var(--dm-ring-high),
+      0 0 0 1px var(--dm-outline-7),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop),
+      0 24px 24px -12px var(--dm-drop),
+      0 48px 48px -24px var(--dm-drop);
+
+    /* Production shadow aliases (Light default) */
+    --shadow-sunken: var(--shadow-light-elevation-0);
+    --shadow-elevation-0: var(--shadow-light-elevation-0);
+    --shadow-elevation-1: var(--shadow-light-elevation-1);
+    --shadow-elevation-2: var(--shadow-light-elevation-2);
+    --shadow-elevation-3: var(--shadow-light-elevation-3);
+    --shadow-elevation-4: var(--shadow-light-elevation-4);
+    --shadow-elevation-5: var(--shadow-light-elevation-5);
+    --shadow-elevation-6: var(--shadow-light-elevation-6);
+  }
+
+  /* ─────────────────────────────
+     Dark Theme Override (class-based, no attribute selectors)
+     Raised surfaces are brighter than canvas; accents desaturated
+     ───────────────────────────── */
+  .crm-theme--dark {
+    --color-surface: #0E151A;
+    --color-surface-alt: #131C23;
+    --color-surface-raised: #1A262F;
+    --color-surface-hover: #202E38;
+    --color-surface-scrim: rgb(4 9 13 / 0.68);
+    --color-surface-sticky: rgb(14 21 26 / 0.90);
+
+    --color-text-primary: #ECF1F4;
+    --color-text-secondary: #B1C2CD;
+    --color-text-muted: #8499A7;
+    --color-text-disabled: #5C707E;
+
+    --color-border: #253440;
+    --color-border-strong: #344858;
+    --color-border-hairline: #1C2933;
+
+    --color-accent: #68B0D4;
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 88%, #FFFFFF);
+    --color-accent-active: color-mix(in oklch, var(--color-accent) 80%, #0E151A);
+    --color-accent-subtle: rgb(104 176 212 / 0.14);
+    --color-accent-on: #0B1922;
+
+    --color-selected: #5AC0C4;
+    --color-selected-surface: rgb(90 192 196 / 0.13);
+    --color-selected-border: rgb(90 192 196 / 0.36);
+
+    --color-success: #58BC8B;
+    --color-success-surface: rgb(88 188 139 / 0.13);
+    --color-success-border: rgb(88 188 139 / 0.32);
+
+    --color-warning: #E3A54F;
+    --color-warning-surface: rgb(227 165 79 / 0.14);
+    --color-warning-border: rgb(227 165 79 / 0.34);
+
+    --color-danger: #E3706B;
+    --color-danger-hover: color-mix(in oklch, var(--color-danger) 88%, #FFFFFF);
+    --color-danger-surface: rgb(227 112 107 / 0.14);
+    --color-danger-border: rgb(227 112 107 / 0.34);
+    --color-danger-on: #210B0A;
+
+    --color-disabled-surface: #151F27;
+    --color-disabled-border: #202E38;
+
+    --color-stage-qualified: #5D7484;
+    --color-stage-discovery: #4F88A8;
+    --color-stage-proposal: #68B0D4;
+    --color-stage-negotiation: #5AC0C4;
+    --color-stage-won: #58BC8B;
+
+    --color-avatar-a-bg: #1E3647;
+    --color-avatar-a-fg: #8BC4E0;
+    --color-avatar-b-bg: #1B3830;
+    --color-avatar-b-fg: #7CCBA4;
+    --color-avatar-c-bg: #3A301F;
+    --color-avatar-c-fg: #E3B56B;
+    --color-avatar-d-bg: #3D2526;
+    --color-avatar-d-fg: #E3928E;
+
+    --shadow-sunken: var(--shadow-dark-elevation-1);
+    --shadow-elevation-0: var(--shadow-dark-elevation-0);
+    --shadow-elevation-1: var(--shadow-dark-elevation-2);
+    --shadow-elevation-2: var(--shadow-dark-elevation-3);
+    --shadow-elevation-3: var(--shadow-dark-elevation-4);
+    --shadow-elevation-4: var(--shadow-dark-elevation-5);
+    --shadow-elevation-5: var(--shadow-dark-elevation-6);
+    --shadow-elevation-6: var(--shadow-dark-elevation-7);
+  }
+}

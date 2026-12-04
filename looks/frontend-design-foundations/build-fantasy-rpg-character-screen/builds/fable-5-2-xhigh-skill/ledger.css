@@ -1,0 +1,1279 @@
+/* ==========================================================================
+   Company Ledger — character screen
+   Direction: an illuminated expedition folio. The hero is painted in ink and
+   watercolor straight onto the vellum; their numbers are typeset around them
+   as ledger entries with dotted leaders. Light theme only, by design.
+
+   Order: fonts · tokens · base · layout primitives · UI primitives ·
+          product blocks · motion
+   ========================================================================== */
+
+/* Fonts: 4 WOFF2 files, Latin subset, self-hosted. `swap` everywhere: the
+   fallbacks are chosen for similar proportions, no metric overrides are
+   claimed because none were measured. */
+@font-face {
+  font-family: "Texturina";
+  src: url("assets/fonts/texturina-variable.woff2") format("woff2");
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("assets/fonts/alegreya-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer tokens, base, layout, primitives, blocks, motion;
+
+/* --------------------------------------------------------------------------
+   1. Tokens
+   -------------------------------------------------------------------------- */
+@layer tokens {
+  :root {
+    /* --- Spacing (base 4px) --- */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+
+    --space-0: 0.125rem; /* 2px: between a label and the thing it names */
+
+    /* --- Sizes --- */
+    --size-target: 2.75rem;   /* 44px: smallest thing a finger or cursor aims at */
+    --size-lozenge: 0.5rem;   /* the cursor mark on a choice row */
+    --size-pip: 0.4375rem;
+    --size-gauge: 0.5rem;
+    --size-gauge-sm: 0.375rem;
+    --size-face: 3.25rem;
+    --size-face-sm: 2.5rem;
+    --rule-thin: 1px;         /* hairlines, borders */
+    --rule-thick: 3px;        /* the masthead's double rule, the tab bar */
+    --focus-width: 2px;
+    --focus-offset: 2px;
+    --measure-text: 62ch;
+    --measure-note: 48ch;
+    --measure-caption: 38ch;
+    --press-scale: 0.97;      /* a button under a press */
+    --press-scale-row: 0.99;  /* a wide row moves less for the same feel */
+
+    /* --- Page columns --- */
+    --page-max: 94rem;
+    --rail-width: 16rem;
+    --plate-min: 17rem;
+    --sheet-min: 34rem;
+    --sheet-max: 41rem;
+
+    /* --- Radius: cut paper, so corners stay nearly square --- */
+    --radius-sm: 0.125rem;
+    --radius-md: 0.25rem;
+    --radius-full: 9999px;
+
+    /* --- Z-index layers --- */
+    --z-below: -1;
+    --z-base: 0;
+    --z-raised: 10;
+
+    /* --- Duration & easing --- */
+    --duration-100: 100ms;
+    --duration-150: 150ms;
+    --duration-200: 200ms;
+    --duration-250: 250ms;
+    --duration-300: 300ms;
+    --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+    /* 1 after a pointer press, 0 after a key press: changes made from the
+       keyboard are instant. Set by ledger.js; starts at 0 so nothing plays
+       on first paint. */
+    --motion: 0;
+
+    /* --- Pigments (raw palette: vellum, ink, and four illuminator's colors) --- */
+    --paper-100: oklch(0.972 0.014 88);
+    --paper-200: oklch(0.945 0.024 86);
+    --paper-300: oklch(0.905 0.032 84);
+    --ink-900: oklch(0.25 0.025 55);
+    --ink-700: oklch(0.4 0.03 58);
+    --ink-500: oklch(0.47 0.03 60);
+    --pigment-lapis: oklch(0.4 0.15 264);
+    --pigment-vermilion: oklch(0.52 0.19 31);
+    --pigment-verdigris: oklch(0.47 0.085 170);
+    --pigment-tyrian: oklch(0.45 0.14 330);
+    --pigment-orpiment: oklch(0.66 0.135 80);
+
+    /* --- Semantic colors --- */
+    --color-surface: var(--paper-200);
+    --color-surface-alt: var(--paper-300);
+    --color-surface-raised: var(--paper-100);
+    --color-text-primary: var(--ink-900);
+    --color-text-secondary: var(--ink-700);
+    --color-text-muted: var(--ink-500);
+    --color-border: color-mix(in oklch, var(--ink-900) 18%, transparent);
+    --color-border-strong: color-mix(in oklch, var(--ink-900) 55%, transparent);
+    --color-hover-wash: color-mix(in oklch, var(--ink-900) 6%, transparent);
+    --color-well: color-mix(in oklch, var(--ink-900) 5%, transparent);
+    --color-focus: var(--ink-900);
+
+    /* One accent, one meaning: the current choice and the primary action. */
+    --color-accent: var(--pigment-lapis);
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 84%, black);
+    --color-accent-wash: color-mix(in oklch, var(--color-accent) 10%, transparent);
+    --color-on-accent: var(--paper-100);
+
+    --color-danger: var(--pigment-vermilion);
+    --color-danger-wash: color-mix(in oklch, var(--color-danger) 9%, transparent);
+    --color-gain: var(--pigment-verdigris);
+    --color-gain-wash: color-mix(in oklch, var(--color-gain) 10%, transparent);
+    --color-loss: var(--pigment-vermilion);
+    --color-hp: var(--pigment-verdigris);
+    --color-mp: var(--pigment-tyrian);
+    --color-exp: var(--pigment-orpiment);
+    --color-rarity: var(--pigment-orpiment);
+    --color-rarity-edge: color-mix(in oklch, var(--pigment-orpiment) 70%, var(--ink-900));
+    --color-disabled-surface: var(--paper-300);
+    --color-disabled-text: var(--ink-500);
+    --color-plate-numeral: color-mix(in oklch, var(--ink-900) 9%, transparent);
+
+    /* --- Shadows: color apart from structure; ring + stacked diffusion --- */
+    --shadow-color: color-mix(in oklch, var(--ink-900) 8%, transparent);
+    --shadow-elevation-2:
+      0 0 0 1px var(--shadow-color),
+      0 1px 1px -0.5px var(--shadow-color),
+      0 3px 3px -1.5px var(--shadow-color);
+
+    /* --- Type: 2 families, 1.25 scale from 17 (13 · 17 · 21 · 26 · 40)
+           plus a 15 step for dense labels --- */
+    --font-display: "Texturina", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --font-body: "Alegreya Sans", "Gill Sans", "Gill Sans MT", "Trebuchet MS", "Segoe UI", sans-serif;
+    --text-xs: 0.8125rem;
+    --text-sm: 0.9375rem;
+    --text-base: 1.0625rem;
+    --text-lg: 1.3125rem;
+    --text-xl: 1.625rem;
+    --text-2xl: clamp(2.125rem, 1.5rem + 1.5vw, 2.75rem);
+    --text-3xl: clamp(5.5rem, 2.5rem + 6vw, 8.5rem);
+    --leading-xs: 1rem;
+    --leading-sm: 1.25rem;
+    --leading-base: 1.5rem;
+    --leading-lg: 1.75rem;
+    --leading-xl: 2rem;
+    --leading-tight: 1.1;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 700;
+    --weight-display: 600;
+    --track-caps: 0.08em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Base
+   -------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-regular);
+    font-variant-numeric: lining-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* The vellum: a neutral grain scan multiplied into the surface token, held
+     to the viewport so it never stretches with the page. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-below);
+    background-color: var(--color-surface);
+    background-image: url("assets/art/vellum-grain.jpg");
+    background-size: cover;
+    background-position: center;
+    background-blend-mode: multiply;
+    pointer-events: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  dl,
+  dd,
+  ul,
+  figure {
+    margin: 0;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-inline-size: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Layout primitives
+   -------------------------------------------------------------------------- */
+@layer layout {
+  /* Vertical flow with one gap. */
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-space, var(--space-4));
+    min-inline-size: 0;
+  }
+
+  /* Equal columns that fall to one when a column would go under 15rem. */
+  .layout-columns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--space-5) var(--space-6);
+  }
+
+  /* A list beside its detail; the detail drops below when both cannot fit. */
+  .layout-split {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--space-5) var(--space-6);
+  }
+  .layout-split > :first-child {
+    flex: 1 1 14rem;
+    min-inline-size: 0;
+  }
+  .layout-split > :last-child {
+    flex: 1.35 1 18rem;
+    min-inline-size: 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. UI primitives
+   -------------------------------------------------------------------------- */
+@layer primitives {
+  /* --- ui-sprite: holds the icon symbols, draws nothing itself --- */
+  .ui-sprite {
+    display: none;
+  }
+
+  /* --- ui-icon: one family (Lucide), one stroke weight --- */
+  .ui-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* --- ui-heading: a section title that rules off to the margin --- */
+  .ui-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+    color: var(--color-text-secondary);
+  }
+  .ui-heading::after {
+    content: "";
+    flex: 1;
+    block-size: var(--rule-thin);
+    background: var(--color-border);
+  }
+
+  /* --- ui-surface: the one raised thing, a slip of lighter paper --- */
+  .ui-surface {
+    --ui-surface-shadow: var(--shadow-elevation-2);
+    position: relative;
+    background: var(--color-surface-raised);
+    border-radius: var(--radius-md);
+    box-shadow: var(--ui-surface-shadow);
+  }
+  .ui-surface--elevation-2 {
+    --ui-surface-shadow: var(--shadow-elevation-2);
+  }
+
+  /* --- ui-slip: what a detail slip holds --- */
+  .ui-slip {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+  }
+  .ui-slip__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+  }
+  .ui-slip__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: var(--weight-display);
+    text-wrap: balance;
+  }
+  .ui-slip__kind {
+    flex-basis: 100%;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .ui-slip__text {
+    max-inline-size: var(--measure-text);
+    color: var(--color-text-secondary);
+  }
+  .ui-slip__note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .ui-slip__note--locked {
+    font-weight: var(--weight-medium);
+    color: var(--color-text-primary);
+  }
+  .ui-slip__actions {
+    display: grid;
+  }
+
+  /* --- ui-choice: pick one row. A real radio does the work; the lozenge is
+         the cursor. States come from the input, never from a class. --- */
+  .ui-choice {
+    position: relative;
+    display: grid;
+  }
+  .ui-choice__input {
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--space-3);
+    inline-size: 1px; /* kept in the tree for keyboard and screen readers */
+    block-size: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ui-choice__row {
+    position: relative;
+    display: grid;
+    align-content: start; /* rows in one grid line keep their first lines level */
+    min-block-size: var(--size-target);
+    /* 9px + one 24px line + 9px + 2px of border = the 44px minimum, so a
+       single line still sits centered */
+    padding: calc(var(--space-2) + 1px) var(--space-3) calc(var(--space-2) + 1px) var(--space-6);
+    border: var(--rule-thin) solid transparent; /* reserved so selecting never shifts layout */
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    /* Press feedback only. Choosing a row is instant; hover eases, below. */
+    transition: transform var(--duration-100) var(--ease-out);
+  }
+  .ui-choice__row::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-start: var(--space-3);
+    inline-size: var(--size-lozenge);
+    block-size: var(--size-lozenge);
+    border: var(--rule-thin) solid var(--color-border-strong);
+    translate: 0 -50%;
+    rotate: 45deg;
+  }
+  .ui-choice__row:active {
+    transform: scale(var(--press-scale-row));
+  }
+  .ui-choice__input:checked + .ui-choice__row {
+    background-color: var(--color-accent-wash);
+    border-color: var(--color-accent);
+  }
+  .ui-choice__input:checked + .ui-choice__row::before {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+  }
+  .ui-choice__input:focus-visible + .ui-choice__row {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ui-choice__row:hover {
+      background-color: var(--color-hover-wash);
+      transition:
+        background-color var(--duration-150) ease,
+        transform var(--duration-100) var(--ease-out);
+    }
+    .ui-choice__input:checked + .ui-choice__row:hover {
+      background-color: var(--color-accent-wash);
+    }
+  }
+
+  /* --- ui-tabs --- */
+  .ui-tabs {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .ui-tabs__list {
+    position: relative;
+    display: flex;
+    gap: var(--space-5);
+    border-block-end: var(--rule-thin) solid var(--color-border);
+  }
+  .ui-tabs__tab {
+    appearance: none;
+    min-block-size: var(--size-target);
+    padding: var(--space-2) var(--space-1);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: none;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: var(--weight-display);
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+  .ui-tabs__tab.is-selected {
+    color: var(--color-text-primary);
+  }
+  .ui-tabs__tab:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: calc(var(--focus-offset) * -1);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ui-tabs__tab:hover {
+      color: var(--color-text-primary);
+      transition: color var(--duration-150) ease;
+    }
+  }
+  /* A 1px bar stretched and slid by transform only. */
+  .ui-tabs__indicator {
+    position: absolute;
+    inset-block-end: calc(var(--rule-thin) * -1); /* sits on the list's hairline */
+    inset-inline-start: 0;
+    inline-size: 1px; /* unit width: scaleX() below sets the real one */
+    block-size: var(--rule-thick);
+    background: var(--color-accent);
+    transform-origin: 0 50%;
+    transform: translateX(var(--indicator-x, 0px)) scaleX(var(--indicator-width, 0));
+    transition: transform calc(var(--duration-200) * var(--motion)) var(--ease-in-out);
+    pointer-events: none;
+  }
+  .ui-tabs__panel {
+    animation: ui-tabs-reveal calc(var(--duration-150) * var(--motion)) var(--ease-out);
+  }
+  .ui-tabs__panel:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--space-2);
+  }
+
+  /* --- ui-gauge: a ruled scale bar. Fill is scaled, never resized. --- */
+  .ui-gauge {
+    --gauge-tone: var(--color-text-secondary);
+    position: relative;
+    display: block;
+    block-size: var(--size-gauge);
+    overflow: hidden;
+    border: var(--rule-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--color-well);
+  }
+  /* Quarter marks, drawn over the fill like the ticks on a rule. */
+  .ui-gauge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      to right,
+      transparent 0 calc(25% - 1px),
+      var(--color-border-strong) calc(25% - 1px) 25%
+    );
+    opacity: 0.55; /* ticks stay quieter than the gauge's own edge */
+  }
+  .ui-gauge__fill {
+    position: absolute;
+    inset: 0;
+    background: var(--gauge-tone);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--gauge-fill, 0));
+    transition: transform calc(var(--duration-300) * var(--motion)) var(--ease-in-out);
+  }
+  .ui-gauge--tone-hp {
+    --gauge-tone: var(--color-hp);
+  }
+  .ui-gauge--tone-mp {
+    --gauge-tone: var(--color-mp);
+  }
+  .ui-gauge--tone-exp {
+    --gauge-tone: var(--color-exp);
+  }
+  .ui-gauge--tone-danger {
+    --gauge-tone: var(--color-danger);
+  }
+  .ui-gauge--size-sm {
+    block-size: var(--size-gauge-sm);
+  }
+
+  /* --- ui-badge: only for a state the player must not miss --- */
+  .ui-badge {
+    --badge-tone: var(--color-text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--rule-thin) var(--space-2); /* optical: keeps the tag one text line tall */
+    border: var(--rule-thin) solid color-mix(in oklch, var(--badge-tone) 55%, transparent);
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.02em;
+    color: var(--badge-tone);
+    white-space: nowrap;
+  }
+  .ui-badge--tone-danger {
+    --badge-tone: var(--color-danger);
+    background: var(--color-danger-wash);
+  }
+  .ui-badge--tone-gain {
+    --badge-tone: var(--color-gain);
+    background: var(--color-gain-wash);
+  }
+
+  /* --- ui-rarity: gold pips, counted; the word says it again --- */
+  .ui-rarity {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+  .ui-rarity__pips {
+    display: inline-flex;
+    gap: var(--space-1);
+    padding-inline: var(--space-0);
+  }
+  .ui-rarity__pip {
+    inline-size: var(--size-pip);
+    block-size: var(--size-pip);
+    border: var(--rule-thin) solid var(--color-rarity-edge);
+    rotate: 45deg;
+  }
+  .ui-rarity__pip--filled {
+    background: var(--color-rarity);
+  }
+
+  /* --- ui-button --- */
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-block-size: var(--size-target);
+    padding: var(--space-2) var(--space-5);
+    border: var(--rule-thin) solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-wrap: balance;
+    cursor: pointer;
+    transition: transform var(--duration-100) var(--ease-out);
+  }
+  .ui-button--tone-primary {
+    background-color: var(--color-accent);
+    color: var(--color-on-accent);
+  }
+  .ui-button--tone-quiet {
+    border-color: var(--color-border-strong);
+    background-color: transparent;
+    color: var(--color-text-primary);
+  }
+  .ui-button:focus-visible {
+    outline: var(--focus-width) solid var(--color-focus);
+    outline-offset: var(--focus-offset);
+  }
+  .ui-button:active {
+    transform: scale(var(--press-scale));
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ui-button:hover {
+      transition:
+        background-color var(--duration-150) ease,
+        transform var(--duration-100) var(--ease-out);
+    }
+    .ui-button--tone-primary:hover {
+      background-color: var(--color-accent-hover);
+    }
+    .ui-button--tone-quiet:hover {
+      background-color: var(--color-hover-wash);
+    }
+  }
+  .ui-button:disabled {
+    border-color: var(--color-border);
+    background-color: var(--color-disabled-surface);
+    color: var(--color-disabled-text);
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* --- ui-empty: says why there is nothing, and what to do about it --- */
+  .ui-empty {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--color-well);
+    color: var(--color-text-secondary);
+  }
+  .ui-empty__title {
+    font-weight: var(--weight-bold);
+    color: var(--color-text-primary);
+  }
+  .ui-empty__text {
+    grid-column: 2;
+    max-inline-size: var(--measure-note);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Product blocks
+   -------------------------------------------------------------------------- */
+@layer blocks {
+  /* --- party-ledger: the page --- */
+  .party-ledger {
+    max-inline-size: var(--page-max);
+    margin-inline: auto;
+    padding: var(--space-5) clamp(var(--space-4), 2.5vw, var(--space-6)) var(--space-7);
+  }
+  .party-ledger__masthead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-6);
+    padding-block-end: var(--space-3);
+    border-block-end: var(--rule-thick) double var(--color-border-strong); /* a printer's double rule */
+  }
+  .party-ledger__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: var(--weight-display);
+    letter-spacing: 0.01em;
+  }
+  .party-ledger__journey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-5);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .party-ledger__fact {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+  .party-ledger__body {
+    display: grid;
+    grid-template-columns: var(--rail-width) minmax(var(--plate-min), 1fr) minmax(var(--sheet-min), var(--sheet-max));
+    align-items: start;
+    gap: var(--space-6);
+    padding-block-start: var(--space-5);
+  }
+  .party-ledger__announcer {
+    position: absolute;
+    inline-size: 1px; /* screen-reader only: equip results are announced here */
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* --- party-roster --- */
+  .party-roster {
+    container: roster / inline-size;
+    display: grid;
+    gap: var(--space-3);
+    min-inline-size: 0;
+  }
+  .party-roster__list {
+    display: grid;
+    gap: var(--space-2);
+  }
+  .party-roster__member {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+  .party-roster__face {
+    grid-row: 1 / span 2;
+    inline-size: var(--size-face);
+    block-size: var(--size-face);
+    border: var(--rule-thin) solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+    object-fit: cover;
+  }
+  .party-roster__identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+  .party-roster__name {
+    font-weight: var(--weight-bold);
+  }
+  .party-roster__rank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .party-roster__vitals {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: var(--space-1);
+    margin-block-start: var(--space-2);
+  }
+  .party-roster__vital {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) 3rem;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-text-secondary);
+  }
+  .party-roster__vital-label {
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--track-caps);
+  }
+  .party-roster__vital-value {
+    text-align: end;
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+    color: var(--color-text-primary);
+  }
+
+  /* Two across once the roster is no longer a narrow rail (a phone). There the
+     calling and the bar readings drop out; both are on the sheet below. */
+  @container roster (min-width: 19rem) {
+    .party-roster__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .party-roster__face {
+      inline-size: var(--size-face-sm);
+      block-size: var(--size-face-sm);
+    }
+    .party-roster__member {
+      column-gap: var(--space-2);
+    }
+    .party-roster__calling {
+      display: none;
+    }
+    .party-roster__vital {
+      grid-template-columns: 1.5rem minmax(0, 1fr);
+    }
+    .party-roster__vital-value {
+      display: none;
+    }
+  }
+  @container roster (min-width: 31rem) {
+    .party-roster__face {
+      inline-size: var(--size-face);
+      block-size: var(--size-face);
+    }
+    .party-roster__member {
+      column-gap: var(--space-3);
+    }
+    .party-roster__calling {
+      display: inline;
+    }
+    .party-roster__vital {
+      grid-template-columns: 1.5rem minmax(0, 1fr) 3rem;
+    }
+    .party-roster__vital-value {
+      display: block;
+    }
+  }
+  @container roster (min-width: 58rem) {
+    .party-roster__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  /* --- hero-plate: the painted figure. The plate multiplies into the page so
+         the watercolor sits in the vellum, not on a white card. --- */
+  .hero-plate {
+    position: sticky;
+    inset-block-start: var(--space-5);
+    display: grid;
+    gap: var(--space-3);
+    min-inline-size: 0;
+    mix-blend-mode: multiply;
+  }
+  .hero-plate__canvas {
+    position: relative;
+    inline-size: 100%;
+    aspect-ratio: 5 / 8;
+    max-block-size: min(46rem, calc(100dvh - 9.5rem));
+  }
+  .hero-plate__level {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    line-height: 0.78; /* cap-height trim so the numeral hangs from the top edge */
+    font-weight: var(--weight-bold);
+    letter-spacing: -0.03em;
+    color: var(--color-plate-numeral);
+    user-select: none;
+  }
+  /* Each plate hangs its numeral in whichever top corner the figure leaves clear. */
+  .hero-plate__level--end {
+    inset-inline: auto 0;
+  }
+  .hero-plate__figure {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: 50% 100%;
+    mix-blend-mode: multiply;
+    transform-origin: 50% 100%;
+    animation: hero-plate-arrive calc(var(--duration-250) * var(--motion)) var(--ease-out);
+  }
+  .hero-plate__caption {
+    max-inline-size: var(--measure-caption);
+    margin-inline: auto;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    text-align: center;
+    text-wrap: balance;
+  }
+  .hero-plate__number {
+    display: block;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  /* --- hero-sheet --- */
+  .hero-sheet {
+    display: grid;
+    gap: var(--space-5);
+    min-inline-size: 0;
+  }
+  .hero-sheet__header {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .hero-sheet__identity {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+  }
+  .hero-sheet__name {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-tight);
+    font-weight: var(--weight-display);
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  .hero-sheet__calling {
+    margin-block-start: var(--space-1);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .hero-sheet__conditions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block-start: var(--space-3);
+  }
+
+  /* --- hero-vitals --- */
+  .hero-vitals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: var(--space-4) var(--space-5);
+  }
+  .hero-vitals__meter {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .hero-vitals__reading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-2);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .hero-vitals__label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .hero-vitals__now {
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    font-weight: var(--weight-bold);
+  }
+  .hero-vitals__limit {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-muted);
+  }
+
+  /* --- stat-list: a ledger entry. Label, dotted leader, figure. --- */
+  .stat-list {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .stat-list__row {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-block-size: 1.75rem;
+  }
+  .stat-list__label {
+    display: flex;
+    flex: 1;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-inline-size: 0;
+    color: var(--color-text-secondary);
+  }
+  .stat-list__label::after {
+    content: "";
+    flex: 1;
+    min-inline-size: var(--space-4);
+    border-block-end: var(--rule-thin) dotted var(--color-border-strong); /* the leader */
+    translate: 0 -0.28em;
+  }
+  .stat-list__icon {
+    display: inline-flex;
+    align-self: center;
+    color: var(--color-text-primary);
+  }
+  .stat-list__value {
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+    text-align: end;
+  }
+  .stat-list__value--text {
+    font-weight: var(--weight-medium);
+  }
+  .stat-list__value--tone-muted {
+    font-weight: var(--weight-regular);
+    color: var(--color-text-muted);
+  }
+  .stat-list__value--tone-danger {
+    color: var(--color-danger);
+  }
+  .stat-list__value--tone-gain {
+    color: var(--color-gain);
+  }
+
+  /* --- stat-diff: what equipping changes, before to after --- */
+  .stat-diff {
+    display: grid;
+    gap: var(--space-1);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .stat-diff__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 var(--space-3);
+    min-block-size: 1.75rem;
+  }
+  .stat-diff__label {
+    color: var(--color-text-secondary);
+  }
+  .stat-diff__change {
+    display: grid;
+    grid-template-columns: 5ch 1rem 5ch 4.25rem;
+    align-items: center;
+    justify-items: end;
+    gap: var(--space-2);
+  }
+  .stat-diff__before {
+    color: var(--color-text-muted);
+  }
+  .stat-diff__arrow {
+    display: inline-flex;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+  .stat-diff__after {
+    font-weight: var(--weight-bold);
+  }
+  .stat-diff__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-0);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-bold);
+  }
+  .stat-diff__delta--gain {
+    color: var(--color-gain);
+  }
+  .stat-diff__delta--loss {
+    color: var(--color-loss);
+  }
+
+  /* --- gear-slots: six labelled slots --- */
+  .gear-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+    gap: var(--space-2);
+  }
+  .gear-slots__slot {
+    display: grid;
+    gap: var(--space-0);
+  }
+  .gear-slots__label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--track-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .gear-slots__item {
+    font-weight: var(--weight-medium);
+  }
+  .gear-slots__item--vacant {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: var(--weight-regular);
+    color: var(--color-text-muted);
+  }
+
+  /* --- gear-picker: what the pack holds for the chosen slot --- */
+  .gear-picker {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .gear-picker__option {
+    display: grid;
+    gap: var(--space-0);
+  }
+  .gear-picker__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+  .gear-picker__name {
+    font-weight: var(--weight-medium);
+  }
+  .gear-picker__name--locked {
+    color: var(--color-disabled-text);
+  }
+  .gear-picker__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--space-3);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .gear-picker__lock {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--color-text-secondary);
+  }
+
+  /* --- ability-list --- */
+  .ability-list {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .ability-list__art {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .ability-list__kind {
+    display: inline-flex;
+    color: var(--color-text-secondary);
+  }
+  .ability-list__name {
+    font-weight: var(--weight-medium);
+  }
+  .ability-list__name--locked {
+    color: var(--color-disabled-text);
+  }
+  .ability-list__cost {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+
+  /* --- Page breakpoints, placed where the content stops fitting --- */
+
+  /* Under 75rem the three columns no longer hold a readable sheet: the roster
+     becomes a strip across the top. */
+  @media (max-width: 75rem) {
+    .party-ledger__body {
+      grid-template-columns: minmax(15rem, 0.75fr) minmax(0, 1.5fr);
+    }
+    .party-roster {
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Under 50rem everything is one column and the plate is a bust, not a
+     full figure. */
+  @media (max-width: 50rem) {
+    .party-ledger__body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+    .hero-plate {
+      position: relative;
+      inset-block-start: auto;
+    }
+    .hero-plate__canvas {
+      aspect-ratio: auto;
+      block-size: 21rem;
+      max-block-size: none;
+    }
+    .hero-plate__figure {
+      object-fit: cover;
+      object-position: 50% 3%;
+    }
+    .ui-tabs__list {
+      gap: var(--space-4);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   6. Motion — four patterns, each doing a job:
+      the plate arriving, a gauge re-measuring, the tab bar sliding with its
+      panel fading, and press / hover feedback.
+   -------------------------------------------------------------------------- */
+@layer motion {
+  @keyframes hero-plate-arrive {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+  }
+  @keyframes hero-plate-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes ui-tabs-reveal {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* Reduced motion: keep the fades that explain a change, drop every move. */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-plate__figure {
+      animation: hero-plate-fade calc(var(--duration-150) * var(--motion)) ease;
+    }
+    .ui-tabs__panel {
+      animation: ui-tabs-reveal calc(var(--duration-100) * var(--motion)) ease;
+    }
+    .ui-tabs__indicator,
+    .ui-gauge__fill {
+      transition: none;
+    }
+    .ui-choice__row:active,
+    .ui-button:active {
+      transform: none;
+    }
+  }
+}

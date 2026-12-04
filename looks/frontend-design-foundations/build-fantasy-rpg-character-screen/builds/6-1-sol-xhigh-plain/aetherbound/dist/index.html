@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202b28">
+  <meta name="description" content="Your story, written in starlight. Explore your party, equipment, and abilities in Aetherbound.">
+  <title>Aetherbound — Character</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="steel" x1="0" x2="1"><stop stop-color="#748582"/><stop offset=".45" stop-color="#e7e7d3"/><stop offset=".55" stop-color="#a6b6ab"/><stop offset="1" stop-color="#596c64"/></linearGradient>
+      <linearGradient id="gold" x1="0" x2="1" y2="1"><stop stop-color="#e3cc8e"/><stop offset=".5" stop-color="#b6944f"/><stop offset="1" stop-color="#685430"/></linearGradient>
+      <linearGradient id="crystal" x2="1" y2="1"><stop stop-color="#e3eee0"/><stop offset=".45" stop-color="#9cab8b"/><stop offset="1" stop-color="#3c5548"/></linearGradient>
+      <symbol id="i-crystal" viewBox="0 0 40 48"><path d="M20 1 34 16 30 35 20 47 8 33 5 16Z" fill="none" stroke="currentColor"/><path d="m20 1-5 17 5 29 5-29ZM5 16l10 2 19-2M8 33l12-8 10 10" fill="none" stroke="currentColor"/><path d="M20 7v30M2 24h36" stroke="currentColor" opacity=".3"/></symbol>
+      <symbol id="i-sword" viewBox="0 0 64 64"><path d="m42 5 9-2-2 9-26 29-7-7Z" fill="url(#steel)" stroke="#54675d" stroke-width="1.3"/><path d="m46 8-27 30" stroke="#f1efdf"/><path d="m12 30 15 15-4 4-15-15Z" fill="url(#gold)" stroke="#8b7547"/><path d="m16 40 7 7-12 12-7-7Z" fill="#60583e" stroke="#a3905d"/><path d="m5 48 11 11-4 4L1 52Z" fill="url(#gold)"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 64 64"><path d="M32 4 54 13 51 39Q45 52 32 59 19 52 13 39L10 13Z" fill="url(#steel)" stroke="#8e7848" stroke-width="3"/><path d="m32 10 16 7-3 21q-4 10-13 15-9-5-13-15l-3-21Z" fill="#485e4a" stroke="#c3ad72"/><path d="m32 16 4 14 10 3-10 4-4 12-4-12-10-4 10-3Z" fill="url(#gold)"/><path d="M32 10v43" stroke="#dfcd94" stroke-width=".7"/></symbol>
+      <symbol id="i-helm" viewBox="0 0 64 64"><path d="M14 48V27Q14 9 32 7q18 2 18 20v21l-12 9H26Z" fill="url(#steel)" stroke="#667568" stroke-width="1.4"/><path d="m32 3 5 13-5 14-5-14Z" fill="url(#gold)"/><path d="m16 26 14 5-1 8-14-5m33-8-14 5 1 8 14-5" fill="#293d35"/><path d="M32 28v29M16 44l13 4m19-4-13 4" stroke="#a38f5b" stroke-width="2"/><path d="m10 19 7 4M54 19l-7 4" stroke="#b49e67" stroke-width="3"/></symbol>
+      <symbol id="i-armor" viewBox="0 0 64 64"><path d="m19 6 9 6h8l9-6 13 13-7 12-7-3 4 25-16 7-16-7 4-25-7 3-7-12Z" fill="url(#steel)" stroke="#7e8065" stroke-width="1.2"/><path d="m21 8 4 13h14l4-13M20 30l12 6 12-6M18 48l14-5 14 5M32 23v34" fill="none" stroke="#aa9054" stroke-width="2"/><path d="m28 26 4-5 4 5-4 7Z" fill="url(#gold)"/></symbol>
+      <symbol id="i-boots" viewBox="0 0 64 64"><path d="m31 5 20 3-5 24 2 8 10 7v9H26q-4-7 2-15l4-12Z" fill="url(#steel)" stroke="#596c5a" stroke-width="1.5"/><path d="m31 8 18 3M32 18l15 3M32 29l13 4M28 45l18-5M27 53h29" fill="none" stroke="#b09a61" stroke-width="2"/><path d="m9 12 16 3-1 20-5 13 7 4-2 5H6L4 47l8-16Z" fill="#67785e" stroke="#a69059"/><path d="m10 20 14 2m-14 9 13 2" stroke="#c2b378"/></symbol>
+      <symbol id="i-ring" viewBox="0 0 64 64"><ellipse cx="32" cy="37" rx="17" ry="19" fill="none" stroke="#8d733e" stroke-width="7"/><ellipse cx="32" cy="37" rx="17" ry="19" fill="none" stroke="url(#gold)" stroke-width="4"/><path d="m20 14 12-9 12 9-3 11H23Z" fill="url(#gold)" stroke="#8e7844"/><path d="m24 14 8-6 8 6-8 12Z" fill="#879c6a" stroke="#d4c688"/><path d="m24 14 8 2 8-2m-8-6v18" fill="none" stroke="#d8e3bc"/><path d="m45 9 2-4 2 4 4 2-4 2-2 4-2-4-4-2Z" fill="#ceba77"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m12 2 2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8Z" fill="currentColor"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="m9 3-1 3-3 1-2 3 2 2-1 3 3 3 3-1 2 2 3-1 1-3 3-1v-4l-3-1-1-3-3 1Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="11" r="3" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="10" r="2.3" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 4q5-1 9 2 4-3 9-2v15q-5-1-9 2-4-3-9-2Zm9 2v15M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19 16A9 9 0 0 1 8 4a9 9 0 1 0 11 12Z" fill="none" stroke="currentColor" stroke-width="1.3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+      <symbol id="i-wing" viewBox="0 0 64 64"><path d="M32 50C8 47 4 27 9 9c8 20 23 13 23 32C32 22 47 29 55 9c5 18 1 38-23 41Z" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M9 9q3 29 23 36M7 23l11 8m-8 3 16 8M55 9q-3 29-23 36m25-22-11 8m8 3-16 8M32 39v18" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a href="#character" class="brand" aria-label="Aetherbound home"><svg class="brand-crystal"><use href="#i-crystal"/></svg><div>AETHERBOUND<span>CHRONICLES OF THE FIRST LIGHT</span></div></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <button data-nav="journey">Journey</button><button class="active" data-nav="character" aria-current="page">Character</button><button data-nav="inventory">Inventory <span class="nav-count">24</span></button><button data-nav="abilities">Abilities</button><button data-nav="journal">Journal</button>
+    </nav>
+    <div class="header-actions"><span class="currency"><span class="coin">G</span>24,850<span class="gil">GIL</span></span><span class="header-separator"></span><button class="icon-button settings-button" aria-label="Settings"><svg><use href="#i-gear"/></svg></button></div>
+  </header>
+
+  <main class="page-shell">
+    <div class="page-heading"><div class="heading-group"><span class="eyebrow">THE PEOPLE WHO SHAPE YOUR STORY</span><h1>Character<span class="heading-star">✧</span></h1></div><div class="location"><svg><use href="#i-pin"/></svg><span>The Verdant Expanse<small>CHAPTER IV · ECHOES OF THE FALLEN</small></span><span class="location-weather">☀</span></div></div>
+
+    <div class="character-layout">
+      <aside class="party-sidebar" aria-label="Party members"><div class="section-kicker">YOUR PARTY <span>04 / 04</span></div><div id="party-list" class="party-list"></div><div class="party-bonus"><div class="bonus-emblem"><svg><use href="#i-crystal"/></svg></div><span class="eyebrow">PARTY SYNERGY</span><h3>Strength in Unity</h3><p>Different paths. One purpose.</p><span class="bonus-pill">All attributes <b>+5%</b></span><div class="party-bonus-stars">✧ <span>✧</span> ✧</div></div><button class="formation-button" id="formation-button"><span>Manage formation</span><svg><use href="#i-chevron"/></svg></button></aside>
+
+      <section class="character-stage" aria-label="Selected character"><div class="character-title"><span id="character-role" class="eyebrow">THE WANDERING KNIGHT</span><h2 id="character-name">Cael Aster</h2><div class="character-subline"><span id="character-class">Vanguard</span><span class="tiny-diamond">◆</span><span id="character-origin">Kingdom of Aethoria</span></div></div><div class="art-frame"><div class="art-arch"></div><img class="hero-art" id="hero-art" src="assets/cael-art.jpg" alt="Cael Aster, a knight in ornate silver armor and a forest-green cape, standing among ancient ruins"><div class="art-grain"></div><span class="art-corner art-corner-tl"></span><span class="art-corner art-corner-br"></span><div class="level-badge"><span>LEVEL</span><strong id="hero-level">42</strong><span class="level-badge-line"></span></div><div class="art-caption"><span class="caption-diamond">◇</span><span id="art-caption">A blade sworn to a brighter dawn.</span></div></div><div class="character-switch"><button id="previous-character" aria-label="Previous character"><svg><use href="#i-chevron"/></svg></button><span id="character-position">01 <span>/ 04</span></span><button id="next-character" aria-label="Next character"><svg><use href="#i-chevron"/></svg></button></div></section>
+
+      <section class="detail-panel" aria-label="Character details"><div class="detail-tabs" role="tablist" aria-label="Character information"><button role="tab" aria-selected="true" data-tab="overview" class="active">Overview</button><button role="tab" aria-selected="false" data-tab="attributes">Attributes</button><button role="tab" aria-selected="false" data-tab="abilities">Abilities <span class="small-dot"></span></button><span class="detail-tab-flourish">✧</span></div><div id="detail-content"></div></section>
+    </div>
+
+    <section class="bottom-strip"><div class="chapter-mark"><svg><use href="#i-book"/></svg><div><span class="eyebrow">CURRENT OBJECTIVE</span><span>Seek the light within the ruins.</span></div><button id="objective-button" aria-label="View current quest"><svg><use href="#i-chevron"/></svg></button></div><div class="flavor-quote"><span>“</span>Even the longest night gives way to dawn.<span>”</span></div><div class="playtime"><span class="eyebrow">TIME PLAYED</span><span>32 <small>h</small> 48 <small>m</small></span></div></section>
+  </main>
+  <footer class="page-footer"><span><span class="save-dot"></span>All progress saved</span><div><span><kbd>←</kbd><kbd>→</kbd> Switch character</span><span><kbd>Esc</kbd> Back</span></div><span class="footer-world">A WORLD WAITING TO BE REMEMBERED <span>✧</span></span></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="modal"><div class="modal-heading"><div><span class="eyebrow" id="modal-eyebrow">AETHERBOUND</span><h2 id="modal-title"></h2></div><button class="close-button" id="close-modal" aria-label="Close dialog">×</button></div><div id="modal-body"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

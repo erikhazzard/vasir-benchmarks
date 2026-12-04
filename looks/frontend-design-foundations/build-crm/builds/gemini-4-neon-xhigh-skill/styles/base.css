@@ -1,0 +1,162 @@
+/* ==========================================================================
+   Kestrel CRM — Base Styles & Cascade Rules
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: 0;
+  }
+
+  ul,
+  ol {
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+    color: inherit;
+    margin: 0;
+  }
+
+  button {
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    touch-action: manipulation;
+  }
+
+  svg {
+    display: block;
+    flex-shrink: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent); /* pixel-aligned focus ring */
+    outline-offset: 2px;
+  }
+
+  /* Accessibility helpers */
+  .ui-sr-only {
+    position: absolute;
+    width: 1px; /* pixel-aligned sr-only clip */
+    height: 1px; /* pixel-aligned sr-only clip */
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ui-skip-link {
+    position: fixed;
+    top: var(--space-3);
+    left: var(--space-3);
+    z-index: var(--z-toast);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-accent);
+    color: var(--color-accent-on);
+    font-size: var(--text-sm);
+    font-weight: var(--weight-medium);
+    transform: translateY(-200%);
+    transition: transform var(--duration-150) var(--ease-out);
+  }
+
+  .ui-skip-link:focus-visible {
+    transform: translateY(0);
+  }
+}
+
+@layer overrides {
+  /* Theme flip pause — @layer overrides wins cascade cleanly without !important */
+  .crm-theme-switching *,
+  .crm-theme-switching *::before,
+  .crm-theme-switching *::after {
+    transition-duration: var(--duration-0);
+    animation-duration: var(--duration-0);
+  }
+
+  /* Keyboard modality — keyboard-triggered state changes are instant (0ms) */
+  .crm-input--keyboard .ui-tabs__tab,
+  .crm-input--keyboard .crm-nav__link,
+  .crm-input--keyboard .ui-menu__panel,
+  .crm-input--keyboard .crm-view--entering {
+    transition-duration: var(--duration-0);
+    animation-duration: var(--duration-0);
+  }
+
+  /* Reduced motion — keep calm opacity cues, eliminate spatial transforms */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-modal__dialog,
+    .ui-modal__scrim,
+    .ui-menu__panel,
+    .ui-toast__item,
+    .ui-drawer-scrim,
+    .crm-deal-card,
+    .crm-view--entering {
+      transform: none;
+      animation: none;
+      transition: opacity var(--duration-150) var(--ease-hover);
+    }
+
+    .layout-shell__rail {
+      transition: opacity var(--duration-150) var(--ease-hover);
+    }
+
+    .ui-button:active,
+    .ui-icon-button:active,
+    .crm-next-step__check:active {
+      transform: none;
+    }
+
+    .ui-skip-link {
+      transition: none;
+    }
+  }
+}

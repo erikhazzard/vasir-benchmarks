@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e17">
+  <meta name="description" content="Explore the characters, equipment, and quests of Aetherfall.">
+  <title>Aetherfall · Character Screen</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 48'%3E%3Cpath fill='%23231a2d' stroke='%23d6b993' stroke-width='1.7' d='M20 2 35 23 20 46 5 23Z M20 2 26 23 20 46 14 23Z M5 23h30'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/caelum.webp">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-crystal" viewBox="0 0 40 48">
+      <path d="M20 2 35 23 20 46 5 23Z M20 2 25.5 23 20 46 14.5 23Z M5 23h30 M20 11v25"/>
+      <path d="M3 13v7m-3-3.5h6m31 11v7m-3-3.5h6 M12 4l3 4m13 33 3 4"/>
+    </symbol>
+    <symbol id="i-overview" viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></symbol>
+    <symbol id="i-party" viewBox="0 0 24 24"><path d="M15.5 21v-2a4.5 4.5 0 0 0-4.5-4.5H7A4.5 4.5 0 0 0 2.5 19v2m19 0v-2a4.5 4.5 0 0 0-3.5-4.4m-2-11a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7.5" r="4"/></symbol>
+    <symbol id="i-sword" viewBox="0 0 24 24"><path d="m14.5 17.5-8-8m3 5-5 5m2 2-4-4m8.5-4 7-7 3-4-5 2-7 7m5 2 7-7V2"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M10 2c.7 5.5 2.5 7.3 8 8-5.5.7-7.3 2.5-8 8-.7-5.5-2.5-7.3-8-8 5.5-.7 7.3-2.5 8-8Zm9 12v7m-3.5-3.5h7M19 3v4m-2-2h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 0-5-4H3v15h4a5 5 0 0 1 5 3 5 5 0 0 1 5-3h4V3h-4a5 5 0 0 0-5 4Zm0 0v14"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m12 6 4 6-4 6-4-6Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-diamond" viewBox="0 0 24 24"><path d="m12 3 7 9-7 9-7-9Z"/></symbol>
+    <symbol id="i-quest" viewBox="0 0 24 24"><path d="m12 2 8 10-8 10-8-10 8-10Z M12 7v6m0 4h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s7-3.6 7-10V5c-3.8 0-7-3-7-3S8.8 5 5 5v7c0 6.4 7 10 7 10Z"/><path d="M12 7v10m-4-5h8"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 2c5 4.5 1.5 6 4.5 9.5 1-.5 2-1.5 2.5-3C23 16 18.4 22 12 22S2.5 16 6.5 10c0 3.3 2.5 3.7 2.5.5 0-2.5 3-5.5 3-8.5Z"/><path d="M11.5 22c-2-1.3-2.5-3.8.5-7 3.3 3.2 2.8 5.7 1 7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h13a2.5 2.5 0 1 0-2.4-3M2 12h18a2 2 0 1 1-1.9 2.5M4 16h8a2.5 2.5 0 1 1-2.5 3"/></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m3 20 13-13 3 3L6 23ZM13 10l3 3m3-11v4m-2-2h4m1 10v4m-2-2h4M8 1v6M5 4h6"/></symbol>
+    <symbol id="i-armor" viewBox="0 0 24 24"><path d="m8 3 4 3 4-3 4 4 2 5-4 2v7H6v-7l-4-2 2-5 4-4Zm-2 9 6 3 6-3M8 3v5l4 3 4-3V3"/></symbol>
+    <symbol id="i-ring" viewBox="0 0 24 24"><path d="m7 5 2-2h6l2 2-5 5-5-5Zm5 5a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></symbol>
+    <symbol id="i-bow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4l16 16M4 4c3 1 5-.8 8-1 5-.3 9.3 4.5 9 9-.2 3-2 5-1 8M15 4h5v5"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.7a5.1 5.1 0 0 0-7.2 0L12 7.3l-1.6-1.6a5.1 5.1 0 0 0-7.2 7.2L12 22l8.8-9.1a5.1 5.1 0 0 0 0-7.2Z"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 1.9c-1 .7-1.6 1.1-1.6 2.6m0 3h.01"/></symbol>
+    <symbol id="i-ornament" viewBox="0 0 97 18">
+      <path d="M0 9h36l4-3 4 3-4 3-4-3m25 0h36M53 9l4-3 4 3-4 3-4-3m-5-7 5 7-5 7-5-7 5-7Z"/>
+      <circle cx="30" cy="9" r="1"/><circle cx="67" cy="9" r="1"/>
+    </symbol>
+  </svg>
+
+  <div class="screen">
+    <header class="topbar">
+      <div class="brand">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-crystal"></use></svg>
+        <div><span class="brand-name">Aetherfall</span><span class="brand-caption">Character Menu</span></div>
+      </div>
+      <nav class="tabs" aria-label="Character menu" role="tablist">
+        <button type="button" role="tab" id="tab-overview" aria-controls="details" aria-selected="true" data-tab="overview"><svg aria-hidden="true"><use href="#i-overview"></use></svg>Overview</button>
+        <button type="button" role="tab" id="tab-equipment" aria-controls="details" aria-selected="false" tabindex="-1" data-tab="equipment"><svg aria-hidden="true"><use href="#i-sword"></use></svg>Equipment</button>
+        <button type="button" role="tab" id="tab-abilities" aria-controls="details" aria-selected="false" tabindex="-1" data-tab="abilities"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg>Abilities</button>
+        <button type="button" role="tab" id="tab-journal" aria-controls="details" aria-selected="false" tabindex="-1" data-tab="journal"><svg aria-hidden="true"><use href="#i-book"></use></svg>Journal</button>
+      </nav>
+      <div class="resources">
+        <span aria-label="12,480 crowns" title="Crowns"><svg aria-hidden="true"><use href="#i-coin"></use></svg>12,480</span>
+        <span aria-label="Play time, 24 hours and 16 minutes" title="Play time"><svg aria-hidden="true"><use href="#i-clock"></use></svg>24:16</span>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <aside class="roster" aria-labelledby="party-heading">
+        <div class="section-heading"><svg aria-hidden="true"><use href="#i-party"></use></svg><h2 id="party-heading">Party</h2><span></span></div>
+        <div id="party-list" class="party-list" role="group" aria-label="Select character"></div>
+      </aside>
+
+      <aside class="quest-card" aria-labelledby="quest-heading">
+        <svg class="quest-watermark" aria-hidden="true"><use href="#i-quest"></use></svg>
+        <div class="eyebrow quest-label"><svg aria-hidden="true"><use href="#i-quest"></use></svg>Active Quest</div>
+        <h2 id="quest-heading">The Hollow Spire</h2>
+        <p>Reach the summit of the Hollow Spire.</p>
+        <button type="button" class="text-button" id="open-journal">View journal<svg aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+      </aside>
+
+      <section class="portrait" id="portrait" aria-labelledby="character-name">
+        <img id="portrait-art" src="assets/caelum.webp" alt="Caelum Veyne, silver-haired in black plate armor with a greatsword">
+        <div class="portrait-shade" aria-hidden="true"></div>
+        <span class="portrait-corner top-left" aria-hidden="true"></span><span class="portrait-corner top-right" aria-hidden="true"></span>
+        <span class="portrait-corner bottom-left" aria-hidden="true"></span><span class="portrait-corner bottom-right" aria-hidden="true"></span>
+        <div class="portrait-top" aria-hidden="true"><span></span><svg><use href="#i-crystal"></use></svg><span></span></div>
+        <div class="character-caption" aria-live="polite">
+          <div class="character-class eyebrow" id="character-role">Dark Knight</div>
+          <h1 id="character-name">Caelum Veyne</h1>
+          <svg class="name-ornament" aria-hidden="true"><use href="#i-ornament"></use></svg>
+        </div>
+        <div class="portrait-nav" role="group" aria-label="Cycle through party">
+          <button type="button" class="arrow-button prev" data-cycle="-1" aria-label="Previous character"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+          <button type="button" class="arrow-button" data-cycle="1" aria-label="Next character"><svg aria-hidden="true"><use href="#i-chevron"></use></svg></button>
+        </div>
+      </section>
+
+      <section class="details" id="details" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+    </main>
+
+    <footer class="footer">
+      <div class="key-hints" aria-label="Keyboard shortcuts">
+        <span><kbd>←</kbd><kbd>→</kbd><span>Switch character</span></span>
+        <span><kbd>Q</kbd><kbd>E</kbd><span>Switch tab</span></span>
+      </div>
+      <button type="button" class="controls-button" id="open-controls"><svg aria-hidden="true"><use href="#i-help"></use></svg>Controls</button>
+    </footer>
+  </div>
+
+  <dialog id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button type="button" class="close-button" data-close aria-label="Close dialog"><svg aria-hidden="true"><use href="#i-cross"></use></svg></button>
+      <div id="modal-content"></div>
+    </div>
+  </dialog>
+  <div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>

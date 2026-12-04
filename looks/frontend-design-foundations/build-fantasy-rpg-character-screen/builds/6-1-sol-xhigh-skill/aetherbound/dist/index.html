@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2eee5">
+  <meta name="description" content="Meet the companions of Aetherbound. Discover their stories, prepare abilities, and equip your party for the journey ahead.">
+  <title>Aetherbound — Character</title>
+  <link rel="icon" href="./assets/emblem.svg" type="image/svg+xml">
+  <link rel="preload" href="https://cdn.jsdelivr.net/fontsource/fonts/manrope:vf@latest/latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/caelan.png" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="game-shell__skip" href="#character-panel">Skip to character details</a>
+  <div class="game-shell">
+    <header class="game-header">
+      <div class="game-header__brand">
+        <svg class="game-header__emblem" viewBox="0 0 32 44" fill="none" aria-hidden="true"><path d="M16 1 26 22 16 43 6 22 16 1Z" stroke="currentColor"/><path d="m16 1 4 21-4 21-4-21 4-21ZM1 22h30M6 12l20 20M26 12 6 32" stroke="currentColor" stroke-width=".6"/></svg>
+        <div><span class="game-header__wordmark">Aetherbound</span><span class="game-header__edition">CHRONICLES OF THE VEIL</span></div>
+      </div>
+      <div class="game-header__location"><span class="game-header__location-icon" data-icon="location"></span><span>Stillwater Sanctuary<span class="game-header__chapter">Chapter IV · A light in the ruins</span></span></div>
+      <div class="game-header__resources"><span class="game-header__currency"><span data-icon="coin"></span><span>24,850 <small>gil</small></span></span><span class="game-header__separator"></span><button class="ui-button ui-button--icon" id="open-settings" aria-label="Open settings"><span data-icon="settings"></span></button></div>
+    </header>
+
+    <main class="game-shell__main">
+      <div class="character-nav">
+        <div class="character-nav__heading"><span class="character-nav__breadcrumb">YOUR JOURNEY</span><h1 class="character-nav__title">Character</h1></div>
+        <div class="character-nav__tabs" role="tablist" aria-label="Character information">
+          <button class="character-nav__tab is-active" role="tab" aria-selected="true" aria-controls="character-panel" id="tab-overview" data-tab="overview"><span data-icon="diamond"></span>Overview</button>
+          <button class="character-nav__tab" role="tab" aria-selected="false" aria-controls="character-panel" tabindex="-1" id="tab-equipment" data-tab="equipment"><span data-icon="sword"></span>Equipment</button>
+          <button class="character-nav__tab" role="tab" aria-selected="false" aria-controls="character-panel" tabindex="-1" id="tab-abilities" data-tab="abilities"><span data-icon="sparkle"></span>Abilities</button>
+          <button class="character-nav__tab" role="tab" aria-selected="false" aria-controls="character-panel" tabindex="-1" id="tab-story" data-tab="story"><span data-icon="book"></span>Story</button>
+        </div>
+        <div class="character-nav__party-count">PARTY <span>03 <small>/ 03</small></span></div>
+      </div>
+
+      <div class="game-shell__character-layout">
+        <aside class="party-roster" aria-label="Party members">
+          <span class="party-roster__label">COMPANIONS</span>
+          <div class="party-roster__members" id="party-members"></div>
+          <div class="party-roster__ornament" aria-hidden="true"><span></span>◇<span></span></div>
+          <span class="party-roster__chapter">IV</span>
+        </aside>
+
+        <section class="character-stage" aria-label="Selected character">
+          <div class="character-stage__identity"><div class="character-stage__eyebrow"><span class="character-stage__number" id="character-number">01</span><span id="character-epithet">THE OATH UNBROKEN</span></div><h2 class="character-stage__name" id="character-name">Caelan Veyne</h2><div class="character-stage__class"><span data-icon="sword" id="class-icon"></span><span id="character-class">Vanguard</span><span class="character-stage__class-dot">·</span><span>Level <strong id="character-level">42</strong></span></div></div>
+          <div class="character-stage__illustration" id="character-art" role="img" aria-label="Caelan Veyne, a silver-haired knight in ornate dark armor holding a greatsword">
+            <div class="character-stage__seal" aria-hidden="true"><div class="character-stage__seal-inner"></div><span class="character-stage__seal-star">✧</span></div>
+            <div class="character-stage__art-image" id="art-image"></div>
+            <span class="character-stage__art-caption" aria-hidden="true">A SOUL BOUND TO THE CRYSTAL</span>
+          </div>
+          <div class="character-stage__experience"><div class="character-stage__experience-heading"><span>Next level</span><span><strong id="experience-current">18,640</strong> <span class="character-stage__experience-total" id="experience-total">/ 24,000 EXP</span></span></div><div class="character-stage__experience-track" role="meter" aria-label="Experience toward next level" aria-valuemin="0" aria-valuemax="24000" aria-valuenow="18640" id="experience-meter"><span id="experience-fill"></span></div><div class="character-stage__quote" id="character-quote">“An oath is only as strong as the one who keeps it.”</div></div>
+        </section>
+
+        <section class="character-details" id="character-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+      </div>
+    </main>
+
+    <footer class="game-footer"><div class="game-footer__hints"><span><kbd>Q</kbd><kbd>E</kbd> Switch character</span><span><kbd>1</kbd>–<kbd>4</kbd> Change tab</span></div><span class="game-footer__flavor">Every soul has a story.</span><span class="game-footer__save" id="save-status"><span data-icon="diamond"></span>Progress saved</span></footer>
+  </div>
+
+  <dialog class="equipment-modal" id="equipment-modal" aria-labelledby="equipment-modal-title"><div class="equipment-modal__heading"><div><span class="equipment-modal__eyebrow" id="equipment-modal-slot">WEAPON</span><h2 class="equipment-modal__title" id="equipment-modal-title">Choose your weapon</h2></div><button class="ui-button ui-button--icon" data-close="equipment-modal" aria-label="Close equipment selection"><span data-icon="close"></span></button></div><p class="equipment-modal__description" id="equipment-modal-description"></p><div class="equipment-modal__choices" id="equipment-choices"></div><div class="equipment-modal__comparison" id="equipment-comparison" aria-live="polite"></div><p class="equipment-modal__error" id="equipment-error" role="alert" hidden></p><div class="equipment-modal__actions"><button class="ui-button ui-button--quiet" data-close="equipment-modal">Keep current gear</button><button class="ui-button ui-button--primary" id="equip-item">Equip weapon<span data-icon="arrow-right"></span></button></div></dialog>
+
+  <dialog class="settings-modal" id="settings-modal" aria-labelledby="settings-title"><div class="settings-modal__heading"><h2 class="settings-modal__title" id="settings-title">Journey settings</h2><button class="ui-button ui-button--icon" data-close="settings-modal" aria-label="Close settings"><span data-icon="close"></span></button></div><label class="settings-modal__setting"><span><strong>Stronger contrast</strong><small>Deepen text and parchment rules.</small></span><input type="checkbox" id="contrast-setting" role="switch"></label><label class="settings-modal__setting"><span><strong>Menu sounds</strong><small>Quiet chimes for selections.</small></span><input type="checkbox" id="sound-setting" role="switch"></label><p class="settings-modal__note">Your equipment, prepared abilities, and preferences are saved in this browser.</p><button class="ui-button ui-button--primary" data-close="settings-modal">Return to character<span data-icon="arrow-right"></span></button></dialog>
+  <div class="ui-toast" id="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+</body>
+</html>

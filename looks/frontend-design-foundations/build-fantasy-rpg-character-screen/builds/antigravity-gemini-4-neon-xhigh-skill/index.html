@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aethelgard Chronicle — Character Dossier</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2L16.5 6.2V13.8L10 18L3.5 13.8V6.2L10 2Z' fill='%23132238' stroke='%23D8B268' stroke-width='1.5'/%3E%3Cpath d='M10 5.5L13.2 10L10 14.5L6.8 10L10 5.5Z' fill='%2366C3E8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="app-canvas">
+  <!-- Unified 1.5px stroke SVG icon sprite (icons & simple marks only; never art) -->
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="icon-cursor" viewBox="0 0 20 20">
+        <path d="M3 10L10 5.5L17 10L10 14.5L3 10Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+        <path d="M10 7.5L13.5 10L10 12.5" fill="none" stroke="var(--color-surface)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-crest" viewBox="0 0 20 20">
+        <path d="M10 2L16.5 6.2V13.8L10 18L3.5 13.8V6.2L10 2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M10 5.5L13.2 10L10 14.5L6.8 10L10 5.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-mainhand" viewBox="0 0 20 20">
+        <path d="M15.5 3.5L16.5 4.5L8.2 12.8L6.2 10.8L15.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M5.5 9.5L10.5 14.5M6.2 13.8L3.5 16.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-offhand" viewBox="0 0 20 20">
+        <path d="M10 2.8L16 5.2V10.2C16 13.9 13.4 16.5 10 17.6C6.6 16.5 4 13.9 4 10.2V5.2L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M10 6V14M7 9.5H13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-head" viewBox="0 0 20 20">
+        <path d="M4 12.5C4 7.8 6.7 4.5 10 4.5C13.3 4.5 16 7.8 16 12.5V15H12.5L10 12.5L7.5 15H4V12.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M10 4.5V9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-body" viewBox="0 0 20 20">
+        <path d="M6.5 3.5L10 5.5L13.5 3.5L16.8 6.2L15 9.2L13.8 8.5V16.5H6.2V8.5L5 9.2L3.2 6.2L6.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-accessory" viewBox="0 0 20 20">
+        <circle cx="10" cy="11.5" r="5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 6.5L10 3.5L12 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-crystal" viewBox="0 0 20 20">
+        <path d="M10 2.5L15 7.5L10 17.5L5 7.5L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M5 7.5H15M10 2.5L8.2 7.5L10 17.5" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-lock" viewBox="0 0 20 20">
+        <rect x="4.5" y="9" width="11" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M7 9V6.5C7 4.8 8.3 3.5 10 3.5C11.7 3.5 13 4.8 13 6.5V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 20 20">
+        <circle cx="9" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M13 13L16.8 16.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-undo" viewBox="0 0 20 20">
+        <path d="M6.5 6.5L3.5 9.5L6.5 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M4 9.5H12.2C14.6 9.5 16.5 11.2 16.5 13.3C16.5 15.1 15 16.5 13 16.5H9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-palette" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 3V17" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M10 6.5H16M10 10H17M10 13.5H16" fill="none" stroke="currentColor" stroke-width="1.3" />
+      </symbol>
+      <symbol id="icon-sound" viewBox="0 0 20 20">
+        <path d="M3.5 8H6.8L11 4.5V15.5L6.8 12H3.5V8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M13.8 7.2C15 8.5 15 11.5 13.8 12.8M16 5.2C18 7.6 18 12.4 16 14.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-sound-off" viewBox="0 0 20 20">
+        <path d="M3.5 8H6.8L11 4.5V15.5L6.8 12H3.5V8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M13.8 7.8L17.2 12.2M17.2 7.8L13.8 12.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 20 20">
+        <path d="M4.5 6H15.5M8 6V4.2H12V6M6 6L6.8 16H13.2L14 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-warning" viewBox="0 0 20 20">
+        <path d="M10 3.2L17.2 16H2.8L10 3.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+        <path d="M10 8V11.8M10 14.1V14.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 20 20">
+        <path d="M5.5 5.5L14.5 14.5M14.5 5.5L5.5 14.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-link" viewBox="0 0 20 20">
+        <path d="M8.5 11.5L11.5 8.5M7 13L5.2 14.8C4 16 4 17 5.2 15.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        <rect x="3.5" y="7.5" width="5.5" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <rect x="11" y="7.5" width="5.5" height="5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+      <symbol id="icon-gil" viewBox="0 0 20 20">
+        <circle cx="10" cy="10" r="6.8" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M12.2 7.5C11.6 6.8 10.8 6.5 9.8 6.5C8 6.5 6.8 7.9 6.8 10C6.8 12.1 8 13.5 9.8 13.5C11.3 13.5 12.4 12.6 12.6 11.2H10.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <!-- Element icons -->
+      <symbol id="icon-el-fire" viewBox="0 0 20 20">
+        <path d="M10.5 2.8C10.8 5.6 14.5 7.4 14.5 11.5C14.5 14.6 12.5 17 10 17C7.5 17 5.5 14.9 5.5 11.8C5.5 9.6 6.8 7.8 8 6.8C8 8.3 8.9 9 9.5 9C9.3 6.8 9.7 4.5 10.5 2.8Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-el-ice" viewBox="0 0 20 20">
+        <path d="M10 3V17M3.9 6.5L16.1 13.5M16.1 6.5L3.9 13.5M8.2 4.8L10 6.5L11.8 4.8M8.2 15.2L10 13.5L11.8 15.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-el-lightning" viewBox="0 0 20 20">
+        <path d="M11.5 2.5L5 11H10L8.5 17.5L15 9H10L11.5 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-el-wind" viewBox="0 0 20 20">
+        <path d="M3.5 7.5H12.5C14 7.5 15 6.6 15 5.4C15 4.2 14 3.4 12.8 3.5M3.5 10.5H15C16.2 10.5 17 11.3 17 12.4C17 13.6 16.1 14.5 14.8 14.5M3.5 13.5H10.5C11.6 13.5 12.3 14.2 12.3 15.2C12.3 16.1 11.6 16.8 10.6 16.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+      </symbol>
+      <symbol id="icon-el-holy" viewBox="0 0 20 20">
+        <path d="M10 2.5L11.8 8.2L17.5 10L11.8 11.8L10 17.5L8.2 11.8L2.5 10L8.2 8.2L10 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="icon-el-dark" viewBox="0 0 20 20">
+        <path d="M14.8 13.2C13.6 14.9 11.6 16 9.3 16C5.8 16 3 13.2 3 9.7C3 6.8 4.9 4.4 7.6 3.7C6.8 5 6.5 6.5 6.8 8.2C7.4 11.2 10.1 13.2 13.2 13.2C13.8 13.2 14.3 13.2 14.8 13.2Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+      </symbol>
+      <!-- Rarity geometric marks (shape redundancy paired with color + word) -->
+      <symbol id="icon-rarity-common" viewBox="0 0 16 16">
+        <path d="M8 3.5L12.5 8L8 12.5L3.5 8L8 3.5Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </symbol>
+      <symbol id="icon-rarity-uncommon" viewBox="0 0 16 16">
+        <path d="M8 2.5L13.5 8L8 13.5L2.5 8L8 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <circle cx="8" cy="8" r="2" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-rarity-rare" viewBox="0 0 16 16">
+        <path d="M8 2L9.8 6.2L14 8L9.8 9.8L8 14L6.2 9.8L2 8L6.2 6.2L8 2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="icon-rarity-relic" viewBox="0 0 16 16">
+        <path d="M8 1.5L10.3 5.2L14.5 8L10.3 10.8L8 14.5L5.7 10.8L1.5 8L5.7 5.2L8 1.5Z" fill="none" stroke="currentColor" stroke-width="1.5" />
+        <path d="M8 5L10.2 8L8 11L5.8 8L8 5Z" fill="currentColor" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="layout-shell">
+    <!-- TOP COMMAND BAR -->
+    <header class="ui-surface ui-surface--elevation-3" aria-label="Party Roster and Controls">
+      <div class="party-header">
+        <div class="party-header__brand">
+          <span class="party-header__crest" aria-hidden="true">
+            <svg class="ui-icon ui-icon--lg"><use href="#icon-crest" /></svg>
+          </span>
+          <div class="party-header__titles">
+            <p class="party-header__eyebrow">Aethelgard Chronicle · Act III</p>
+            <h1 class="party-header__title">Character Dossier</h1>
+          </div>
+        </div>
+
+        <nav class="party-header__roster" aria-label="Active Party">
+          <div class="party-switcher" role="tablist" aria-label="Switch party member" id="party-switcher"></div>
+        </nav>
+
+        <div class="party-header__utilities">
+          <div class="gil-counter" aria-label="Party Treasury">
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-gil" /></svg>
+            <span class="gil-counter__value" id="gil-value">148,420</span>
+            <span class="gil-counter__unit">Gil</span>
+          </div>
+
+          <button type="button" class="ui-button ui-button--ghost" id="btn-undo" disabled aria-disabled="true" title="Undo last equipment or crystal change">
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-undo" /></svg>
+            <span class="ui-button__label">Undo</span>
+          </button>
+
+          <button type="button" class="ui-button ui-button--ghost" id="btn-palette" aria-pressed="false" title="Switch rarity and delta colors to colorblind-safe Blue–Orange palette">
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-palette" /></svg>
+            <span class="ui-button__label" id="palette-label">Standard Palette</span>
+          </button>
+
+          <button type="button" class="ui-button ui-button--icon" id="btn-sound" aria-pressed="false" aria-label="Enable menu audio chimes" title="Toggle menu chimes">
+            <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use id="sound-icon-use" href="#icon-sound-off" /></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN ASYMMETRIC THREE-COLUMN CHARACTER DOSSIER -->
+    <main class="layout-dossier" id="main-dossier">
+      <!-- COLUMN 1: HERO PORTRAIT & VITALS MONOLITH -->
+      <div class="layout-dossier__hero">
+      <section class="ui-surface ui-surface--elevation-2" aria-labelledby="hero-name">
+        <div class="hero-monolith">
+          <figure class="hero-monolith__portrait-frame">
+            <img
+              class="hero-monolith__portrait"
+              id="hero-portrait"
+              src="assets/seraphine.png"
+              alt="Painted portrait of Seraphine Vance, Astral Knight"
+              width="1024"
+              height="1536"
+            />
+          </figure>
+
+          <div class="hero-monolith__identity">
+            <div class="hero-monolith__heading-row">
+              <div class="hero-monolith__name-group">
+                <p class="hero-monolith__job" id="hero-job">Astral Knight</p>
+                <h2 class="hero-monolith__name" id="hero-name">Seraphine Vance</h2>
+              </div>
+              <div class="hero-monolith__level" aria-label="Character level">
+                <span class="hero-monolith__level-label">LV</span>
+                <span class="hero-monolith__level-num" id="hero-level">54</span>
+              </div>
+            </div>
+
+            <div class="hero-monolith__status-row" id="hero-statuses" aria-label="Active combat statuses"></div>
+          </div>
+
+          <div class="hero-monolith__vitals" id="hero-vitals" aria-label="Vital gauges"></div>
+
+          <div class="hero-monolith__traits">
+            <h3 class="section-overline">Innate Job Traits</h3>
+            <ul class="trait-list" id="hero-traits"></ul>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- COLUMN 2: INTERACTIVE LOADOUT / MAGICITE / CHRONICLE WORKSPACE -->
+      <div class="layout-dossier__workspace">
+      <section class="ui-surface ui-surface--elevation-2" aria-label="Equipment, Magicite, and Chronicle">
+        <div class="loadout-workspace">
+          <div class="ui-tabs" role="tablist" aria-label="Character dossier sections" id="workspace-tabs">
+            <span class="ui-tabs__indicator" id="tab-indicator" aria-hidden="true"></span>
+            <button type="button" role="tab" class="ui-tabs__tab is-active" id="tab-equip" aria-selected="true" aria-controls="panel-equip" data-tab="equip">
+              Equipment &amp; Arsenal
+            </button>
+            <button type="button" role="tab" class="ui-tabs__tab" id="tab-crystals" aria-selected="false" aria-controls="panel-crystals" data-tab="crystals" tabindex="-1">
+              Magicite &amp; Skills
+            </button>
+            <button type="button" role="tab" class="ui-tabs__tab" id="tab-chronicle" aria-selected="false" aria-controls="panel-chronicle" data-tab="chronicle" tabindex="-1">
+              Chronicle
+            </button>
+          </div>
+
+          <!-- TAB PANEL 1: EQUIPMENT & ARSENAL (DEFAULT FULLEST VIEW) -->
+          <div class="workspace-panel is-active" id="panel-equip" role="tabpanel" aria-labelledby="tab-equip">
+            <div class="layout-stack">
+              <div class="equipped-section">
+                <div class="section-header">
+                  <h2 class="section-header__title">Equipped Loadout</h2>
+                  <p class="section-header__hint">Select a slot to filter compatible gear</p>
+                </div>
+                <div class="equipment-grid" id="equipment-grid" role="list" aria-label="Equipped gear slots"></div>
+              </div>
+
+              <div class="arsenal-section">
+                <div class="section-header">
+                  <h2 class="section-header__title">Party Arsenal</h2>
+                  <p class="section-header__count" id="arsenal-count" aria-live="polite">16 items</p>
+                </div>
+
+                <div class="arsenal-controls">
+                  <div class="arsenal-filters" role="group" aria-label="Filter arsenal by category" id="category-filters"></div>
+
+                  <div class="arsenal-query-row">
+                    <div class="ui-field">
+                      <label class="visually-hidden" for="arsenal-search">Search arsenal items</label>
+                      <div class="ui-field__control ui-surface ui-surface--sunken">
+                        <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-search" /></svg>
+                        <input class="ui-field__input" id="arsenal-search" type="search" placeholder="Search weapon, armor, or perk…" autocomplete="off" />
+                      </div>
+                    </div>
+
+                    <div class="ui-field">
+                      <label class="visually-hidden" for="arsenal-sort">Sort arsenal items</label>
+                      <div class="ui-field__control ui-surface ui-surface--sunken">
+                        <select class="ui-field__select" id="arsenal-sort">
+                          <option value="power">Sort: Combat Power</option>
+                          <option value="rarity">Sort: Rarity (High–Low)</option>
+                          <option value="name">Sort: Name (A–Z)</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="arsenal-list" id="arsenal-list" role="listbox" aria-label="Available equipment items"></div>
+              </div>
+
+              <!-- ITEM INSPECTOR & PRIMARY ACTION BAR -->
+              <div class="item-inspector" id="item-inspector" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 2: MAGICITE & SKILLS -->
+          <div class="workspace-panel" id="panel-crystals" role="tabpanel" aria-labelledby="tab-crystals" hidden>
+            <div class="layout-stack">
+              <div class="crystal-loom" id="crystal-loom"></div>
+              <div class="ability-section">
+                <div class="section-header">
+                  <h2 class="section-header__title">Active Commands &amp; Arcane Arts</h2>
+                  <p class="section-header__hint">Derived from Job and slotted Magicite</p>
+                </div>
+                <div class="ability-list" id="ability-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB PANEL 3: CHRONICLE & BIO -->
+          <div class="workspace-panel" id="panel-chronicle" role="tabpanel" aria-labelledby="tab-chronicle" hidden>
+            <div class="chronicle-entry" id="chronicle-entry"></div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- COLUMN 3: ATTRIBUTES, COMBAT NUMBERS & RESISTANCES -->
+      <div class="layout-dossier__stats">
+      <aside class="ui-surface ui-surface--elevation-2" aria-labelledby="stats-heading">
+        <div class="stat-ledger">
+          <div class="stat-ledger__header">
+            <h2 class="stat-ledger__title" id="stats-heading">Attributes &amp; Affinities</h2>
+            <p class="stat-ledger__preview-tag" id="preview-banner" aria-live="polite"></p>
+          </div>
+
+          <div class="stat-ledger__section">
+            <h3 class="section-overline">Combat Ratings</h3>
+            <dl class="combat-stats" id="combat-stats"></dl>
+          </div>
+
+          <div class="stat-ledger__section">
+            <h3 class="section-overline">Core Attributes</h3>
+            <dl class="core-stats" id="core-stats"></dl>
+          </div>
+
+          <div class="stat-ledger__section">
+            <h3 class="section-overline">Elemental Affinities</h3>
+            <div class="affinity-grid" id="affinity-grid"></div>
+          </div>
+
+          <div class="stat-ledger__section">
+            <h3 class="section-overline">Status Immunities</h3>
+            <ul class="immunity-list" id="immunity-list"></ul>
+          </div>
+        </div>
+      </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ACCESSIBLE DESTRUCTIVE CONFIRMATION MODAL -->
+  <div class="ui-modal-backdrop is-hidden" id="modal-backdrop" hidden>
+    <div class="ui-modal-frame" id="modal-frame">
+      <div class="ui-surface ui-surface--elevation-5" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc" id="confirm-modal">
+        <div class="ui-modal">
+          <div class="ui-modal__header">
+            <span class="ui-modal__warn-icon" aria-hidden="true">
+              <svg class="ui-icon ui-icon--md"><use href="#icon-warning" /></svg>
+            </span>
+            <h2 class="ui-modal__title" id="modal-title">Discard Item</h2>
+            <button type="button" class="ui-button ui-button--icon" id="modal-close" aria-label="Close confirmation dialog">
+              <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-close" /></svg>
+            </button>
+          </div>
+          <p class="ui-modal__body" id="modal-desc"></p>
+          <div class="ui-modal__actions">
+            <button type="button" class="ui-button ui-button--secondary" id="modal-cancel">Keep Item</button>
+            <button type="button" class="ui-button ui-button--danger" id="modal-confirm">Discard Item</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FEEDBACK & UNDO TOAST -->
+  <div class="toast-region" aria-live="polite" aria-atomic="true">
+    <div class="toast-frame is-hidden" id="toast-shell" hidden>
+      <div class="ui-surface ui-surface--elevation-4">
+        <div class="ui-toast" id="status-toast">
+          <p class="ui-toast__message" id="toast-message"></p>
+          <div class="ui-toast__actions">
+            <button type="button" class="ui-button ui-button--ghost is-hidden" id="toast-undo" hidden>Undo</button>
+            <button type="button" class="ui-button ui-button--icon" id="toast-dismiss" aria-label="Dismiss notification">
+              <svg class="ui-icon ui-icon--sm" aria-hidden="true"><use href="#icon-close" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

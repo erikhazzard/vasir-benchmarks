@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#192630">
+  <meta name="description" content="Caelan Veyr’s character dossier in Aetherfall. Inspect his attributes, change his equipment, and discover his rune arts.">
+  <title>Aetherfall · Character Dossier</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/caelan.webp" as="image">
+  <link rel="stylesheet" href="screen.css">
+  <script defer src="screen.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to character</a>
+  <header class="game-header">
+    <div class="game-header__inner">
+      <a class="game-brand" href="#character/overview" aria-label="Aetherfall character screen"><img class="game-brand__crest" src="assets/crest.svg" width="40" height="44" alt=""><span>Aetherfall</span></a>
+      <nav class="game-nav" aria-label="Game menu">
+        <a class="game-nav__link is-current" data-page="character" href="#character/overview" aria-current="page"><span data-symbol="character"></span>Character</a>
+        <a class="game-nav__link" data-page="inventory" href="#inventory"><span data-symbol="bag"></span>Inventory</a>
+        <a class="game-nav__link" data-page="journal" href="#journal"><span data-symbol="book"></span>Journal</a>
+      </nav>
+      <div class="game-header__tools">
+        <span class="gil-count" aria-label="12,840 gil"><span data-symbol="coins"></span>12,840 <span class="gil-count__unit">gil</span></span>
+        <span class="game-header__divider" aria-hidden="true"></span>
+        <button class="sound-control" id="sound-control" type="button" aria-label="Enable menu sounds" aria-pressed="false" title="Enable menu sounds"><span data-symbol="sound-off"></span></button>
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1">
+    <div id="character-page">
+      <section class="character-hero" aria-labelledby="character-name">
+        <img class="character-hero__art" src="assets/caelan.webp" width="1536" height="1024" alt="Caelan in engraved silver armor and a windblown blue mantle before a mountain citadel." fetchpriority="high">
+        <div class="character-hero__inner">
+          <div class="character-hero__copy">
+            <p class="dossier-label"><span class="dossier-label__rule" aria-hidden="true"></span>Character dossier</p>
+            <h1 class="character-hero__name" id="character-name">Caelan Veyr</h1>
+            <p class="character-hero__title">The Ashen Blade</p>
+            <div class="character-rank"><span class="character-rank__job"><span data-symbol="crossed-swords"></span>Rune Knight</span><span class="character-rank__divider" aria-hidden="true"></span><span class="character-rank__level">Level <strong>32</strong></span></div>
+            <p class="character-hero__bio">Once a knight of the fallen capital, now a wanderer carrying the last light of an ancient oath.</p>
+          </div>
+        </div>
+      </section>
+      <div class="dossier-nav"><div class="dossier-nav__inner">
+        <div class="dossier-tabs" role="tablist" aria-label="Character dossier">
+          <button class="dossier-tabs__tab is-current" type="button" role="tab" id="tab-overview" data-tab="overview" aria-selected="true" aria-controls="dossier-panel"><span data-symbol="overview"></span>Overview</button>
+          <button class="dossier-tabs__tab" type="button" role="tab" id="tab-equipment" data-tab="equipment" aria-selected="false" aria-controls="dossier-panel" tabindex="-1"><span data-symbol="sword"></span>Equipment</button>
+          <button class="dossier-tabs__tab" type="button" role="tab" id="tab-abilities" data-tab="abilities" aria-selected="false" aria-controls="dossier-panel" tabindex="-1"><span data-symbol="sparkles"></span>Abilities</button>
+          <button class="dossier-tabs__tab" type="button" role="tab" id="tab-biography" data-tab="biography" aria-selected="false" aria-controls="dossier-panel" tabindex="-1"><span data-symbol="feather"></span>Biography</button>
+        </div>
+        <span class="dossier-nav__flourish" aria-hidden="true">✧</span>
+      </div></div>
+      <section class="dossier-panel" id="dossier-panel" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+    </div>
+    <section class="archive-page" id="archive-page" hidden></section>
+  </main>
+  <footer class="game-footer"><div class="game-footer__inner">
+    <div class="game-footer__chapter"><span data-symbol="compass"></span><span>Chapter IV</span><span class="game-footer__dot" aria-hidden="true">◆</span>The Hollow Crown</div>
+    <div class="game-footer__location"><span data-symbol="pin"></span>Northwatch Keep</div>
+  </div></footer>
+  <dialog class="item-dialog" aria-labelledby="dialog-title" id="item-dialog"><div class="item-dialog__inner" id="dialog-body"></div></dialog>
+  <div class="game-notice" role="status" aria-live="polite" id="notice"></div>
+</body>
+</html>

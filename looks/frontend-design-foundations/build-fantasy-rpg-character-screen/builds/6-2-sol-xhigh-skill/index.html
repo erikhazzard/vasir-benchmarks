@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b1c">
+  <meta name="description" content="The party and character screen from Eidolon Chronicles, an original fantasy RPG interface.">
+  <title>Character · Eidolon Chronicles</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="characters.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="game-shell">
+  <svg class="game-shell__symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-crest" viewBox="0 0 48 48">
+      <path d="M24 2 45 24 24 46 3 24 24 2Z M24 8l15 16-15 16L9 24 24 8Z M24 2v44M3 24h42"/>
+      <path d="M24 12c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12Z" fill="currentColor" stroke="none"/>
+      <path d="m24 19 5 5-5 5-5-5Z" fill="#142020" stroke="none"/>
+    </symbol>
+    <symbol id="icon-overview" viewBox="0 0 24 24">
+      <path d="M12 2.5 21.5 12 12 21.5 2.5 12 12 2.5Z M12 8l4 4-4 4-4-4Z"/>
+    </symbol>
+    <symbol id="icon-sword" viewBox="0 0 24 24">
+      <path d="m8 12 9-9h4v4l-9 9m-6-6 8 8m-6-6 2 2m0 2-4 4a1.4 1.4 0 0 1-2-2l4-4m4-2 5-5"/>
+    </symbol>
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5c.8 5.1 4.4 8.7 9.5 9.5-5.1.8-8.7 4.4-9.5 9.5C11.2 16.4 7.6 12.8 2.5 12c5.1-.8 8.7-4.4 9.5-9.5Z M12 9v6m-3-3h6"/>
+    </symbol>
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="6.5"/><path d="m12 8.5 2.5 3.5-2.5 3.5L9.5 12Z"/>
+    </symbol>
+    <symbol id="icon-compass" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="42"/><circle cx="60" cy="60" r="48"/>
+      <path d="M60 2v116M2 60h116M26 26l68 68m0-68L26 94m34-77 13 30 30 13-30 13-13 30-13-30-30-13 30-13Z M60 43l17 17-17 17-17-17Z"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path d="M12 2.8 20 6v5.8c0 4.4-2.7 7.8-8 9.4-5.3-1.6-8-5-8-9.4V6l8-3.2Z M12 7v10m-4.5-5.5h9"/>
+    </symbol>
+    <symbol id="icon-staff" viewBox="0 0 24 24">
+      <path d="m4 21 10-10m1 1-2.5-2.5m4 1-2.8-2.8L17 3l4 4-4.5 3.5Z M18.5 2v2m3 6h-2"/>
+    </symbol>
+    <symbol id="icon-bow" viewBox="0 0 24 24">
+      <path d="M4 4c6.5 0 6 2.5 10 6s6 3.5 6 10L4 4Zm1 15L19 5m-5 0h5v5"/>
+    </symbol>
+    <symbol id="icon-armor" viewBox="0 0 24 24">
+      <path d="M8 3 5 5 2.5 9l4 2 1-2v11h9V9l1 2 4-2L19 5l-3-2c-.8 3-2 4-4 4S8.8 6 8 3Z M8 14h8"/>
+    </symbol>
+    <symbol id="icon-ring" viewBox="0 0 24 24">
+      <path d="M8.3 8.1a7 7 0 1 0 7.4 0M9 3h6l1 3-4 4-4-4 1-3Z M10 6h4"/>
+    </symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M20.8 5.9a4.8 4.8 0 0 0-6.8 0l-2 2-2-2a4.8 4.8 0 0 0-6.8 6.8L12 21l8.8-8.3a4.8 4.8 0 0 0 0-6.8Z"/>
+    </symbol>
+    <symbol id="icon-drop" viewBox="0 0 24 24">
+      <path d="M12 2.5c3.2 4.2 6.7 8.2 6.7 12.4a6.7 6.7 0 0 1-13.4 0c0-4.2 3.5-8.2 6.7-12.4Z M9 15a3 3 0 0 0 3 3"/>
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24">
+      <path d="m13.6 2.8-9 10.5h6.6l-1 7.9 9-10.5h-6.6l1-7.9Z"/>
+    </symbol>
+    <symbol id="icon-feather" viewBox="0 0 24 24">
+      <path d="M4 20 17 7M7 17c-3-8 4-14 13-13 1 9-5 16-13 13Zm4-4v-3m2 1h4"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.7 12s3.3-6 9.3-6 9.3 6 9.3 6-3.3 6-9.3 6-9.3-6-9.3-6Z"/><circle cx="12" cy="12" r="2.4"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="icon-flame" viewBox="0 0 24 24">
+      <path d="M12.5 2.5c.5 5.2-4 5.5-3.8 10.1-1.7-.7-2.2-2-2.3-3.2-2.1 2.1-2.5 4.8-2 6.4.8 3.3 3.6 5.7 7.6 5.7 4.4 0 7.6-3 7.6-7.2 0-4.1-2.7-7.8-7.1-11.8Z M12.5 14c1.8 1.6 2.7 2.7 2.7 4.1a3.2 3.2 0 0 1-6.4 0c0-1.4 1.4-2.6 3.7-4.1Z"/>
+    </symbol>
+  </svg>
+
+  <header class="game-header">
+    <div class="game-header__inner">
+      <div class="game-brand">
+        <svg class="ui-icon ui-icon--brand" aria-hidden="true"><use href="#icon-crest"></use></svg>
+        <span class="game-brand__wordmark">Eidolon <span class="game-brand__subtitle">Chronicles</span></span>
+      </div>
+      <div class="game-currency">
+        <svg class="ui-icon" aria-hidden="true"><use href="#icon-coin"></use></svg>
+        <span>12,480<span class="game-currency__unit"> gold</span></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="character-screen">
+    <div class="character-screen__heading">
+      <h1 class="character-screen__title">Character</h1>
+      <span class="character-screen__rule" aria-hidden="true"></span>
+    </div>
+    <div class="character-screen__layout">
+      <aside class="party-roster" aria-labelledby="party-title">
+        <div class="party-roster__heading">
+          <h2 class="party-roster__title" id="party-title">Party</h2>
+          <span class="party-roster__count">3 members</span>
+        </div>
+        <ul class="party-roster__list" id="party-list"></ul>
+        <svg class="ui-icon ui-icon--watermark" aria-hidden="true"><use href="#icon-compass"></use></svg>
+      </aside>
+
+      <section class="character-portrait" aria-labelledby="character-name">
+        <div class="character-portrait__art" id="portrait-art">
+          <img class="character-portrait__image" src="assets/aveline.webp" alt="" fetchpriority="high" width="960" height="1440">
+        </div>
+        <div class="character-portrait__frame" aria-hidden="true"></div>
+        <div class="character-portrait__sigil" id="character-sigil" aria-hidden="true">
+          <svg class="ui-icon ui-icon--sigil"><use href="#icon-shield"></use></svg>
+        </div>
+        <div class="character-portrait__caption">
+          <p class="character-portrait__class" id="character-class">Warden <span class="character-portrait__diamond" aria-hidden="true"></span> Level 32</p>
+          <h2 class="character-portrait__name" id="character-name">Aveline Voss</h2>
+          <div class="character-portrait__ornament" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <div class="character-tabs" role="tablist" aria-label="Character views">
+        <button class="character-tabs__tab is-selected" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="view-overview">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-overview"></use></svg>Overview
+        </button>
+        <button class="character-tabs__tab" id="tab-equipment" type="button" role="tab" aria-selected="false" aria-controls="view-equipment" tabindex="-1">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-sword"></use></svg>Equipment
+        </button>
+        <button class="character-tabs__tab" id="tab-abilities" type="button" role="tab" aria-selected="false" aria-controls="view-abilities" tabindex="-1">
+          <svg class="ui-icon" aria-hidden="true"><use href="#icon-spark"></use></svg>Abilities
+        </button>
+      </div>
+
+      <div class="character-detail" id="character-detail">
+        <section class="character-detail__view" id="view-overview" role="tabpanel" aria-labelledby="tab-overview" tabindex="0"></section>
+        <section class="character-detail__view" id="view-equipment" role="tabpanel" aria-labelledby="tab-equipment" tabindex="0" hidden></section>
+        <section class="character-detail__view" id="view-abilities" role="tabpanel" aria-labelledby="tab-abilities" tabindex="0" hidden></section>
+      </div>
+    </div>
+
+    <footer class="game-controls" aria-label="Keyboard shortcuts">
+      <span class="game-controls__shortcut" aria-label="Up or down in the party switches character"><kbd>↑</kbd><kbd>↓</kbd><span class="game-controls__label">Switch character</span></span>
+      <span class="game-controls__ornament" aria-hidden="true"><svg class="ui-icon"><use href="#icon-overview"></use></svg></span>
+      <span class="game-controls__shortcut" aria-label="Left or right in the tabs switches view"><kbd>←</kbd><kbd>→</kbd><span class="game-controls__label">Switch view</span></span>
+    </footer>
+    <span class="game-announcer" id="game-announcer" role="status"></span>
+    <noscript><p class="game-shell__message">Enable JavaScript to switch characters and view their stats, equipment, and abilities.</p></noscript>
+  </main>
+</body>
+</html>

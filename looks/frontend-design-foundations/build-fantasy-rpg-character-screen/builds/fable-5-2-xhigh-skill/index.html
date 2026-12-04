@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Maren Ashvale · Company Ledger</title>
+  <!-- No font preload: a font preload must be a CORS request, which a browser refuses for a page
+       opened from disk. The four files are local and small (134 KB together). When this is served
+       over HTTP, preload texturina-variable.woff2 and alegreya-sans-400/700.woff2 here. -->
+  <link rel="stylesheet" href="ledger.css">
+</head>
+<body>
+
+  <!-- Icons: Lucide (ISC license), one family, drawn at one stroke weight by .ui-icon. -->
+  <svg class="ui-sprite" aria-hidden="true">
+    <symbol id="icon-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a1 1 0 0 1-14 0 5 5 0 0 1 1-3 1 1 0 0 0 5 0c0-2-1.5-3-1.5-5q0-2 2.5-4"/></symbol>
+    <symbol id="icon-snowflake" viewBox="0 0 24 24"><path d="m10 20-1.25-2.5L6 18"/><path d="M10 4 8.75 6.5 6 6"/><path d="m14 20 1.25-2.5L18 18"/><path d="m14 4 1.25 2.5L18 6"/><path d="m17 21-3-6h-4"/><path d="m17 3-3 6 1.5 3"/><path d="M2 12h6.5L10 9"/><path d="m20 10-1.5 2 1.5 2"/><path d="M22 12h-6.5L14 15"/><path d="m4 10 1.5 2L4 14"/><path d="m7 21 3-6-1.5-3"/><path d="m7 3 3 6h4"/></symbol>
+    <symbol id="icon-zap" viewBox="0 0 24 24"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></symbol>
+    <symbol id="icon-mountain" viewBox="0 0 24 24"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="icon-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="icon-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="icon-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="icon-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+    <symbol id="icon-coins" viewBox="0 0 24 24"><path d="M13.744 17.736a6 6 0 1 1-7.48-7.48"/><path d="M15 6h1v4"/><path d="m6.134 14.768.866-.5 2 3.464"/><circle cx="16" cy="8" r="6"/></symbol>
+    <symbol id="icon-swords" viewBox="0 0 24 24"><path d="m13 19 6-6"/><path d="M14.5 17.5 3.586 6.586A2 2 0 013 5.172V3h2.172a2 2 0 011.414.586L17.5 14.5"/><path d="m14.828 6.172 2.586-2.586A2 2 0 0118.828 3H21v2.172a2 2 0 01-.586 1.414l-2.586 2.586"/><path d="m16 16 4 4"/><path d="m19 21 2-2"/><path d="m5 14 4 4"/><path d="m5 21-2-2"/><path d="M7.5 16.5 4 20"/></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="icon-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="icon-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></symbol>
+    <symbol id="icon-infinity" viewBox="0 0 24 24"><path d="M6 16c5 0 7-8 12-8a4 4 0 0 1 0 8c-5 0-7-8-12-8a4 4 0 1 0 0 8"/></symbol>
+    <symbol id="icon-package-open" viewBox="0 0 24 24"><path d="M12 22v-9"/><path d="M15.17 2.21a1.67 1.67 0 0 1 1.63 0L21 4.57a1.93 1.93 0 0 1 0 3.36L8.82 14.79a1.655 1.655 0 0 1-1.64 0L3 12.43a1.93 1.93 0 0 1 0-3.36z"/><path d="M20 13v3.87a2.06 2.06 0 0 1-1.11 1.83l-6 3.08a1.93 1.93 0 0 1-1.78 0l-6-3.08A2.06 2.06 0 0 1 4 16.87V13"/><path d="M21 12.43a1.93 1.93 0 0 0 0-3.36L8.83 2.2a1.64 1.64 0 0 0-1.63 0L3 4.57a1.93 1.93 0 0 0 0 3.36l12.18 6.86a1.636 1.636 0 0 0 1.63 0z"/></symbol>
+  </svg>
+
+  <div class="party-ledger">
+
+    <header class="party-ledger__masthead">
+      <h1 class="party-ledger__title">Company Ledger</h1>
+      <ul class="party-ledger__journey">
+        <li class="party-ledger__fact">
+          <svg class="ui-icon" role="img" aria-label="Location"><use href="#icon-map-pin"></use></svg>
+          Hollowmere Reach
+        </li>
+        <li class="party-ledger__fact">
+          <svg class="ui-icon" role="img" aria-label="Time on the road"><use href="#icon-hourglass"></use></svg>
+          37 h 42 m
+        </li>
+        <li class="party-ledger__fact">
+          <svg class="ui-icon" role="img" aria-label="Purse"><use href="#icon-coins"></use></svg>
+          12,480 crowns
+        </li>
+      </ul>
+    </header>
+
+    <main class="party-ledger__body">
+
+      <section class="party-roster" aria-labelledby="roster-heading">
+        <h2 class="ui-heading" id="roster-heading">The Company</h2>
+        <div class="party-roster__list" role="radiogroup" aria-labelledby="roster-heading" data-region="roster"></div>
+      </section>
+
+      <figure class="hero-plate">
+        <div class="hero-plate__canvas" data-region="plate">
+          <span class="hero-plate__level hero-plate__level--end" aria-hidden="true" data-bind="plate-level">42</span>
+          <img class="hero-plate__figure" src="assets/art/maren.jpg" width="748" height="1503"
+               alt="Maren Ashvale: an auburn-haired sword-bearer in a quilted blue coat and red sash, a longsword resting point-down in one hand and a lit brass lantern at her hip.">
+        </div>
+        <figcaption class="hero-plate__caption">
+          <span class="hero-plate__number" data-bind="plate-number">Plate I</span>
+          <span data-bind="plate-epithet">Sworn to carry the last lit lantern out of Hollowmere.</span>
+        </figcaption>
+      </figure>
+
+      <section class="hero-sheet" aria-labelledby="hero-name">
+
+        <header class="hero-sheet__header">
+          <div class="hero-sheet__identity">
+            <div>
+              <h2 class="hero-sheet__name" id="hero-name" data-bind="name">Maren Ashvale</h2>
+              <p class="hero-sheet__calling" data-bind="calling">Lanternblade · Level 42</p>
+            </div>
+            <div class="hero-sheet__conditions" data-region="conditions"></div>
+          </div>
+
+          <div class="hero-vitals">
+            <div class="hero-vitals__meter">
+              <p class="hero-vitals__reading">
+                <span class="hero-vitals__label">HP</span>
+                <span class="hero-vitals__now" data-bind="hp">3,412</span>
+                <span class="hero-vitals__limit">/ <span data-bind="hp-max">4,120</span></span>
+              </p>
+              <span class="ui-gauge ui-gauge--tone-hp" role="meter" aria-label="HP" aria-valuemin="0" aria-valuemax="4120" aria-valuenow="3412" data-gauge="hp" style="--gauge-fill: 0.8282">
+                <span class="ui-gauge__fill"></span>
+              </span>
+            </div>
+            <div class="hero-vitals__meter">
+              <p class="hero-vitals__reading">
+                <span class="hero-vitals__label">MP</span>
+                <span class="hero-vitals__now" data-bind="mp">286</span>
+                <span class="hero-vitals__limit">/ <span data-bind="mp-max">410</span></span>
+              </p>
+              <span class="ui-gauge ui-gauge--tone-mp" role="meter" aria-label="MP" aria-valuemin="0" aria-valuemax="410" aria-valuenow="286" data-gauge="mp" style="--gauge-fill: 0.6976">
+                <span class="ui-gauge__fill"></span>
+              </span>
+            </div>
+            <div class="hero-vitals__meter">
+              <p class="hero-vitals__reading">
+                <span class="hero-vitals__label" data-bind="exp-label">To level 43</span>
+                <span class="hero-vitals__now" data-bind="exp">5,760</span>
+                <span class="hero-vitals__limit">exp</span>
+              </p>
+              <span class="ui-gauge ui-gauge--tone-exp" role="meter" aria-label="Experience toward the next level" aria-valuemin="0" aria-valuemax="24000" aria-valuenow="18240" data-gauge="exp" style="--gauge-fill: 0.76">
+                <span class="ui-gauge__fill"></span>
+              </span>
+            </div>
+          </div>
+        </header>
+
+        <div class="ui-tabs">
+          <div class="ui-tabs__list" role="tablist" aria-label="Sections of the character sheet">
+            <button class="ui-tabs__tab is-selected" type="button" role="tab" id="tab-status" aria-controls="panel-status" aria-selected="true" tabindex="0" data-tab="status">Status</button>
+            <button class="ui-tabs__tab" type="button" role="tab" id="tab-gear" aria-controls="panel-gear" aria-selected="false" tabindex="-1" data-tab="gear">Equipment</button>
+            <button class="ui-tabs__tab" type="button" role="tab" id="tab-arts" aria-controls="panel-arts" aria-selected="false" tabindex="-1" data-tab="arts">Abilities</button>
+            <span class="ui-tabs__indicator" aria-hidden="true"></span>
+          </div>
+
+          <!-- Status: attributes, combat numbers, affinities and what is worn, all at once. -->
+          <div class="ui-tabs__panel" role="tabpanel" id="panel-status" aria-labelledby="tab-status" tabindex="0">
+            <div class="layout-columns" data-region="status"></div>
+          </div>
+
+          <!-- Equipment: pick a slot, pick an item, see what changes, equip it. -->
+          <div class="ui-tabs__panel" role="tabpanel" id="panel-gear" aria-labelledby="tab-gear" tabindex="0" hidden>
+            <div class="layout-stack" style="--stack-space: var(--space-5)">
+              <section class="layout-stack" style="--stack-space: var(--space-3)">
+                <h3 class="ui-heading" id="gear-slots-heading">Worn</h3>
+                <div class="gear-slots" role="radiogroup" aria-labelledby="gear-slots-heading" data-region="gear-slots"></div>
+              </section>
+              <div class="layout-split">
+                <section class="layout-stack" style="--stack-space: var(--space-3)">
+                  <h3 class="ui-heading" id="gear-picker-heading" data-bind="picker-heading">Weapons</h3>
+                  <div data-region="gear-picker"></div>
+                </section>
+                <div data-region="gear-compare"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Abilities: what the hero knows, and what comes next. -->
+          <div class="ui-tabs__panel" role="tabpanel" id="panel-arts" aria-labelledby="tab-arts" tabindex="0" hidden>
+            <div class="layout-split">
+              <section class="layout-stack" style="--stack-space: var(--space-3)">
+                <h3 class="ui-heading" id="ability-heading">Arts</h3>
+                <div class="ability-list" role="radiogroup" aria-labelledby="ability-heading" data-region="ability-list"></div>
+              </section>
+              <div data-region="ability-detail"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </main>
+
+    <p class="party-ledger__announcer" role="status" data-region="announcer"></p>
+  </div>
+
+  <noscript>The ledger needs JavaScript to turn its pages.</noscript>
+  <script src="ledger.js"></script>
+</body>
+</html>

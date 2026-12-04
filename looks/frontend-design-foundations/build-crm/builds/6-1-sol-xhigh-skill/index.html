@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#283b30">
+  <meta name="description" content="Folio — a little more personal. A simple CRM for a close-knit sales team.">
+  <title>Contacts · Folio</title>
+  <link rel="preload" href="assets/fonts/jakarta-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jakarta-semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="ui-skip-link" href="#main" data-action="skip-main">Skip to content</a>
+  <div class="crm-shell">
+    <aside class="workspace-sidebar" aria-label="Workspace sidebar">
+      <a class="workspace-brand" href="#contacts" aria-label="Folio home">
+        <svg class="workspace-brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 5h11v11C8.9 16 4 11.1 4 5Z" fill="currentColor"/><path d="M17 5h11c0 6.1-4.9 11-11 11V5ZM4 18h11v11C8.9 29 4 24.1 4 18ZM17 18h11c0 6.1-4.9 11-11 11V18Z" fill="currentColor"/></svg>
+        <span class="workspace-brand__name">folio<span class="workspace-brand__period">.</span></span>
+      </a>
+      <button class="workspace-switcher" data-action="profile"><span class="workspace-switcher__avatar">S</span><div class="workspace-switcher__copy"><strong class="workspace-switcher__name">Studio workspace</strong><span class="workspace-switcher__plan">Team plan</span></div><span class="workspace-switcher__symbol" aria-hidden="true">⌃<br>⌄</span></button>
+      <p class="workspace-sidebar__label">Workspace</p>
+      <nav class="workspace-nav" aria-label="Main navigation">
+        <a class="workspace-nav__link" href="#contacts" data-nav="contacts"><span class="workspace-nav__icon" data-icon="users"></span><span class="workspace-nav__label">Contacts</span><span class="workspace-nav__count" id="nav-count">18</span></a>
+        <a class="workspace-nav__link" href="#pipeline" data-nav="pipeline"><span class="workspace-nav__icon" data-icon="columns"></span><span class="workspace-nav__label">Deals pipeline</span></a>
+      </nav>
+      <div class="workspace-sidebar__team"><p class="workspace-sidebar__label">Your team <span class="workspace-sidebar__team-count">3</span></p><div class="team-person"><span class="ui-avatar ui-avatar--sage ui-avatar--small">AM</span><span>Alex Morgan <span class="team-person__you">you</span></span><span class="team-person__online" aria-label="Online"></span></div><div class="team-person"><span class="ui-avatar ui-avatar--peach ui-avatar--small">JC</span><span>Jamie Chen</span></div><div class="team-person"><span class="ui-avatar ui-avatar--lilac ui-avatar--small">TB</span><span>Taylor Brooks</span></div></div>
+      <div class="workspace-sidebar__bottom"><div class="workspace-note"><span class="workspace-note__icon" data-icon="sprout"></span><p class="workspace-note__title">Good things grow<br>with a little attention.</p><p class="workspace-note__text">Make your next conversation<br>the one that counts.</p></div><button class="workspace-help" data-action="help"><span data-icon="help"></span> A little help <span class="workspace-help__arrow" data-icon="arrow-up-right"></span></button><button class="workspace-account" data-action="profile"><span class="ui-avatar ui-avatar--sage">AM</span><span class="workspace-account__copy"><strong class="workspace-account__name">Alex Morgan</strong><span class="workspace-account__email">alex@studio.co</span></span><span class="workspace-account__chevrons" data-icon="chevrons"></span></button></div>
+    </aside>
+    <div class="crm-shell__workspace">
+      <header class="workspace-header"><div class="workspace-header__location"><span data-icon="panel"></span><span class="workspace-header__divider">/</span><span id="breadcrumb">Contacts</span></div><div class="workspace-header__tools"><span class="workspace-header__date">Tuesday, November 17</span><button class="ui-icon-button" data-action="global-search" aria-label="Search contacts"><span data-icon="search"></span></button><span class="workspace-header__rule"></span><button class="ui-icon-button" data-action="notifications" aria-label="View reminders"><span data-icon="bell"></span><span class="workspace-header__notification-dot"></span></button><span class="ui-avatar ui-avatar--sage">AM</span></div></header>
+      <main class="crm-main" id="main" tabindex="-1"></main>
+      <footer class="workspace-footer"><span><span class="workspace-footer__dot"></span> A little more personal.</span><span class="workspace-footer__message">Made for meaningful connections.</span></footer>
+    </div>
+  </div>
+  <dialog class="ui-modal" id="modal" aria-labelledby="modal-title"><div class="ui-surface ui-surface--elevation-5"><div class="ui-modal__content" id="modal-content"></div></div></dialog>
+  <div class="ui-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <input type="file" id="import-file" accept=".csv,text/csv" hidden>
+</body>
+</html>

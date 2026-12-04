@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b151d">
+  <meta name="description" content="Meet Kael Veyr, the Dawnsworn. Explore a cinematic fantasy RPG character screen, compare equipment, and prepare your battle abilities.">
+  <title>Aetherfall · Character</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Marcellus&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#character">Skip to character</a>
+  <header class="game-header">
+    <a class="game-header__brand" href="./" aria-label="Aetherfall home">
+      <svg class="game-header__mark" viewBox="0 0 40 52" fill="none" aria-hidden="true"><path d="m20 2 12 22-12 26L8 24 20 2Z" stroke="currentColor"/><path d="m20 2-4 23 4 25 4-25-4-23ZM8 24l12 6 12-6M2 18l4 8-4 8m36-16-4 8 4 8" stroke="currentColor"/></svg>
+      <span class="game-header__wordmark">Aetherfall<span class="game-header__edition">Chronicles of the dawn</span></span>
+    </a>
+    <nav class="game-header__nav" aria-label="Game menu">
+      <button class="game-header__link is-current" aria-current="page" data-nav="character"><span class="game-header__nav-icon" data-icon="user"></span>Character</button>
+      <button class="game-header__link" data-nav="inventory"><span class="game-header__nav-icon" data-icon="bag"></span>Inventory</button>
+      <button class="game-header__link" data-nav="abilities"><span class="game-header__nav-icon" data-icon="spark"></span>Abilities</button>
+      <button class="game-header__link" data-nav="journal"><span class="game-header__nav-icon" data-icon="book"></span>Journal</button>
+    </nav>
+    <div class="game-header__utilities">
+      <span class="game-header__currency"><span data-icon="coin"></span>24,850<span class="game-header__currency-unit">gil</span></span>
+      <button class="ui-button ui-button--icon" data-action="settings" aria-label="Open accessibility settings"><span data-icon="settings"></span></button>
+    </div>
+  </header>
+
+  <main class="character-screen" id="character">
+    <div class="character-screen__heading"><span class="character-screen__breadcrumb">Party <span aria-hidden="true">/</span> <span class="character-screen__current">Character</span></span><button class="ui-button ui-button--quiet" data-action="profile">Character story <span data-icon="arrow-up-right"></span></button></div>
+    <section class="character-screen__profile" aria-label="Character overview">
+      <div class="character-identity">
+        <p class="character-identity__epithet">The Dawnsworn</p>
+        <h1 class="character-identity__name">Kael Veyr</h1>
+        <div class="character-identity__class"><span class="character-identity__crest" data-icon="swords"></span><div><p class="character-identity__job">Aetherblade</p><p class="character-identity__role">Vanguard · Melee</p></div><span class="character-identity__level"><span class="character-identity__level-label">Lv.</span>38</span></div>
+      </div>
+      <div class="character-vitals" aria-label="Health, magic, and experience">
+        <div class="character-vitals__stat"><div class="character-vitals__label"><span>HP</span><span><strong>3,840</strong><span class="character-vitals__maximum"> / 4,280</span></span></div><div class="character-vitals__track" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="4280" aria-valuenow="3840"><span class="character-vitals__fill character-vitals__fill--health"></span></div></div>
+        <div class="character-vitals__stat"><div class="character-vitals__label"><span>MP</span><span><strong>286</strong><span class="character-vitals__maximum"> / 320</span></span></div><div class="character-vitals__track" role="meter" aria-label="Magic points" aria-valuemin="0" aria-valuemax="320" aria-valuenow="286"><span class="character-vitals__fill character-vitals__fill--mana"></span></div></div>
+        <div class="character-vitals__experience"><div class="character-vitals__label"><span class="character-vitals__maximum">Next level</span><span class="character-vitals__maximum">5,550 EXP</span></div><div class="character-vitals__track character-vitals__track--small" role="meter" aria-label="Experience toward level 39" aria-valuemin="0" aria-valuemax="18000" aria-valuenow="12450"><span class="character-vitals__fill character-vitals__fill--experience"></span></div></div>
+      </div>
+      <section class="character-attributes" aria-labelledby="attributes-title"><div class="character-attributes__heading"><h2 class="character-attributes__title" id="attributes-title">Attributes</h2><button class="ui-button ui-button--quiet" data-action="attributes" aria-label="View detailed attributes"><span data-icon="expand"></span></button></div><dl class="character-attributes__list" id="attributes"></dl></section>
+      <div class="character-affinity"><span class="character-affinity__icon" data-icon="wind"></span><div><span class="character-affinity__label">Elemental affinity</span><p class="character-affinity__value">Wind attuned <span>+15% resistance</span></p></div></div>
+    </section>
+
+    <figure class="character-art">
+      <div class="character-art__halo" aria-hidden="true"><span class="character-art__halo-inner"></span><span class="character-art__north">✧</span><span class="character-art__south">✧</span></div>
+      <div class="character-art__image-frame"><img class="character-art__image" src="assets/kael.png" alt="Kael Veyr, a silver-haired knight in an embroidered navy coat and silver armor, holding a crystalline longsword." width="1024" height="1536" fetchpriority="high"></div>
+      <figcaption class="character-art__caption"><span class="character-art__caption-line"></span><span>Bound by oath. Guided by light.</span><span class="character-art__caption-line"></span></figcaption>
+      <div class="character-art__signature" aria-hidden="true">KAEL VEYR</div>
+    </figure>
+
+    <section class="character-screen__loadout" aria-label="Equipment and battle abilities">
+      <section class="character-equipment" aria-labelledby="equipment-title"><div class="character-equipment__heading"><h2 class="character-equipment__title" id="equipment-title">Equipment</h2><span class="character-equipment__level">Item level <strong id="item-level">142</strong></span></div><div class="character-equipment__slots" id="equipment"></div><button class="ui-button ui-button--primary" id="optimize" data-action="optimize"><span data-icon="spark"></span>Optimize equipment<span data-icon="arrow-right"></span></button></section>
+      <section class="character-abilities" aria-labelledby="abilities-title"><div class="character-abilities__heading"><h2 class="character-abilities__title" id="abilities-title">Battle abilities</h2><span class="character-abilities__count">3 / 3</span></div><div class="character-abilities__slots" id="abilities"></div></section>
+      <button class="limit-break" data-action="limit"><span class="limit-break__icon" data-icon="sun"></span><span class="limit-break__text"><span class="limit-break__label">Limit break</span><span class="limit-break__name">Dawn’s Requiem</span></span><span class="limit-break__rank">II</span><span data-icon="chevron-right"></span></button>
+    </section>
+  </main>
+
+  <footer class="game-footer"><div class="game-footer__location"><span data-icon="location"></span><span>The Crystalline Reach<span class="game-footer__chapter">Chapter IV · A light in the ruins</span></span></div><p class="game-footer__save" id="save-state"><span class="game-footer__save-dot"></span>Loadout saved locally</p><div class="game-footer__help"><span><kbd>I</kbd> Inventory</span><span><kbd>A</kbd> Abilities</span><span><kbd>Esc</kbd> Close</span></div></footer>
+  <dialog class="ui-modal" id="detail-modal" aria-labelledby="modal-title"><div class="ui-modal__header"><div><p class="ui-modal__eyebrow" id="modal-eyebrow"></p><h2 class="ui-modal__title" id="modal-title"></h2></div><button class="ui-button ui-button--icon" id="modal-close" aria-label="Close details"><span data-icon="x"></span></button></div><div class="ui-modal__body" id="modal-content"></div></dialog>
+  <div class="ui-toast" id="toast" role="status" aria-live="polite"><span class="ui-toast__icon" data-icon="check"></span><span class="ui-toast__message" id="toast-message"></span><button class="ui-toast__undo" id="toast-undo" hidden>Undo</button><button class="ui-button ui-button--icon" id="toast-close" aria-label="Dismiss notification"><span data-icon="x"></span></button></div>
+</body>
+</html>

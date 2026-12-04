@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alder — Strata Sales Desk</title>
+  <meta name="description" content="Small-team B2B CRM for contacts, deals pipeline, and customer dossiers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('alder-crm-theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('theme-dark');
+        } else if (saved === 'light') {
+          document.documentElement.classList.add('theme-light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="crm-shell__skip" href="#main-content">Skip to workspace content</a>
+
+  <div class="crm-shell" id="app-shell">
+    <div class="crm-nav__scrim" id="nav-scrim" aria-hidden="true"></div>
+
+    <aside class="crm-shell__rail" id="nav-rail" aria-label="Workspace navigation">
+      <div class="crm-nav">
+        <div class="crm-nav__brand">
+          <span class="crm-nav__mark" aria-hidden="true">
+            <svg class="ui-icon ui-icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5V5.5L12 3l8 2.5v14"/>
+              <path d="M4 12.5h16"/>
+              <path d="M12 3v16.5"/>
+            </svg>
+          </span>
+          <div>
+            <div class="crm-nav__wordmark">Alder</div>
+            <div class="crm-nav__sub">Strata Sales · 5 reps</div>
+          </div>
+        </div>
+
+        <nav class="crm-nav__section" aria-label="Primary">
+          <div class="crm-nav__heading">Workspace</div>
+          <ul class="crm-nav__list" id="primary-nav-list"></ul>
+        </nav>
+
+        <nav class="crm-nav__section" aria-label="Attention queue">
+          <div class="crm-nav__heading">Attention</div>
+          <ul class="crm-nav__list" id="queue-nav-list"></ul>
+        </nav>
+
+        <div class="crm-nav__footer">
+          <div class="crm-nav__user">
+            <span class="ui-avatar ui-avatar--sm ui-avatar--tone-petrol" aria-hidden="true">ML</span>
+            <div>
+              <div class="crm-nav__user-name">Maya Lin</div>
+              <div class="crm-nav__user-role">Account Executive</div>
+            </div>
+          </div>
+          <div class="layout-cluster layout-cluster--tight">
+            <button type="button" class="ui-button ui-button--ghost ui-button--compact" id="theme-toggle" aria-pressed="false">
+              <span id="theme-toggle-icon" aria-hidden="true"></span>
+              <span id="theme-toggle-label">Dark mode</span>
+            </button>
+            <span class="is-hidden" id="reset-demo-wrap" hidden>
+              <button type="button" class="ui-button ui-button--ghost ui-button--compact" id="reset-demo-btn">
+                Reset data
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="crm-shell__main">
+      <header class="crm-shell__topbar">
+        <button type="button" class="ui-button ui-button--ghost ui-button--icon" id="mobile-nav-open" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-rail">
+          <svg class="ui-icon ui-icon--md" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+        <div class="crm-nav__wordmark">Alder</div>
+        <span class="crm-shell__topbar-meta" id="topbar-view-label">Contacts</span>
+      </header>
+
+      <main class="crm-shell__content" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Shared Modal Root -->
+  <div class="ui-modal is-hidden" id="modal-root" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="ui-modal__backdrop" id="modal-backdrop"></div>
+    <div class="ui-modal__panel ui-surface ui-surface--elevation-5" id="modal-panel"></div>
+  </div>
+
+  <!-- Live Toast & Screen Reader Announcements -->
+  <div class="ui-toast-region" id="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="ui-sr-only" id="sr-announcer" aria-live="polite" aria-atomic="true"></div>
+
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

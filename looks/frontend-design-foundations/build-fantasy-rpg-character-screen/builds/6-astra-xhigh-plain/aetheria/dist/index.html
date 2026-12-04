@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f19"><meta name="description" content="Enter Aetheria. Explore your party, equip legendary weapons, and discover the power of the crystal.">
+  <title>Aetheria — Character</title>
+  <link rel="icon" href="assets/crystal.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true"></div><div class="particles" aria-hidden="true"></div>
+  <aside class="rail" aria-label="Game navigation">
+    <a href="#" class="brand" aria-label="Aetheria home"><svg viewBox="0 0 40 58"><path d="M20 2 34 27 20 55 6 27Z"/><path d="m20 2-5 25 5 28 5-28Zm-14 25h28"/><path d="M2 34 8 44M38 34l-6 10"/></svg></a>
+    <div class="rail-links">
+      <button class="rail-button" data-nav="world" aria-label="World map" data-tip="World map"><span data-icon="compass"></span></button>
+      <button class="rail-button selected" data-nav="character" aria-label="Character" data-tip="Character" aria-current="page"><span data-icon="person"></span></button>
+      <button class="rail-button" data-nav="inventory" aria-label="Inventory" data-tip="Inventory"><span data-icon="bag"></span></button>
+      <button class="rail-button" data-nav="journal" aria-label="Quest journal" data-tip="Quest journal"><span data-icon="book"></span></button>
+      <button class="rail-button" data-nav="crystals" aria-label="Crystals" data-tip="Crystals"><span data-icon="crystal"></span></button>
+    </div>
+    <button class="rail-button rail-settings" data-nav="settings" aria-label="Settings" data-tip="Settings"><span data-icon="settings"></span></button>
+  </aside>
+  <div class="shell">
+    <header class="topbar">
+      <a class="wordmark" href="#">AETHERIA<span>CHRONICLES OF THE FALLEN SKY</span></a>
+      <div class="location"><span class="location-star">✧</span><span>THE KINGDOM OF VALDRIS<small>Sanctuary of the First Light</small></span></div>
+      <div class="header-meta"><span data-icon="sun"></span><span>Day 24 <i>·</i> 08:42</span><span class="divider"></span><span class="save-indicator"></span><span>All progress saved</span></div>
+    </header>
+    <main>
+      <div class="page-heading"><div class="page-title"><span class="tiny-diamond">◇</span><h1>Character</h1></div>
+        <nav class="tabs" aria-label="Character sections"><button class="tab active" data-tab="overview" aria-current="page">Overview</button><button class="tab" data-tab="equipment">Equipment</button><button class="tab" data-tab="abilities">Abilities</button><button class="tab" data-tab="story">Story</button></nav>
+        <div class="party-count"><span data-icon="people"></span><span>PARTY</span><b>04</b><span class="muted">/ 04</span></div>
+      </div>
+      <section class="character-layout" aria-label="Character overview">
+        <div class="profile">
+          <p class="eyebrow" id="epithet">THE OATHKEEPER</p>
+          <h2 id="character-name">Caelan<br>Ashford</h2>
+          <div class="job"><span data-icon="swords" id="job-icon"></span><span id="job-name">Paladin</span><span class="job-separator"></span><span id="job-role">Vanguard</span></div>
+          <div class="level-block"><span class="level-label">LEVEL</span><strong id="level">32</strong><div class="level-xp"><div><span>EXP</span><span id="xp-label">24,680 <span class="muted">/ 36,000</span></span></div><div class="xp-bar"><span id="xp-fill" style="width:68.6%"></span></div><span class="next-level" id="next-level">11,320 to next level</span></div></div>
+          <div class="vitals"><div class="vital"><div><span>HP <small>HEALTH POINTS</small></span><strong id="hp-label">4,280 <span>/ 4,280</span></strong></div><div class="stat-track"><span id="hp-bar" style="width:100%"></span></div></div><div class="vital mp"><div><span>MP <small>MAGIC POINTS</small></span><strong id="mp-label">186 <span>/ 240</span></strong></div><div class="stat-track"><span id="mp-bar" style="width:77.5%"></span></div></div></div>
+          <div class="section-label"><h3>ATTRIBUTES</h3><button class="icon-button" id="attribute-info" aria-label="About attributes"><span data-icon="info"></span></button></div>
+          <dl class="attributes" id="attributes"></dl>
+          <button class="blessing" id="blessing"><span class="blessing-icon" data-icon="crystal"></span><span><strong>Blessing of the crystal</strong><small>All attributes increased by 5%</small></span><span class="status-dot"></span></button>
+        </div>
+        <div class="character-stage">
+          <div class="stage-index"><span id="stage-index">01</span><span class="index-line"></span><span>04</span></div>
+          <div class="astral-ring" aria-hidden="true"><span>✧</span></div>
+          <div class="character-art knight" id="character-art" role="img" aria-label="Caelan Ashford, a silver-haired paladin in dark armor holding a longsword"></div>
+          <div class="floor-glow" aria-hidden="true"></div>
+          <div class="hero-caption"><span class="ornament">── ◇ ──</span><p id="character-quote">A sworn blade. An unbroken promise.</p><div class="character-controls"><button id="previous-character" class="round-button" aria-label="Previous party member"><span data-icon="left"></span></button><span>CHANGE CHARACTER</span><button id="next-character" class="round-button" aria-label="Next party member"><span data-icon="right"></span></button></div></div>
+        </div>
+        <section class="details-panel" id="details-panel" aria-live="polite"></section>
+      </section>
+      <section class="party-section" aria-label="Active party"><div class="party-section-heading"><h3>YOUR PARTY</h3><span>Bound by fate. United by purpose.</span><div class="party-shortcut"><kbd>Q</kbd><kbd>E</kbd><span>Switch character</span></div></div><div class="party-roster" id="party-roster"></div></section>
+    </main>
+    <footer><div class="footer-hints"><span><kbd>↵</kbd> Confirm</span><span><kbd>Esc</kbd> Back</span><span><kbd>Tab</kbd> Navigate</span></div><div class="currency"><span class="coin">◈</span><strong>24,850</strong><span>GIL</span><i></i><span data-icon="clock"></span><span>Playtime</span><strong>32:48:16</strong></div><span class="version">VER. 1.0.4</span></footer>
+  </div>
+  <dialog id="detail-dialog"><div class="dialog-top"><span class="eyebrow" id="dialog-category"></span><button class="icon-button" id="close-dialog" aria-label="Close dialog"><span data-icon="close"></span></button></div><div id="dialog-content"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
