@@ -1,0 +1,14 @@
+AETHERIA — CHARACTER SCREEN
+
+Open dist/index.html directly in a browser. No installation or internet connection is required.
+
+To run a local server with Node.js:
+  npm run dev
+Then open http://127.0.0.1:5173
+Use npm run dev -- --port 6187 if that port is already in use.
+
+Features: four party members, five detail tabs, equipment comparisons, persistent local loadouts, role-based equipment optimization, ability details, inventory, quest tracking, world locations, and optional ambient audio.
+
+Validation: JavaScript syntax checks, application-logic smoke checks for all characters/tabs/equipment/abilities, persistence and optimization checks, and HTTP asset integrity checks passed. Native browser rendering and event behavior were not verified because the environment prevents browser launches.
+
+Publishing was blocked by the environment refusing a connection to the Sites source repository host (HTTP 403). The UI is complete locally.

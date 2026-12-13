@@ -1,0 +1,2150 @@
+@layer settings, base, layout, primitives, components, motion;
+
+/* ==========================================================================
+   1. SETTINGS — Canonical Design Tokens, Shadow Stack & Typography Scale
+   ========================================================================== */
+@layer settings {
+  /* Optional progressive enhancement if web fonts are cached/self-hosted;
+     falls back cleanly to Optima / Palatino and Avenir Next / system-ui */
+  @font-face {
+    font-family: "Cinzel";
+    src: local("Cinzel"), local("Cinzel Regular");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "Plus Jakarta Sans";
+    src: local("Plus Jakarta Sans"), local("PlusJakartaSans-Regular");
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  :root {
+    /* --- Spacing (non-linear scale, base 4px) --- */
+    --space-0: 0rem;
+    --space-0-5: 0.125rem; /* 2px  */
+    --space-1: 0.25rem;    /* 4px  */
+    --space-1-5: 0.375rem; /* 6px  */
+    --space-2: 0.5rem;     /* 8px  */
+    --space-2-5: 0.625rem; /* 10px */
+    --space-3: 0.75rem;    /* 12px */
+    --space-4: 1rem;       /* 16px */
+    --space-5: 1.5rem;     /* 24px */
+    --space-6: 2rem;       /* 32px */
+    --space-7: 3rem;       /* 48px */
+    --space-8: 4rem;       /* 64px */
+    --space-9: 6rem;       /* 96px */
+
+    /* --- Radius (nested corners = outer minus padding) --- */
+    --radius-xs: 0.125rem; /* 2px — inner pips & chamfers */
+    --radius-sm: 0.25rem;  /* 4px — inner controls & badges */
+    --radius-md: 0.5rem;   /* 8px — slots & item rows (12px outer - 4px/8px pad) */
+    --radius-lg: 0.75rem;  /* 12px — primary crystal window panels */
+    --radius-full: 9999px;
+
+    /* --- Component dimensions --- */
+    --size-hit-min: 2.75rem;     /* 44px touch & controller-friendly target floor */
+    --size-control-sm: 2.25rem;  /* 36px secondary desktop toolbar controls */
+    --size-icon-sm: 0.875rem;    /* 14px */
+    --size-icon-md: 1.125rem;    /* 18px */
+    --size-icon-lg: 1.375rem;    /* 22px */
+    --size-crest: 3rem;          /* 48px job crest frame */
+    --size-slot-icon: 2.5rem;    /* 40px equipment slot emblem box */
+    --size-pip: 0.5rem;          /* 8px materia socket pip */
+    --size-bar-track: 0.375rem;  /* 6px HP/MP/LB gauge height */
+    --size-container-max: 96rem; /* 1536px max shell width */
+    --size-prose-max: 64ch;      /* 60–75ch reading measure */
+
+    /* --- Z-index layers (named, never raw integers) --- */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+
+    /* --- Duration & easing (canonical names + Motion curve values) --- */
+    --duration-0: 0ms;
+    --duration-100: 100ms;
+    --duration-125: 125ms;
+    --duration-150: 150ms;
+    --duration-200: 200ms;
+    --duration-250: 250ms;
+    --duration-300: 300ms;
+    --duration-500: 500ms;
+    --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+    --ease-exit: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --ease-snappy: cubic-bezier(0.165, 0.84, 0.44, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-hover: ease;
+
+    /* --- Typography families (2 families max: Display + Functional UI) --- */
+    --font-display: "Cinzel", "Optima", "Palatino", "Hoefler Text", Georgia, serif;
+    --font-body: "Plus Jakarta Sans", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    /* --- Stepped Type Scale (4px rhythm, 6 strict roles) --- */
+    --text-xs: 0.75rem;     /* 12px — ui-small */
+    --lh-xs: 1rem;          /* 16px */
+    --text-sm: 0.875rem;    /* 14px — label */
+    --lh-sm: 1.25rem;       /* 20px */
+    --text-base: 1rem;      /* 16px — body */
+    --lh-base: 1.5rem;      /* 24px */
+    --text-lg: 1.125rem;    /* 18px — stat highlight */
+    --lh-lg: 1.5rem;        /* 24px */
+    --text-xl: 1.25rem;     /* 20px — title */
+    --lh-xl: 1.75rem;       /* 28px */
+    --text-2xl: 1.75rem;    /* 28px — display */
+    --lh-2xl: 2.25rem;      /* 36px */
+    --text-3xl: 2.25rem;    /* 36px — hero */
+    --lh-3xl: 2.75rem;      /* 44px */
+
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.7;
+
+    /* --- Weights (3 weights max) --- */
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-semibold: 600;
+
+    /* --- Tracking --- */
+    --track-default: 0em;
+    --track-subtle: 0.01em;
+    --track-display: 0.03em;
+    --track-caps-sm: 0.08em;
+    --track-caps-md: 0.06em;
+
+    /* --- Numerals --- */
+    --numeric-features: "tnum" 1, "lnum" 1, "zero" 1;
+
+    /* --- Shadow Stacking Color Tokens (from shadows.md) --- */
+    --shadow-color: rgb(11 19 32 / 0.08);
+    --dm-hi-base: rgba(235, 244, 255, 0.03);
+    --dm-hi-mid: rgba(235, 244, 255, 0.06);
+    --dm-hi-high: rgba(235, 244, 255, 0.09);
+    --dm-hi-peak: rgba(235, 244, 255, 0.13);
+
+    --dm-ring-base: rgba(217, 180, 104, 0.09);
+    --dm-ring-mid: rgba(217, 180, 104, 0.14);
+    --dm-ring-high: rgba(217, 180, 104, 0.22);
+
+    --dm-drop: rgba(2, 6, 14, 0.34);
+    --dm-outline-3: rgba(2, 6, 14, 0.22);
+    --dm-outline-4: rgba(2, 6, 14, 0.26);
+    --dm-outline-5: rgba(2, 6, 14, 0.30);
+    --dm-outline-6: rgba(2, 6, 14, 0.34);
+    --dm-outline-7: rgba(2, 6, 14, 0.40);
+
+    /* --- Light Shadow Structure Tokens (1 -> 3 -> 6 -> 12 -> 24 -> 48, spread = -blur/2) --- */
+    --shadow-light-elevation-0:
+      0px 0px 0px 1px var(--shadow-color);
+
+    --shadow-light-elevation-1:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color);
+
+    --shadow-light-elevation-2:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color);
+
+    --shadow-light-elevation-3:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color);
+
+    --shadow-light-elevation-4:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color);
+
+    --shadow-light-elevation-5:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color),
+      0px 24px 24px -12px var(--shadow-color);
+
+    --shadow-light-elevation-6:
+      0px 0px 0px 1px var(--shadow-color),
+      0px 1px 1px -0.5px var(--shadow-color),
+      0px 3px 3px -1.5px var(--shadow-color),
+      0px 6px 6px -3px var(--shadow-color),
+      0px 12px 12px -6px var(--shadow-color),
+      0px 24px 24px -12px var(--shadow-color),
+      0px 48px 48px -24px var(--shadow-color);
+
+    /* --- Dark Shadow Structure Tokens --- */
+    --shadow-dark-elevation-0: none;
+
+    --shadow-dark-elevation-1:
+      inset 0 0 0 1px var(--dm-ring-base);
+
+    --shadow-dark-elevation-2:
+      inset 0 1px 0 0 var(--dm-hi-base),
+      inset 0 0 0 1px var(--dm-ring-base),
+      0 1px 1px -0.5px var(--dm-drop);
+
+    --shadow-dark-elevation-3:
+      inset 0 1px 0 0 var(--dm-hi-mid),
+      inset 0 0 0 1px var(--dm-ring-base),
+      0 0 0 1px var(--dm-outline-3),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop);
+
+    --shadow-dark-elevation-4:
+      inset 0 1px 0 0 var(--dm-hi-mid),
+      inset 0 0 0 1px var(--dm-ring-mid),
+      0 0 0 1px var(--dm-outline-4),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop);
+
+    --shadow-dark-elevation-5:
+      inset 0 1px 0 0 var(--dm-hi-high),
+      inset 0 0 0 1px var(--dm-ring-mid),
+      0 0 0 1px var(--dm-outline-5),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop);
+
+    --shadow-dark-elevation-6:
+      inset 0 1px 0 0 var(--dm-hi-high),
+      inset 0 0 0 1px var(--dm-ring-high),
+      0 0 0 1px var(--dm-outline-6),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop),
+      0 24px 24px -12px var(--dm-drop);
+
+    --shadow-dark-elevation-7:
+      inset 0 1px 0 0 var(--dm-hi-peak),
+      inset 0 0 0 1px var(--dm-ring-high),
+      0 0 0 1px var(--dm-outline-7),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop),
+      0 24px 24px -12px var(--dm-drop),
+      0 48px 48px -24px var(--dm-drop);
+
+    /* --- Default Semantic Theme: Lapis Crystal Dark (FF Royal Windowing) --- */
+    --color-canvas: #070d16;
+    --color-canvas-glow: rgba(25, 62, 108, 0.28);
+    --color-canvas-brass: rgba(217, 180, 104, 0.07);
+    --color-surface: #0c1524;
+    --color-surface-alt: #09101c;
+    --color-surface-raised: #111e32;
+    --color-surface-interactive: #16263f;
+    --color-surface-selected: #1c3150;
+    --color-surface-disabled: #0d1522;
+    --color-scrim: rgba(4, 8, 15, 0.76);
+
+    --color-text-primary: #f3eee3;
+    --color-text-secondary: #b7c4d6;
+    --color-text-muted: #7f91aa;
+    --color-text-disabled: #65768f;
+
+    /* Primary Accent: Burnished Electrum / Crystal Brass (never purple/indigo) */
+    --color-accent: #dbb668;
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 90%, white);
+    --color-accent-subtle: rgba(219, 182, 104, 0.14);
+    --color-accent-ink: #171206;
+
+    /* Focus & Aether Signal (separate from selection accent) */
+    --color-focus: #64d2e8;
+
+    /* Semantic Outcomes & Vital Bars */
+    --color-success: #58d396;
+    --color-success-subtle: rgba(88, 211, 150, 0.14);
+    --color-warning: #e6ab53;
+    --color-warning-subtle: rgba(230, 171, 83, 0.14);
+    --color-danger: #ee6d6d;
+    --color-danger-hover: color-mix(in oklch, var(--color-danger) 88%, white);
+    --color-danger-subtle: rgba(238, 109, 109, 0.14);
+
+    --color-vital-hp: #57c98f;
+    --color-vital-mp: #58bce0;
+    --color-vital-lb: #e0ad54;
+
+    /* Borders & Architectural Filigree */
+    --color-border: #20334f;
+    --color-border-subtle: #182840;
+    --color-border-ornament: rgba(219, 182, 104, 0.36);
+    --color-border-selected: #dbb668;
+
+    /* Item Rarity Tokens (Standard RPG Palette — paired with shape + Roman tier) */
+    --color-rarity-common: #9fb0c7;
+    --color-rarity-common-bg: rgba(159, 176, 199, 0.12);
+    --color-rarity-aetherial: #58c4dc;
+    --color-rarity-aetherial-bg: rgba(88, 196, 220, 0.14);
+    --color-rarity-relic: #e39b4f;
+    --color-rarity-relic-bg: rgba(227, 155, 79, 0.15);
+    --color-rarity-zodiac: #efd07a;
+    --color-rarity-zodiac-bg: rgba(239, 208, 122, 0.17);
+
+    /* Shadow aliases default to dark crystal windowing */
+    --shadow-sunken: var(--shadow-dark-elevation-1);
+    --shadow-elevation-0: var(--shadow-dark-elevation-0);
+    --shadow-elevation-1: var(--shadow-dark-elevation-2);
+    --shadow-elevation-2: var(--shadow-dark-elevation-3);
+    --shadow-elevation-3: var(--shadow-dark-elevation-4);
+    --shadow-elevation-4: var(--shadow-dark-elevation-5);
+    --shadow-elevation-5: var(--shadow-dark-elevation-6);
+    --shadow-elevation-6: var(--shadow-dark-elevation-7);
+  }
+
+  /* Grand Archive Parchment Light Theme */
+  .theme-light {
+    --color-canvas: #ede7db;
+    --color-canvas-glow: rgba(182, 146, 78, 0.12);
+    --color-canvas-brass: rgba(28, 52, 84, 0.05);
+    --color-surface: #f5f0e6;
+    --color-surface-alt: #e8e0d2;
+    --color-surface-raised: #fbf8f2;
+    --color-surface-interactive: #efe8da;
+    --color-surface-selected: #e5dbc7;
+    --color-surface-disabled: #eae4d8;
+    --color-scrim: rgba(15, 23, 36, 0.52);
+
+    --color-text-primary: #162030;
+    --color-text-secondary: #3c4c63;
+    --color-text-muted: #5d6e86;
+    --color-text-disabled: #758499;
+
+    --color-accent: #8f6518;
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 85%, black);
+    --color-accent-subtle: rgba(143, 101, 24, 0.12);
+    --color-accent-ink: #fcf9f2;
+
+    --color-focus: #0e6f8c;
+
+    --color-success: #167347;
+    --color-success-subtle: rgba(22, 115, 71, 0.11);
+    --color-warning: #995c0d;
+    --color-warning-subtle: rgba(153, 92, 13, 0.12);
+    --color-danger: #b42d2d;
+    --color-danger-hover: color-mix(in oklch, var(--color-danger) 85%, black);
+    --color-danger-subtle: rgba(180, 45, 45, 0.11);
+
+    --color-vital-hp: #1d8352;
+    --color-vital-mp: #176d91;
+    --color-vital-lb: #a86814;
+
+    --color-border: #cfc4b0;
+    --color-border-subtle: #dcd3c2;
+    --color-border-ornament: rgba(143, 101, 24, 0.38);
+    --color-border-selected: #8f6518;
+
+    --color-rarity-common: #495a70;
+    --color-rarity-common-bg: rgba(73, 90, 112, 0.10);
+    --color-rarity-aetherial: #0f6b85;
+    --color-rarity-aetherial-bg: rgba(15, 107, 133, 0.11);
+    --color-rarity-relic: #a65211;
+    --color-rarity-relic-bg: rgba(166, 82, 17, 0.12);
+    --color-rarity-zodiac: #7d5608;
+    --color-rarity-zodiac-bg: rgba(125, 86, 8, 0.14);
+
+    --shadow-sunken: var(--shadow-light-elevation-0);
+    --shadow-elevation-0: var(--shadow-light-elevation-0);
+    --shadow-elevation-1: var(--shadow-light-elevation-1);
+    --shadow-elevation-2: var(--shadow-light-elevation-2);
+    --shadow-elevation-3: var(--shadow-light-elevation-3);
+    --shadow-elevation-4: var(--shadow-light-elevation-4);
+    --shadow-elevation-5: var(--shadow-light-elevation-5);
+    --shadow-elevation-6: var(--shadow-light-elevation-6);
+  }
+
+  /* Colorblind-Safe Rarity Override (XAG 103: high-contrast blue vs orange + ivory/gold) */
+  .palette-cb {
+    --color-rarity-common: #b8c4d4;
+    --color-rarity-common-bg: rgba(184, 196, 212, 0.13);
+    --color-rarity-aetherial: #4cb2ff;
+    --color-rarity-aetherial-bg: rgba(76, 178, 255, 0.16);
+    --color-rarity-relic: #ff8c2b;
+    --color-rarity-relic-bg: rgba(255, 140, 43, 0.17);
+    --color-rarity-zodiac: #ffe270;
+    --color-rarity-zodiac-bg: rgba(255, 226, 112, 0.19);
+  }
+
+  .theme-light.palette-cb {
+    --color-rarity-common: #49586b;
+    --color-rarity-aetherial: #005fa8;
+    --color-rarity-relic: #b84a00;
+    --color-rarity-zodiac: #785200;
+  }
+}
+
+/* ==========================================================================
+   2. BASE — Reset & Inherited Cascade Foundations
+   ========================================================================== */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 100%; /* 16px user-scalable root (XAG 101: supports 200% zoom) */
+    -webkit-text-size-adjust: 100%;
+    color-scheme: dark;
+  }
+
+  .theme-light {
+    color-scheme: light;
+  }
+
+  body {
+    margin: var(--space-0);
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    font-weight: var(--weight-regular);
+    color: var(--color-text-primary);
+    background-color: var(--color-canvas);
+    /* Subtle celestial astrolabe ring & lapis ambient wash — non-purple, world-authentic */
+    background-image:
+      radial-gradient(circle at 16% 12%, var(--color-canvas-glow) 0%, transparent 52%),
+      radial-gradient(circle at 86% 8%, var(--color-canvas-brass) 0%, transparent 40%),
+      repeating-linear-gradient(
+        135deg,
+        transparent 0px,
+        transparent 47px,
+        var(--color-canvas-brass) 47px,
+        var(--color-canvas-brass) 48px
+      );
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  p,
+  ul,
+  ol,
+  dl,
+  dd,
+  figure {
+    margin: var(--space-0);
+    padding: var(--space-0);
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  button,
+  input,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-focus); /* WCAG 2.4.13 >= 2px high-contrast ring */
+    outline-offset: 2px;
+  }
+
+  /* Hidden SVG icon sprite container */
+  .svg-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; /* screen-reader clip rect */
+    height: 1px;
+    padding: var(--space-0);
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+}
+
+/* ==========================================================================
+   3. LAYOUT PRIMITIVES — Compositional Single-Purpose Structures
+   ========================================================================== */
+@layer layout {
+  .layout-shell {
+    max-width: var(--size-container-max);
+    margin-inline: auto;
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  /* 3 unequal columns on desktop: Vessel (21rem–24rem), Armory (dominant 1.25fr), Stats (1fr) */
+  .layout-columns {
+    display: grid;
+    grid-template-columns: minmax(20.5rem, 1.02fr) minmax(24rem, 1.28fr) minmax(20.5rem, 1.02fr);
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--stack-space, var(--space-4));
+  }
+
+  .layout-stack--tight {
+    --stack-space: var(--space-2);
+  }
+
+  .layout-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cluster-space, var(--space-2));
+    align-items: center;
+  }
+
+  .layout-cluster--between {
+    justify-content: space-between;
+  }
+
+  @media (max-width: 78rem) {
+    .layout-columns {
+      grid-template-columns: minmax(19rem, 1fr) minmax(22rem, 1.2fr);
+    }
+  }
+
+  @media (max-width: 56rem) {
+    .layout-shell {
+      padding: var(--space-3);
+      gap: var(--space-3);
+    }
+
+    .layout-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* ==========================================================================
+   4. UI PRIMITIVES — Shared Surface, Controls, Icons, Badges & Numerals
+   ========================================================================== */
+@layer primitives {
+  /* --- Elevation Surface Primitive (shadows.md Step 4 & Step 5) --- */
+  .ui-surface {
+    --ui-surface-shadow: var(--shadow-elevation-2);
+    position: relative;
+    background-color: var(--color-surface-raised);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--ui-surface-shadow);
+    isolation: isolate;
+  }
+
+  .ui-surface--sunken {
+    --ui-surface-shadow: var(--shadow-sunken);
+    background-color: var(--color-surface-alt);
+    border-radius: var(--radius-md);
+  }
+
+  .ui-surface--elevation-1 {
+    --ui-surface-shadow: var(--shadow-elevation-1);
+  }
+
+  .ui-surface--elevation-2 {
+    --ui-surface-shadow: var(--shadow-elevation-2);
+  }
+
+  .ui-surface--elevation-3 {
+    --ui-surface-shadow: var(--shadow-elevation-3);
+  }
+
+  .ui-surface--elevation-4 {
+    --ui-surface-shadow: var(--shadow-elevation-4);
+  }
+
+  .ui-surface--elevation-5 {
+    --ui-surface-shadow: var(--shadow-elevation-5);
+  }
+
+  .ui-surface::before {
+    content: "";
+    position: absolute;
+    inset: -3px; /* focus ring offset outside surface */
+    pointer-events: none;
+    border-radius: calc(var(--radius-lg) + 3px);
+    border: 1px solid var(--color-focus); /* crisp focus hairline */
+    opacity: 0;
+    transition: opacity var(--duration-150) var(--ease-out);
+  }
+
+  .ui-surface:focus-visible::before {
+    opacity: 1;
+  }
+
+  /* Subtle Final Fantasy corner brass bracket ornament on primary crystal windows */
+  .ui-surface--elevation-2::after,
+  .ui-surface--elevation-3::after,
+  .ui-surface--elevation-5::after {
+    content: "";
+    position: absolute;
+    inset: var(--space-1-5);
+    pointer-events: none;
+    border-radius: calc(var(--radius-lg) - var(--space-1));
+    border: 1px solid var(--color-border-ornament); /* inner astrolabe brass hairline */
+    mask-image:
+      linear-gradient(to right, black 14px, transparent 14px, transparent calc(100% - 14px), black calc(100% - 14px)),
+      linear-gradient(to bottom, black 14px, transparent 14px, transparent calc(100% - 14px), black calc(100% - 14px));
+    mask-composite: intersect;
+    -webkit-mask-composite: source-in;
+  }
+
+  /* --- Crisp Uniform-Stroke SVG Icon Primitive --- */
+  .ui-icon {
+    width: var(--size-icon-md);
+    height: var(--size-icon-md);
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5; /* matched to 400–600 UI text weight */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .ui-icon--sm {
+    width: var(--size-icon-sm);
+    height: var(--size-icon-sm);
+  }
+
+  .ui-icon--lg {
+    width: var(--size-icon-lg);
+    height: var(--size-icon-lg);
+  }
+
+  /* --- Tabular Numeric Utility Primitive --- */
+  .ui-numeric {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: var(--numeric-features);
+  }
+
+  /* --- Buttons (Signal Role: 14/20 weight 500/600, >=44px hit target on primary controls) --- */
+  .ui-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: var(--size-hit-min);
+    padding-inline: var(--space-4);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* button hairline */
+    background-color: var(--color-surface-interactive);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-default);
+    text-wrap: balance;
+    white-space: nowrap;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      border-color var(--duration-150) var(--ease-hover),
+      transform var(--duration-100) var(--ease-out);
+  }
+
+  .ui-button--primary {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+
+  .ui-button--ghost {
+    min-height: var(--size-control-sm);
+    padding-inline: var(--space-3);
+    padding-block: var(--space-1-5);
+    background-color: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+    font-weight: var(--weight-medium);
+  }
+
+  .ui-button--danger {
+    background-color: var(--color-danger-subtle);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+  }
+
+  .ui-button.is-active {
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .ui-button.is-disabled,
+  .ui-button:disabled {
+    cursor: not-allowed;
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-subtle);
+    color: var(--color-text-disabled);
+  }
+
+  .ui-button:active:not(:disabled):not(.is-disabled) {
+    transform: scale(0.97);
+  }
+
+  /* --- Game State & Rarity Badges (Game UI convention: color + shape/tier word) --- */
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding-inline: var(--space-1-5);
+    padding-block: var(--space-0-5);
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border); /* crisp tag frame */
+    font-family: var(--font-body);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-subtle);
+    white-space: nowrap;
+  }
+
+  .ui-badge--equipped {
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+  }
+
+  .ui-badge--new {
+    background-color: var(--color-success-subtle);
+    border-color: var(--color-success);
+    color: var(--color-success);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+  }
+
+  .ui-badge--locked {
+    background-color: var(--color-danger-subtle);
+    border-color: var(--color-danger);
+    color: var(--color-danger);
+  }
+
+  .ui-badge--common {
+    background-color: var(--color-rarity-common-bg);
+    border-color: var(--color-rarity-common);
+    color: var(--color-rarity-common);
+  }
+
+  .ui-badge--aetherial {
+    background-color: var(--color-rarity-aetherial-bg);
+    border-color: var(--color-rarity-aetherial);
+    color: var(--color-rarity-aetherial);
+  }
+
+  .ui-badge--relic {
+    background-color: var(--color-rarity-relic-bg);
+    border-color: var(--color-rarity-relic);
+    color: var(--color-rarity-relic);
+  }
+
+  .ui-badge--zodiac {
+    background-color: var(--color-rarity-zodiac-bg);
+    border-color: var(--color-rarity-zodiac);
+    color: var(--color-rarity-zodiac);
+  }
+
+  /* --- Search & Sort Field Primitives --- */
+  .ui-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 1 1 13rem;
+    min-width: 11rem;
+  }
+
+  .ui-field__icon {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    color: var(--color-text-muted);
+    pointer-events: none;
+    display: inline-flex;
+  }
+
+  .ui-field__input {
+    width: 100%;
+    min-height: var(--size-hit-min);
+    padding-inline-start: var(--space-7);
+    padding-inline-end: var(--space-6);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* input frame */
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    transition: border-color var(--duration-150) var(--ease-hover);
+  }
+
+  .ui-field__input::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  .ui-field__clear {
+    position: absolute;
+    inset-inline-end: var(--space-1-5);
+    width: var(--size-control-sm);
+    height: var(--size-control-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-xs);
+    color: var(--color-text-muted);
+  }
+
+  .ui-field__clear.is-hidden {
+    display: none;
+  }
+
+  .ui-select {
+    min-height: var(--size-hit-min);
+    padding-inline: var(--space-3);
+    padding-block: var(--space-2);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* select frame */
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+    cursor: pointer;
+  }
+}
+
+/* ==========================================================================
+   5. PRODUCT BLOCKS — Final Fantasy Astral Armory & Character Sheet
+   ========================================================================== */
+@layer components {
+  /* --- Top Command & Party Bar (`party-bar`) --- */
+  .party-bar {
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .party-bar__brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .party-bar__emblem {
+    width: var(--size-hit-min);
+    height: var(--size-hit-min);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-ornament); /* crystal seal frame */
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+  }
+
+  .party-bar__overline {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .party-bar__heading {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .party-bar__roster {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .party-bar__tab {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2-5);
+    min-height: var(--size-hit-min);
+    padding-inline: var(--space-3);
+    padding-block: var(--space-1-5);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* party tab outline */
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-secondary);
+    text-align: left;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      border-color var(--duration-150) var(--ease-hover),
+      transform var(--duration-100) var(--ease-out);
+  }
+
+  .party-bar__tab.is-selected {
+    background-color: var(--color-surface-selected);
+    border-color: var(--color-border-selected);
+    color: var(--color-text-primary);
+  }
+
+  .party-bar__tab:active {
+    transform: scale(0.98);
+  }
+
+  .party-bar__tab-name {
+    display: block;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+  }
+
+  .party-bar__tab-meta {
+    display: block;
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .party-bar__utilities {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .party-bar__currencies {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding-inline: var(--space-3);
+    padding-block: var(--space-1-5);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+  }
+
+  .party-bar__currency {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1-5);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .party-bar__currency-unit {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* --- Shared Crystal Panel Header (`panel-head`) --- */
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle); /* crisp section rule */
+  }
+
+  .panel-head__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-display);
+    text-wrap: balance;
+  }
+
+  .panel-head__meta {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* --- Column 1: Character Vessel & Equipment Slots (`vessel-panel`) --- */
+  .vessel-panel {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .vessel-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-alt);
+  }
+
+  .vessel-hero__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .vessel-hero__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .vessel-hero__crest {
+    width: var(--size-crest);
+    height: var(--size-crest);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-ornament); /* job stone border */
+    background-color: var(--color-accent-subtle);
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .vessel-hero__name {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--lh-2xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-display);
+  }
+
+  .vessel-hero__job {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .vessel-hero__rank {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .vessel-hero__level {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: var(--weight-semibold);
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .vessel-hero__ilv {
+    display: block;
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Classic FF HP / MP / Limit Gauges (compositor-accelerated via scaleX) */
+  .vital-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+  }
+
+  .vital-meter {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .vital-meter__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .vital-meter__label {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+
+  .vital-meter__numbers {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-1-5);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .vital-meter__track {
+    height: var(--size-bar-track);
+    border-radius: var(--radius-full);
+    background-color: var(--color-surface);
+    overflow: hidden;
+    position: relative;
+  }
+
+  .vital-meter__fill {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-full);
+    transform-origin: left center;
+    transform: scaleX(var(--meter-scale, 1));
+    transition: transform var(--duration-200) var(--ease-out);
+  }
+
+  .vital-meter__fill--hp {
+    background-color: var(--color-vital-hp);
+  }
+
+  .vital-meter__fill--mp {
+    background-color: var(--color-vital-mp);
+  }
+
+  .vital-meter__fill--lb {
+    background-color: var(--color-vital-lb);
+  }
+
+  /* Labeled Equipment Loadout Slots (`equip-slot`) */
+  .equip-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .equip-slot {
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--size-slot-icon) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2-5) var(--space-3);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border); /* uniform full slot border — never one-sided */
+    background-color: var(--color-surface-interactive);
+    text-align: left;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      border-color var(--duration-150) var(--ease-hover),
+      transform var(--duration-100) var(--ease-out);
+  }
+
+  .equip-slot.is-selected {
+    background-color: var(--color-surface-selected);
+    border-color: var(--color-border-selected);
+  }
+
+  .equip-slot:active {
+    transform: scale(0.99);
+  }
+
+  .equip-slot__icon {
+    width: var(--size-slot-icon);
+    height: var(--size-slot-icon);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* icon frame */
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .equip-slot__body {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-0-5);
+  }
+
+  .equip-slot__label {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .equip-slot__name {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-primary);
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .equip-slot__empty {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-muted);
+  }
+
+  .equip-slot__aside {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+
+  .equip-slot__ilv {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .materia-pips {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .materia-pips__dot {
+    width: var(--size-pip);
+    height: var(--size-pip);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border-ornament); /* empty socket ring */
+    background-color: transparent;
+  }
+
+  .materia-pips__dot--filled {
+    background-color: var(--color-focus);
+    border-color: var(--color-focus);
+  }
+
+  .materia-pips__dot--crimson {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+  }
+
+  .materia-pips__dot--emerald {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+  }
+
+  /* --- Column 2: Astral Armory & Live Item Inspector (`armory-panel`) --- */
+  .armory-panel {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .filter-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1-5);
+  }
+
+  .filter-tabs__tab {
+    min-height: var(--size-control-sm);
+    padding-inline: var(--space-2-5);
+    padding-block: var(--space-1);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* tab chip border */
+    background-color: var(--color-surface-alt);
+    color: var(--color-text-secondary);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      border-color var(--duration-150) var(--ease-hover),
+      color var(--duration-150) var(--ease-hover);
+  }
+
+  .filter-tabs__tab.is-selected {
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .armory-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  /* Armory Item List (rows with full room for names, rarity, lock reason & delta) */
+  .armory-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    max-height: 23rem;
+    overflow-y: auto;
+    padding: var(--space-2);
+  }
+
+  .armory-item {
+    width: 100%;
+    display: grid;
+    grid-template-columns: var(--size-slot-icon) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2-5) var(--space-3);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border); /* uniform border, never border-left stripe */
+    background-color: var(--color-surface-raised);
+    text-align: left;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      border-color var(--duration-150) var(--ease-hover);
+  }
+
+  .armory-item.is-selected {
+    background-color: var(--color-surface-selected);
+    border-color: var(--color-border-selected);
+  }
+
+  .armory-item.is-locked {
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-subtle);
+  }
+
+  .armory-item__icon {
+    width: var(--size-slot-icon);
+    height: var(--size-slot-icon);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* item emblem frame */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-secondary);
+  }
+
+  .armory-item__icon--common {
+    color: var(--color-rarity-common);
+  }
+
+  .armory-item__icon--aetherial {
+    color: var(--color-rarity-aetherial);
+  }
+
+  .armory-item__icon--relic {
+    color: var(--color-rarity-relic);
+  }
+
+  .armory-item__icon--zodiac {
+    color: var(--color-rarity-zodiac);
+  }
+
+  .armory-item__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .armory-item__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .armory-item__name {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-primary);
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .armory-item__sub {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .armory-item__reason {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-danger);
+  }
+
+  .armory-item__metrics {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-1);
+    flex-shrink: 0;
+  }
+
+  .armory-item__ilv {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Empty Search / Filter State (actionable copy, never "No items found") */
+  .armory-empty {
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .armory-empty__title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    font-weight: var(--weight-semibold);
+  }
+
+  .armory-empty__copy {
+    max-width: 44ch;
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* Stat Delta Pill (always pairs semantic color with directional symbol ▲/▼/=) */
+  .stat-delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+
+  .stat-delta--up {
+    color: var(--color-success);
+  }
+
+  .stat-delta--down {
+    color: var(--color-danger);
+  }
+
+  .stat-delta--even {
+    color: var(--color-text-muted);
+  }
+
+  /* Selected Item Comparison & Action Dock (`item-inspector`) */
+  .item-inspector {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border); /* inspector dock frame */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .item-inspector__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .item-inspector__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-display);
+  }
+
+  .item-inspector__replace {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .item-inspector__replace-target {
+    color: var(--color-text-primary);
+    font-weight: var(--weight-semibold);
+  }
+
+  .item-inspector__deltas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--color-border-subtle); /* comparison strip rule */
+  }
+
+  .item-inspector__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding-inline: var(--space-2);
+    padding-block: var(--space-1);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-subtle); /* stat delta chip */
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .item-inspector__lore {
+    max-width: var(--size-prose-max);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--color-text-secondary);
+  }
+
+  .item-inspector__trait {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-2-5) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border-ornament); /* passive resonance callout */
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--color-text-primary);
+  }
+
+  .item-inspector__lock-note {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-danger-subtle);
+    border: 1px solid var(--color-danger); /* explicit usability blocker note */
+    color: var(--color-danger);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .item-inspector__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding-top: var(--space-1);
+  }
+
+  .item-inspector__secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  /* --- Column 3: Attributes, Combat & Elemental Affinities (`stats-panel`) --- */
+  .stats-panel {
+    padding: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 78rem) and (min-width: 56.0625rem) {
+    .stats-panel {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .preview-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* live preview status strip */
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    color: var(--color-text-secondary);
+  }
+
+  .preview-banner.is-active {
+    background-color: var(--color-accent-subtle);
+    border-color: var(--color-accent);
+    color: var(--color-text-primary);
+  }
+
+  .stats-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-1-5);
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* segmented tab track */
+  }
+
+  .stats-tabs__btn {
+    min-height: var(--size-control-sm);
+    padding-inline: var(--space-2);
+    padding-block: var(--space-1-5);
+    border-radius: var(--radius-xs);
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    color: var(--color-text-secondary);
+    text-align: center;
+    transition:
+      background-color var(--duration-150) var(--ease-hover),
+      color var(--duration-150) var(--ease-hover);
+  }
+
+  .stats-tabs__btn.is-selected {
+    background-color: var(--color-surface-selected);
+    color: var(--color-accent);
+  }
+
+  .stats-view {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    animation: panel-fade var(--duration-150) var(--ease-out);
+  }
+
+  .stats-view.is-hidden {
+    display: none;
+  }
+
+  .combat-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .combat-pill {
+    padding: var(--space-2-5) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .combat-pill__label {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+
+  .combat-pill__value-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .combat-pill__value {
+    font-size: var(--text-lg);
+    line-height: var(--lh-lg);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* Right-aligned tabular stat table (`stat-table`) */
+  .stat-table {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* attribute table frame */
+    overflow: hidden;
+  }
+
+  .stat-table__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) 4.25rem 4.5rem 4.75rem;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle); /* table header rule */
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  .stat-table__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) 4.25rem 4.5rem 4.75rem;
+    gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--color-border-subtle); /* row hairline */
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .stat-table__row:last-child {
+    border-bottom: none;
+  }
+
+  .stat-table__name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-primary);
+  }
+
+  .stat-table__abbr {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+    letter-spacing: var(--track-caps-sm);
+    color: var(--color-accent);
+    min-width: 2.25rem;
+  }
+
+  .stat-table__num {
+    text-align: right;
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .stat-table__num--muted {
+    color: var(--color-text-secondary);
+    font-weight: var(--weight-medium);
+  }
+
+  /* Elemental Affinities & Status Wards */
+  .affinity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .affinity-cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2-5) var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* element ward tile */
+  }
+
+  .affinity-cell__label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+  }
+
+  .affinity-cell__val {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  .ward-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .ward-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1-5);
+    padding-inline: var(--space-2-5);
+    padding-block: var(--space-1);
+    border-radius: var(--radius-xs);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border); /* status ward chip */
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-semibold);
+  }
+
+  .ward-chip--immune {
+    border-color: var(--color-success);
+    color: var(--color-success);
+    background-color: var(--color-success-subtle);
+  }
+
+  /* Job Traits & Materia Resonance List */
+  .trait-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2-5);
+  }
+
+  .trait-item {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border-subtle); /* resonance card */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .trait-item__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .trait-item__name {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--color-accent);
+  }
+
+  .trait-item__source {
+    font-size: var(--text-xs);
+    line-height: var(--lh-xs);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-muted);
+  }
+
+  .trait-item__desc {
+    max-width: var(--size-prose-max);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    color: var(--color-text-secondary);
+  }
+
+  /* --- Review & Confirmation Modal (`confirm-modal` — Motion recipe: 250ms scale 0.95) --- */
+  .confirm-modal {
+    width: min(30rem, calc(100vw - var(--space-6)));
+    padding: var(--space-5);
+    border: none;
+    color: var(--color-text-primary);
+    z-index: var(--z-modal);
+    transform-origin: var(--trigger-origin, center center);
+    transform: scale(0.95);
+    opacity: 0;
+    transition:
+      transform var(--duration-250) var(--ease-out),
+      opacity var(--duration-250) var(--ease-out),
+      display var(--duration-250) allow-discrete,
+      overlay var(--duration-250) allow-discrete;
+  }
+
+  .confirm-modal.is-open {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .confirm-modal::backdrop {
+    background-color: var(--color-scrim);
+    opacity: 0;
+    transition:
+      opacity var(--duration-250) var(--ease-out),
+      display var(--duration-250) allow-discrete,
+      overlay var(--duration-250) allow-discrete;
+  }
+
+  .confirm-modal.is-open::backdrop {
+    opacity: 1;
+  }
+
+  @starting-style {
+    .confirm-modal.is-open {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+
+    .confirm-modal.is-open::backdrop {
+      opacity: 0;
+    }
+  }
+
+  .confirm-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .confirm-modal__title {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--lh-xl);
+    font-weight: var(--weight-semibold);
+  }
+
+  .confirm-modal__desc {
+    max-width: var(--size-prose-max);
+    font-size: var(--text-base);
+    line-height: var(--lh-base);
+    color: var(--color-text-secondary);
+  }
+
+  .confirm-modal__summary {
+    padding: var(--space-3);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border); /* modal yield summary box */
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1-5);
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+  }
+
+  .confirm-modal__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2);
+  }
+
+  /* --- Undo & Action Feedback Toast (`undo-toast` — Motion recipe: 200ms snappy 8px) --- */
+  .undo-toast {
+    position: fixed;
+    inset-block-end: var(--space-5);
+    inset-inline-end: var(--space-5);
+    z-index: var(--z-toast);
+    max-width: min(28rem, calc(100vw - var(--space-6)));
+    padding: var(--space-3) var(--space-4);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    border: 1px solid var(--color-border-ornament); /* toast brass frame */
+    transform: translateY(var(--space-2));
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      transform var(--duration-200) var(--ease-snappy),
+      opacity var(--duration-200) var(--ease-snappy);
+  }
+
+  .undo-toast.is-visible {
+    transform: translateY(var(--space-0));
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .undo-toast__message {
+    font-size: var(--text-sm);
+    line-height: var(--lh-sm);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-primary);
+  }
+
+  @media (max-width: 36rem) {
+    .vessel-panel,
+    .armory-panel,
+    .stats-panel {
+      padding: var(--space-4);
+    }
+
+    .combat-grid,
+    .affinity-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-table__head,
+    .stat-table__row {
+      grid-template-columns: minmax(0, 1fr) 3.5rem 3.75rem 4.25rem;
+      padding-inline: var(--space-2);
+    }
+  }
+}
+
+/* ==========================================================================
+   6. MOTION, POINTER HOVER GATING, KEYBOARD INSTANT & REDUCED MOTION
+   ========================================================================== */
+@layer motion {
+  @keyframes panel-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Touch-safe hover gating (Motion rule #6 & SKILL.md) */
+  @media (hover: hover) and (pointer: fine) {
+    .ui-button:hover:not(:disabled):not(.is-disabled) {
+      border-color: var(--color-accent);
+      background-color: var(--color-surface-selected);
+    }
+
+    .ui-button--primary:hover:not(:disabled):not(.is-disabled) {
+      background-color: var(--color-accent-hover);
+      border-color: var(--color-accent-hover);
+    }
+
+    .ui-button--danger:hover:not(:disabled):not(.is-disabled) {
+      background-color: var(--color-danger-subtle);
+      border-color: var(--color-danger-hover);
+    }
+
+    .party-bar__tab:hover:not(.is-selected) {
+      background-color: var(--color-surface-interactive);
+      border-color: var(--color-border-ornament);
+    }
+
+    .equip-slot:hover:not(.is-selected) {
+      background-color: var(--color-surface-selected);
+      border-color: var(--color-border-ornament);
+    }
+
+    .filter-tabs__tab:hover:not(.is-selected) {
+      border-color: var(--color-border-ornament);
+      color: var(--color-text-primary);
+    }
+
+    .armory-item:hover:not(.is-selected) {
+      background-color: var(--color-surface-interactive);
+      border-color: var(--color-border-ornament);
+    }
+  }
+
+  /* Instant theme flip without full-screen flash (Interface rule) */
+  .is-switching-theme *,
+  .is-switching-theme *::before,
+  .is-switching-theme *::after {
+    transition-duration: var(--duration-0);
+  }
+
+  /* Keyboard-triggered state changes are instant (Motion rule #7: 0ms) */
+  .is-keyboard-nav .party-bar__tab,
+  .is-keyboard-nav .equip-slot,
+  .is-keyboard-nav .filter-tabs__tab,
+  .is-keyboard-nav .armory-item,
+  .is-keyboard-nav .stats-tabs__btn,
+  .is-keyboard-nav .stats-view,
+  .is-keyboard-nav .vital-meter__fill {
+    transition-duration: var(--duration-0);
+    animation-duration: var(--duration-0);
+  }
+
+  /* Reduced motion: preserve calm opacity feedback, eliminate spatial transforms */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button,
+    .party-bar__tab,
+    .equip-slot,
+    .vital-meter__fill {
+      transition:
+        background-color var(--duration-150) var(--ease-hover),
+        border-color var(--duration-150) var(--ease-hover),
+        opacity var(--duration-150) var(--ease-hover);
+      transform: none;
+    }
+
+    .vital-meter__fill {
+      width: calc(var(--meter-scale, 1) * 100%);
+    }
+
+    .ui-button:active:not(:disabled):not(.is-disabled),
+    .party-bar__tab:active,
+    .equip-slot:active {
+      transform: none;
+    }
+
+    .confirm-modal {
+      transform: none;
+      transition: opacity var(--duration-150) var(--ease-hover);
+    }
+
+    .confirm-modal.is-open {
+      transform: none;
+    }
+
+    .undo-toast {
+      transform: none;
+      transition: opacity var(--duration-150) var(--ease-hover);
+    }
+
+    .undo-toast.is-visible {
+      transform: none;
+    }
+
+    .stats-view {
+      animation: panel-fade var(--duration-100) var(--ease-hover);
+    }
+  }
+}

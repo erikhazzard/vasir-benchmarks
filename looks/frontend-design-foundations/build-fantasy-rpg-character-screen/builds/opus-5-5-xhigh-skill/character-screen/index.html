@@ -1,0 +1,2228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Party · Status and Equipment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Marcellus&display=swap">
+<link rel="preload" as="image" href="art/rhosyn.webp" fetchpriority="high">
+<style>
+@layer settings, base, primitives, blocks;
+
+/* ==========================================================================
+   1. Tokens
+   ========================================================================== */
+@layer settings {
+  :root {
+    color-scheme: dark;
+
+    /* Spacing (base 4px) */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-5: 1.5rem;
+    --space-6: 2rem;
+    --space-7: 3rem;
+    --space-8: 4rem;
+    --space-9: 6rem;
+
+    /* Radius */
+    --radius-sm: 0.25rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+    --radius-frame: 0.875rem;   /* panel bevel */
+    --radius-control: 0.375rem; /* buttons and rows */
+    --frame-inset: 0.3125rem;   /* gap between the two brass rules */
+
+    /* Z layers */
+    --z-base: 0;
+    --z-raised: 10;
+    --z-dropdown: 100;
+    --z-sticky: 200;
+    --z-overlay: 300;
+    --z-modal: 400;
+    --z-toast: 500;
+
+    /* Motion */
+    --duration-100: 100ms;
+    --duration-150: 150ms;
+    --duration-200: 200ms;
+    --duration-250: 250ms;
+    --duration-300: 300ms;
+    --duration-500: 500ms;
+    --ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1); /* toast entrance */
+    --ease-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);    /* toast dismissal */
+
+    /* Color: night-lacquer ink, brass ornament, one aether-crystal accent */
+    --color-surface: oklch(0.16 0.028 250);
+    --color-surface-alt: oklch(0.195 0.034 250);
+    --color-surface-raised: oklch(0.245 0.04 248);
+    --color-surface-sunken: oklch(0.135 0.024 250);
+    --color-surface-scrim: oklch(0.16 0.028 250 / 0.92);
+    --color-backdrop-glow: oklch(0.255 0.05 232 / 0.9);
+    --color-backdrop-deep: oklch(0.11 0.02 262);
+
+    --color-text-primary: oklch(0.95 0.012 220);
+    --color-text-secondary: oklch(0.8 0.024 232);
+    --color-text-muted: oklch(0.66 0.03 240);
+
+    --color-ornament: oklch(0.76 0.08 80);
+    --color-on-ornament: oklch(0.2 0.03 70);
+    --color-border: color-mix(in oklch, var(--color-ornament) 42%, transparent);
+    --color-border-faint: color-mix(in oklch, var(--color-ornament) 18%, transparent);
+
+    --color-accent: oklch(0.86 0.12 195);
+    --color-accent-hover: color-mix(in oklch, var(--color-accent) 80%, white);
+    --color-accent-tint: color-mix(in oklch, var(--color-accent) 12%, transparent);
+    --color-accent-tint-strong: color-mix(in oklch, var(--color-accent) 20%, transparent);
+    --color-accent-line: color-mix(in oklch, var(--color-accent) 50%, transparent);
+    --color-on-accent: oklch(0.2 0.04 228);
+    --color-halo-glow: color-mix(in oklch, var(--color-accent) 13%, transparent);
+
+    --color-gain: oklch(0.84 0.16 145);
+    --color-loss: oklch(0.72 0.17 28);
+    --color-danger: oklch(0.7 0.18 25);
+    --color-danger-tint: color-mix(in oklch, var(--color-danger) 12%, transparent);
+    --color-warning: oklch(0.84 0.13 85);
+
+    --color-rarity-common: var(--color-text-primary);
+    --color-rarity-common-pip: var(--color-text-muted);
+    --color-rarity-rare: oklch(0.78 0.12 255);
+    --color-rarity-relic: oklch(0.82 0.14 68);
+
+    --color-meter-hp: oklch(0.8 0.12 165);
+    --color-meter-mp: oklch(0.74 0.11 265);
+    --color-meter-surge: oklch(0.78 0.15 50);
+    --color-meter-exp: var(--color-ornament);
+
+    --color-disabled-bg: oklch(0.22 0.018 250);
+    --color-disabled-text: oklch(0.58 0.02 245);
+
+    /* Type: Marcellus for display, Alegreya Sans for everything read.
+       Scale steps: 13 / 14 / 16 / 20 / 24 / 28 / 36–52 */
+    --font-display: "Marcellus", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: "Alegreya Sans", "Gill Sans", "Gill Sans MT", "Segoe UI", "Trebuchet MS", sans-serif;
+    --text-xs: 0.8125rem;   --leading-xs: 1rem;
+    --text-sm: 0.875rem;    --leading-sm: 1.25rem;
+    --text-base: 1rem;      --leading-base: 1.5rem;
+    --text-lg: 1.25rem;     --leading-lg: 1.75rem;
+    --text-xl: 1.5rem;      --leading-xl: 2rem;
+    --text-2xl: 1.75rem;    --leading-2xl: 2.25rem;
+    --text-3xl: 3.25rem;
+    --leading-tight: 1.2;
+    --leading-normal: 1.5;
+    --leading-relaxed: 1.7;
+    --weight-regular: 400;
+    --weight-medium: 500;
+    --weight-bold: 700;
+    --tracking-caps: 0.1em;
+    --tracking-caps-wide: 0.18em;
+
+    /* Elevation, dark only: inset catch-light + perimeter ring, grounded by a black drop stack */
+    --dm-hi-mid: oklch(0.97 0.02 220 / 0.05);
+    --dm-hi-high: oklch(0.97 0.02 220 / 0.08);
+    --dm-ring-base: oklch(0.97 0.02 220 / 0.02);
+    --dm-ring-high: oklch(0.97 0.02 220 / 0.06);
+    --dm-drop: rgb(0 0 0 / 0.18);
+    --dm-outline-3: rgb(0 0 0 / 0.12);
+    --dm-outline-6: rgb(0 0 0 / 0.18);
+
+    --shadow-dark-elevation-3:
+      inset 0 1px 0 0 var(--dm-hi-mid),
+      inset 0 0 0 1px var(--dm-ring-base),
+      0 0 0 1px var(--dm-outline-3),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop);
+    --shadow-dark-elevation-6:
+      inset 0 1px 0 0 var(--dm-hi-high),
+      inset 0 0 0 1px var(--dm-ring-high),
+      0 0 0 1px var(--dm-outline-6),
+      0 1px 1px -0.5px var(--dm-drop),
+      0 3px 3px -1.5px var(--dm-drop),
+      0 6px 6px -3px var(--dm-drop),
+      0 12px 12px -6px var(--dm-drop),
+      0 24px 24px -12px var(--dm-drop);
+
+    --shadow-elevation-2: var(--shadow-dark-elevation-3);
+    --shadow-elevation-5: var(--shadow-dark-elevation-6);
+  }
+}
+
+/* ==========================================================================
+   2. Base
+   ========================================================================== */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  /* Sanctioned reset: the hidden attribute must beat component display rules. */
+  [hidden] { display: none !important; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-regular);
+    font-kerning: normal;
+    color: var(--color-text-primary);
+    background:
+      radial-gradient(60rem 42rem at 16% 24%, var(--color-backdrop-glow), transparent 70%),
+      radial-gradient(70rem 48rem at 100% 110%, var(--color-backdrop-deep), transparent 65%),
+      var(--color-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, p, dl, dd, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  img { display: block; max-width: 100%; }
+  button { font: inherit; color: inherit; }
+  kbd { font: inherit; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  ::selection { background: var(--color-accent-tint-strong); }
+}
+
+/* ==========================================================================
+   3. UI primitives
+   ========================================================================== */
+@layer primitives {
+  .ui-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+  .ui-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Surface: owns elevation. Framed adds the brass double rule. */
+  .ui-surface {
+    --ui-surface-shadow: var(--shadow-elevation-2);
+    position: relative;
+    background: var(--color-surface-alt);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--ui-surface-shadow);
+  }
+  .ui-surface--elevation-5 { --ui-surface-shadow: var(--shadow-elevation-5); }
+  .ui-surface--framed {
+    border: 1px solid var(--color-border); /* hairline brass rule */
+    border-radius: var(--radius-frame);
+  }
+  .ui-surface--framed::before {
+    content: "";
+    position: absolute;
+    inset: var(--frame-inset);
+    border: 1px solid var(--color-border-faint);
+    /* rounded fallback: inner radius = outer radius - the gap between them */
+    border-radius: calc(var(--radius-frame) - var(--frame-inset) - 1px);
+    pointer-events: none;
+  }
+  @supports (corner-shape: bevel) {
+    .ui-surface--framed { corner-shape: bevel; }
+    /* bevel: a parallel inner cut needs radius R - gap * (2 - sqrt 2) */
+    .ui-surface--framed::before {
+      corner-shape: bevel;
+      border-radius: calc(var(--radius-frame) - (var(--frame-inset) + 1px) * 0.586);
+    }
+  }
+
+  /* Headings set like ledger entries: brass diamond, title, rule to the edge */
+  .ui-heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    text-wrap: balance;
+  }
+  .ui-heading::before {
+    content: "";
+    flex: none;
+    width: 0.4375rem;
+    height: 0.4375rem;
+    rotate: 45deg;
+    border: 1px solid var(--color-ornament);
+  }
+  .ui-heading::after {
+    content: "";
+    flex: 1;
+    min-width: var(--space-4);
+    height: 1px;
+    background: var(--color-border-faint);
+  }
+  .ui-heading--panel {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.04em;
+    color: var(--color-text-primary);
+  }
+  .ui-heading--section {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-ornament);
+  }
+
+  .ui-icon {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ui-icon--xs { width: 0.625rem; height: 0.625rem; }
+  .ui-icon--sm { width: 1rem; height: 1rem; }
+
+  /* The cursor: a two-facet crystal shard */
+  .ui-shard {
+    display: block;
+    width: 0.625rem;
+    height: 0.9375rem;
+    clip-path: polygon(50% 0, 100% 45%, 50% 100%, 0 45%);
+    background: linear-gradient(100deg, var(--color-accent-hover) 0 48%, var(--color-accent) 48% 100%);
+  }
+
+  .ui-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border: 1px solid transparent;
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font-size: var(--text-base);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-wrap: balance;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-150) ease,
+      border-color var(--duration-150) ease,
+      color var(--duration-150) ease,
+      transform var(--duration-100) var(--ease-out);
+  }
+  @supports (corner-shape: bevel) {
+    .ui-button { corner-shape: bevel; }
+  }
+  .ui-button--primary { background: var(--color-accent); color: var(--color-on-accent); }
+  .ui-button--quiet {
+    background: transparent;
+    border-color: var(--color-border);
+    color: var(--color-text-secondary);
+  }
+  .ui-button--small {
+    min-height: 2.25rem;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+  }
+  .ui-button--block { width: 100%; }
+  .ui-button:active { transform: scale(0.97); }
+  .ui-button:disabled {
+    cursor: not-allowed;
+    transform: none;
+    background: var(--color-disabled-bg);
+    border-color: var(--color-border-faint);
+    color: var(--color-disabled-text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .ui-button--primary:hover:not(:disabled) { background: var(--color-accent-hover); }
+    .ui-button--quiet:hover:not(:disabled) {
+      background: var(--color-surface-raised);
+      color: var(--color-text-primary);
+    }
+  }
+  @media (pointer: coarse) {
+    .ui-button--small { min-height: 2.75rem; }
+  }
+
+  .ui-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    min-height: 1.25rem;
+    padding: 0 var(--space-2);
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-medium);
+    white-space: nowrap;
+  }
+  .ui-badge--equipped { color: var(--color-accent); border-color: var(--color-accent-line); }
+  .ui-badge--worn { color: var(--color-text-secondary); background: var(--color-surface-sunken); }
+  .ui-badge--new {
+    color: var(--color-on-ornament);
+    background: var(--color-ornament);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+  .ui-badge--locked { color: var(--color-text-muted); border-color: var(--color-border-faint); }
+
+  /* Item names carry rarity in color and in pip count */
+  .ui-item-name {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .ui-item-name--common { color: var(--color-rarity-common); }
+  .ui-item-name--rare { color: var(--color-rarity-rare); }
+  .ui-item-name--relic { color: var(--color-rarity-relic); }
+  .ui-item-name--locked { color: var(--color-text-muted); }
+
+  .ui-rarity {
+    display: inline-flex;
+    flex: none;
+    gap: 0.25rem;
+    align-items: center;
+    translate: 0 -0.12em;
+  }
+  .ui-rarity__pip {
+    width: 0.375rem;
+    height: 0.375rem;
+    rotate: 45deg;
+    background: currentColor;
+  }
+  .ui-rarity--common { color: var(--color-rarity-common-pip); }
+  .ui-rarity--rare { color: var(--color-rarity-rare); }
+  .ui-rarity--relic { color: var(--color-rarity-relic); }
+
+  .ui-delta {
+    display: inline-flex;
+    align-items: baseline; /* arrow sits on the text baseline, so rows keep their height */
+    gap: 0.1875rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .ui-delta--gain { color: var(--color-gain); }
+  .ui-delta--loss { color: var(--color-loss); }
+  .ui-delta--compact { font-size: var(--text-xs); line-height: var(--leading-xs); }
+
+  .ui-meter {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 7.25rem 3.25rem;
+    align-items: center;
+    column-gap: var(--space-3);
+  }
+  .ui-meter--hp { --meter-color: var(--color-meter-hp); }
+  .ui-meter--mp { --meter-color: var(--color-meter-mp); }
+  .ui-meter--surge { --meter-color: var(--color-meter-surge); }
+  .ui-meter--exp {
+    --meter-color: var(--color-meter-exp);
+    grid-template-columns: auto minmax(4rem, 1fr) auto;
+  }
+  .ui-meter__label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+  }
+  .ui-meter__track {
+    position: relative;
+    height: 0.5rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border-faint);
+    border-radius: 2px; /* nested inside nothing; just softens the bar end */
+    background: var(--color-surface-sunken);
+  }
+  .ui-meter__track::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--color-surface-sunken) calc(10% - 1px) 10%);
+  }
+  .ui-meter__fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: left center;
+    transform: scaleX(var(--fill, 0));
+    background: linear-gradient(to bottom, color-mix(in oklch, var(--meter-color) 65%, white) 0 1px, var(--meter-color) 1px);
+  }
+  .ui-meter__value {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .ui-meter__now { font-weight: var(--weight-bold); color: var(--color-text-primary); }
+  .ui-meter__max { font-size: var(--text-sm); color: var(--color-text-muted); }
+  .ui-meter__delta { min-width: 0; }
+
+  .ui-key {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    height: 1.5rem;
+    padding: 0 var(--space-2);
+    border: 1px solid var(--color-border);
+    border-bottom-width: 2px; /* keycap depth */
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-alt);
+    color: var(--color-text-primary);
+    font-size: var(--text-xs);
+    line-height: 1;
+    font-weight: var(--weight-bold);
+  }
+}
+
+/* ==========================================================================
+   4. Product blocks
+   ========================================================================== */
+@layer blocks {
+  /* ---------- Page shell ---------- */
+  .party-screen {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: var(--space-5);
+    min-height: 100dvh;
+    max-width: 100rem;
+    margin-inline: auto;
+    padding: var(--space-5) clamp(var(--space-4), 3vw, var(--space-7)) var(--space-4);
+  }
+  .party-screen__main { display: grid; min-width: 0; }
+
+  /* ---------- Header ---------- */
+  .party-header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "titles rail purse";
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+  }
+  .party-header__titles { grid-area: titles; display: grid; }
+  .party-header__title {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.06em;
+  }
+  .party-header__location {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-muted);
+  }
+  .party-header__rail { grid-area: rail; min-width: 0; }
+  .party-header__purse { grid-area: purse; display: flex; gap: var(--space-6); }
+  .party-header__stat { display: grid; justify-items: end; }
+  .party-header__stat-label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .party-header__stat-value {
+    font-size: var(--text-lg);
+    line-height: var(--leading-lg);
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ---------- Party rail (tabs) ---------- */
+  .party-rail {
+    display: flex;
+    gap: var(--space-2);
+    padding: var(--space-1);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .party-rail__tab {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 3.5rem;
+    padding: var(--space-1) var(--space-5) var(--space-1) var(--space-1);
+    border: 1px solid transparent;
+    border-radius: var(--radius-full);
+    background: transparent;
+    color: var(--color-text-secondary);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-150) ease,
+      border-color var(--duration-150) ease,
+      color var(--duration-150) ease;
+  }
+  .party-rail__tab.is-selected {
+    background: var(--color-accent-tint);
+    border-color: var(--color-accent-line);
+    color: var(--color-text-primary);
+  }
+  .party-rail__avatar {
+    position: relative;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    overflow: hidden;
+    border: 2px solid var(--color-border-faint);
+    border-radius: 50%;
+    background: var(--color-surface-sunken);
+  }
+  .party-rail__tab.is-selected .party-rail__avatar { border-color: var(--color-accent); }
+  .party-rail__avatar-art {
+    position: absolute;
+    width: var(--face-zoom);
+    max-width: none;
+    height: auto;
+    left: calc(50% - var(--face-x) * var(--face-zoom));
+    top: calc(50% - var(--face-y) * var(--face-zoom) * 1.5);
+    filter: saturate(0.55) brightness(0.8);
+    transition: filter var(--duration-150) ease;
+  }
+  .party-rail__tab.is-selected .party-rail__avatar-art { filter: none; }
+  .party-rail__text { display: grid; }
+  .party-rail__name {
+    font-size: var(--text-base);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-medium);
+  }
+  .party-rail__meta {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .party-rail__tab:hover { background: var(--color-surface-raised); color: var(--color-text-primary); }
+    .party-rail__tab.is-selected:hover { background: var(--color-accent-tint-strong); }
+    .party-rail__tab:hover .party-rail__avatar-art { filter: none; }
+  }
+
+  /* ---------- Main grid ---------- */
+  .party-main {
+    display: grid;
+    grid-template-columns: minmax(16rem, 0.85fr) minmax(24rem, 1.1fr) minmax(23rem, 1fr);
+    gap: var(--space-5);
+    align-items: stretch;
+  }
+
+  /* ---------- Portrait (the dominant element) ---------- */
+  .hero-portrait {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: end;
+    min-height: 36rem;
+    container-type: inline-size;
+  }
+  .hero-portrait__halo {
+    position: absolute;
+    z-index: -2;
+    top: 1%;
+    left: 50%;
+    width: min(92%, 28rem);
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, var(--color-halo-glow), transparent);
+    pointer-events: none;
+  }
+  /* astrolabe dial: a ring of brass ticks */
+  .hero-portrait__halo::before {
+    content: "";
+    position: absolute;
+    inset: 3%;
+    border-radius: 50%;
+    background: repeating-conic-gradient(var(--color-border) 0deg 0.6deg, transparent 0.6deg 6deg);
+    /* mask color is alpha only */
+    mask: radial-gradient(closest-side, transparent calc(100% - 0.625rem), #000 calc(100% - 0.625rem));
+  }
+  .hero-portrait__halo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--color-border-faint);
+    border-radius: 50%;
+    outline: 1px solid var(--color-border-faint);
+    outline-offset: -3.25rem;
+  }
+  .hero-portrait__art {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: 50% 0%;
+    /* mask color is alpha only */
+    mask-image: linear-gradient(to bottom, #000 56%, transparent 92%);
+    pointer-events: none;
+  }
+  .hero-portrait__identity {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-7) var(--space-2) var(--space-2);
+    background: linear-gradient(to top, var(--color-surface-scrim) 35%, transparent);
+  }
+  .hero-portrait__class {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps-wide);
+    text-transform: uppercase;
+    color: var(--color-ornament);
+  }
+  .hero-portrait__name {
+    font-family: var(--font-display);
+    font-size: clamp(var(--text-2xl), 11cqi, var(--text-3xl));
+    line-height: 1.05;
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.01em;
+    text-wrap: balance;
+  }
+  .hero-portrait__level {
+    display: grid;
+    gap: var(--space-2);
+    padding-top: var(--space-2);
+  }
+  .hero-portrait__level-line {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .hero-portrait__level-value {
+    font-size: var(--text-2xl);
+    line-height: var(--leading-2xl);
+    letter-spacing: 0;
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .hero-portrait__exp-note {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  /* ---------- Status panel ---------- */
+  .status-panel {
+    display: grid;
+    align-content: start;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    container-type: inline-size;
+  }
+  .status-panel__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .status-panel__preview {
+    max-width: 16rem;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .status-panel__body { display: grid; gap: var(--space-5); }
+  .status-panel__vitals { display: grid; gap: var(--space-3); }
+  .status-panel__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+  .status-panel__section { display: grid; align-content: start; gap: var(--space-3); }
+  @container (max-width: 23.5rem) {
+    .status-panel__columns { grid-template-columns: minmax(0, 1fr); }
+  }
+
+  /* Stat ledger: label, dotted leader, value, reserved delta column */
+  .stat-list { display: grid; }
+  .stat-list__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 3rem;
+    align-items: baseline;
+    column-gap: var(--space-2);
+    padding-block: 0.125rem;
+    line-height: var(--leading-sm);
+  }
+  .stat-list__label {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+  }
+  .stat-list__label::after {
+    content: "";
+    flex: 1;
+    min-width: var(--space-2);
+    border-bottom: 1px dotted var(--color-border);
+  }
+  .stat-list__value {
+    min-width: 3ch;
+    text-align: right;
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .stat-list__delta { min-width: 0; }
+
+  /* Resistances */
+  .resist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  @container (max-width: 23rem) {
+    .resist-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .resist-grid__item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--space-2);
+    align-items: center;
+    padding: var(--space-2);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+  }
+  .resist-grid__icon { display: grid; grid-row: span 2; color: var(--color-text-muted); }
+  .resist-grid__name {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .resist-grid__level {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+  }
+  .resist-grid__item--weak { background: var(--color-danger-tint); }
+  .resist-grid__item--weak .resist-grid__icon,
+  .resist-grid__item--weak .resist-grid__level { color: var(--color-danger); }
+  .resist-grid__item--guarded .resist-grid__icon { color: var(--color-text-secondary); }
+  .resist-grid__item--guarded .resist-grid__level { color: var(--color-text-primary); }
+
+  /* ---------- Equipment panel ---------- */
+  .equip-panel {
+    display: grid;
+    align-content: start;
+    padding: var(--space-5);
+  }
+  .equip-panel__view { display: grid; align-content: start; gap: var(--space-4); min-width: 0; }
+  .equip-panel__slots { display: grid; gap: var(--space-1); }
+  .equip-panel__detail {
+    min-height: 13rem;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-faint);
+  }
+
+  .equip-slot {
+    display: grid;
+    grid-template-columns: 0.75rem 2.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    width: 100%;
+    min-height: 3.75rem;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+    border: 0;
+    border-radius: var(--radius-control);
+    background: transparent;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color var(--duration-150) ease,
+      transform var(--duration-100) var(--ease-out);
+  }
+  .equip-slot:focus-visible { outline-offset: -2px; }
+  .equip-slot:active { transform: scale(0.98); }
+  .equip-slot__shard { display: grid; place-items: center; opacity: 0; }
+  .equip-slot:focus-visible .equip-slot__shard { opacity: 1; }
+  .equip-slot__icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-border-faint);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-sunken);
+    color: var(--color-text-secondary);
+  }
+  .equip-slot__text { display: grid; min-width: 0; }
+  .equip-slot__label {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .equip-slot__item {
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    font-weight: var(--weight-medium);
+  }
+  .equip-slot__aside { display: flex; align-items: center; gap: var(--space-2); }
+  .equip-slot__stat {
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    font-weight: var(--weight-bold);
+    color: var(--color-text-secondary);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .equip-slot--empty .equip-slot__item { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+  .equip-slot--empty .equip-slot__icon { border-style: dashed; color: var(--color-text-muted); }
+  @media (hover: hover) and (pointer: fine) {
+    .equip-slot:hover { background: var(--color-surface-raised); }
+    .equip-slot:hover .equip-slot__shard { opacity: 1; }
+  }
+
+  /* ---------- Picker ---------- */
+  .equip-picker { display: grid; gap: var(--space-4); }
+  .equip-picker__head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .equip-picker__current {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-sunken);
+  }
+  .equip-picker__current-text { display: grid; justify-items: start; gap: var(--space-1); min-width: 0; }
+  .equip-picker__current-name { font-weight: var(--weight-medium); }
+  .equip-picker__current-name--empty { color: var(--color-text-muted); font-weight: var(--weight-regular); }
+  .equip-picker__list {
+    display: grid;
+    gap: 2px; /* hairline between rows */
+    max-height: 13.25rem;
+    padding: 2px; /* room for the inset focus ring */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+  .equip-picker__empty {
+    max-width: 60ch;
+    padding: var(--space-4);
+    border: 1px dashed var(--color-border-faint);
+    border-radius: var(--radius-control);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .equip-picker__detail {
+    min-height: 18rem;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border-faint);
+  }
+
+  .equip-option {
+    display: grid;
+    grid-template-columns: 0.75rem minmax(0, 1fr) auto auto;
+    align-items: center;
+    column-gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+    border-radius: var(--radius-control);
+    cursor: pointer;
+    transition: background-color var(--duration-150) ease;
+  }
+  .equip-option:focus-visible { outline-offset: -2px; }
+  .equip-option.is-selected { background: var(--color-accent-tint); }
+  .equip-option__shard { display: grid; place-items: center; opacity: 0; }
+  .equip-option.is-selected .equip-option__shard { opacity: 1; }
+  .equip-option__name { min-width: 0; font-weight: var(--weight-medium); }
+  .equip-option__badges { display: flex; gap: var(--space-1); }
+  .equip-option__delta {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: var(--space-1);
+    min-width: 4.75rem;
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  .equip-option__delta-label { font-weight: var(--weight-bold); letter-spacing: 0.04em; }
+  @media (hover: hover) and (pointer: fine) {
+    .equip-option:hover { background: var(--color-surface-raised); }
+    .equip-option.is-selected:hover { background: var(--color-accent-tint-strong); }
+  }
+
+  /* ---------- Item detail ---------- */
+  .item-detail { display: grid; align-content: start; gap: var(--space-3); }
+  .item-detail__meta {
+    font-size: var(--text-xs);
+    line-height: var(--leading-xs);
+    font-weight: var(--weight-bold);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .item-detail__name {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    line-height: var(--leading-xl);
+    font-weight: var(--weight-regular);
+    letter-spacing: 0.02em;
+  }
+  .item-detail__flavor {
+    max-width: 52ch;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .item-detail__bonuses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .item-detail__bonus-value {
+    font-weight: var(--weight-bold);
+    color: var(--color-text-primary);
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .item-detail__bonus-value--loss { color: var(--color-loss); }
+  .item-detail__changes { display: grid; }
+  .item-detail__change {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 3.5rem;
+    align-items: baseline;
+    column-gap: var(--space-3);
+    padding-block: 0.125rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .item-detail__change-label { color: var(--color-text-secondary); }
+  .item-detail__values {
+    font-weight: var(--weight-bold);
+    font-variant-numeric: tabular-nums lining-nums;
+    white-space: nowrap;
+  }
+  .item-detail__from { font-weight: var(--weight-regular); color: var(--color-text-muted); }
+  .item-detail__delta { min-width: 0; }
+  .item-detail__note {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    max-width: 52ch;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-secondary);
+  }
+  .item-detail__note--warning { color: var(--color-warning); }
+  .item-detail__note--locked { color: var(--color-text-primary); }
+  .item-detail__empty {
+    max-width: 52ch;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-muted);
+  }
+  .item-detail__actions { padding-top: var(--space-2); }
+
+  /* ---------- Toast ---------- */
+  .equip-toast {
+    position: fixed;
+    z-index: var(--z-toast);
+    left: 50%;
+    bottom: calc(var(--space-8) + env(safe-area-inset-bottom));
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: max-content;
+    max-width: min(36rem, calc(100vw - var(--space-6)));
+    padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-control);
+    background: var(--color-surface-raised);
+    opacity: 0;
+    transform: translateY(0.5rem);
+    visibility: hidden;
+    transition:
+      opacity var(--duration-150) var(--ease-in),
+      transform var(--duration-150) var(--ease-in),
+      visibility 0s linear var(--duration-150);
+  }
+  .equip-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+    transition:
+      opacity var(--duration-200) var(--ease-out-quart),
+      transform var(--duration-200) var(--ease-out-quart),
+      visibility 0s;
+  }
+  .equip-toast__icon { display: grid; color: var(--color-gain); }
+  .equip-toast__message {
+    min-width: 0;
+    padding-block: var(--space-2);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+  }
+  .equip-toast__actions { flex: none; }
+
+  /* ---------- Prompt bar ---------- */
+  .prompt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-2) var(--space-5);
+    min-height: var(--leading-base);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    color: var(--color-text-muted);
+  }
+  .prompt-bar__hint { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .prompt-bar__label { margin-inline-start: var(--space-1); }
+
+  /* ---------- Layout breakpoints (where the content breaks) ---------- */
+  @media (max-width: 74.99rem) {
+    .party-header {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "titles purse" "rail rail";
+    }
+    .party-main { grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.2fr); }
+    .hero-portrait {
+      position: sticky;
+      top: var(--space-5);
+      grid-row: span 2;
+      align-self: start;
+      /* what is left of the viewport under the two-row header, so the name shows without scrolling */
+      height: calc(100dvh - 11rem);
+      min-height: 30rem;
+    }
+  }
+  @media (max-width: 47.99rem) {
+    .party-header__purse { gap: var(--space-4); }
+    .party-rail { justify-content: space-between; }
+    .party-rail__tab {
+      flex-direction: column;
+      gap: var(--space-1);
+      min-height: 0;
+      padding: var(--space-2) var(--space-3);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+    .party-rail__meta { display: none; }
+    .party-main { grid-template-columns: minmax(0, 1fr); }
+    .equip-toast { left: var(--space-4); right: var(--space-4); translate: none; width: auto; max-width: none; }
+    .hero-portrait {
+      position: relative;
+      top: auto;
+      grid-row: auto;
+      height: auto;
+      min-height: min(80vh, 34rem);
+    }
+    .ui-meter { grid-template-columns: 3rem minmax(0, 1fr) 6.75rem 3rem; }
+  }
+  @media (hover: none) {
+    .prompt-bar { display: none; }
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    .ui-button:active,
+    .equip-slot:active { transform: none; }
+    .equip-toast,
+    .equip-toast.is-visible { transform: none; }
+    .equip-toast { transition: opacity var(--duration-150) ease, visibility 0s linear var(--duration-150); }
+    .equip-toast.is-visible { transition: opacity var(--duration-150) ease, visibility 0s; }
+  }
+}
+</style>
+</head>
+<body>
+
+<svg class="ui-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-lance" viewBox="0 0 24 24"><path d="M4 20 13.5 10.5"/><path d="M13.5 10.5 15 6l5-2-2 5z"/><path d="m11 8.5 4.5 4.5"/></symbol>
+  <symbol id="i-crossbow" viewBox="0 0 24 24"><path d="M4 9.5c4-3.5 12-3.5 16 0"/><path d="M4 9.5 12 13l8-3.5"/><path d="M12 6.8V21"/><path d="M9.5 17.5h5"/></symbol>
+  <symbol id="i-staff" viewBox="0 0 24 24"><path d="M7 21 14.2 8.5"/><circle cx="16" cy="5.5" r="2.6"/></symbol>
+  <symbol id="i-tome" viewBox="0 0 24 24"><path d="M5 4.5h11.5A1.5 1.5 0 0 1 18 6v14H6.5A1.5 1.5 0 0 1 5 18.5z"/><path d="M5 18.5A1.5 1.5 0 0 1 6.5 17H18"/><path d="m11.5 7.5 2 2.5-2 2.5-2-2.5z"/></symbol>
+  <symbol id="i-helm" viewBox="0 0 24 24"><path d="M5 18v-5.5a7 7 0 0 1 14 0V18"/><path d="M3.5 18h17"/><path d="M12 5.5V12"/><path d="M8 13.5h2.5M13.5 13.5H16"/></symbol>
+  <symbol id="i-body" viewBox="0 0 24 24"><path d="M8.5 4 4 6.5v5l2 1V20h12v-7.5l2-1v-5L15.5 4c-.8 1.4-2 2.2-3.5 2.2S9.3 5.4 8.5 4z"/><path d="M9 12.5c1.8 1 4.2 1 6 0"/></symbol>
+  <symbol id="i-arms" viewBox="0 0 24 24"><path d="M7 6h10l-1.5 13h-7z"/><path d="M7.5 10h9M8 14.5h8"/></symbol>
+  <symbol id="i-ring" viewBox="0 0 24 24"><circle cx="12" cy="15" r="5.5"/><path d="M12 9.5 9.5 6.5 12 3.5l2.5 3z"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 21c-3.5 0-6-2.3-6-5.6 0-3.4 2.6-5.2 3.4-9.4 2.1 1.4 3.1 3.2 3.1 5 .9-.6 1.5-1.6 1.7-2.8 2 1.7 3.8 4.2 3.8 7.2 0 3.3-2.5 5.6-6 5.6z"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/><path d="M9.8 4.8 12 7l2.2-2.2M9.8 19.2 12 17l2.2 2.2"/></symbol>
+  <symbol id="i-thunder" viewBox="0 0 24 24"><path d="M13.5 3 6 13.5h5.2L10.5 21 18 10.5h-5.2z"/></symbol>
+  <symbol id="i-water" viewBox="0 0 24 24"><path d="M12 3.5c3.4 4.4 6 7.6 6 10.8a6 6 0 0 1-12 0c0-3.2 2.6-6.4 6-10.8z"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h10.5a2.75 2.75 0 1 0-2.75-2.75"/><path d="M3 12.5h15a3 3 0 1 1-3 3"/><path d="M3 16.5h6"/></symbol>
+  <symbol id="i-earth" viewBox="0 0 24 24"><path d="M2.5 19.5 9 8.5l3.8 6.4 2.4-3.9 6.3 8.5z"/></symbol>
+  <symbol id="i-holy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></symbol>
+  <symbol id="i-shadow" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 5 20 18H4z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 19 4 6h16z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 9.5 17 19 7.5"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a5.25 5.25 0 0 1 0 10.5H11"/></symbol>
+  <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+</svg>
+
+<div class="party-screen">
+  <header class="party-header">
+    <div class="party-header__titles">
+      <h1 class="party-header__title">Party</h1>
+      <p class="party-header__location">Halvard · Skyport Quarter</p>
+    </div>
+    <nav class="party-header__rail" aria-label="Party members">
+      <div class="party-rail" role="tablist" aria-label="Party members"></div>
+    </nav>
+    <dl class="party-header__purse">
+      <div class="party-header__stat">
+        <dt class="party-header__stat-label">Crowns</dt>
+        <dd class="party-header__stat-value">48,210</dd>
+      </div>
+      <div class="party-header__stat">
+        <dt class="party-header__stat-label">Played</dt>
+        <dd class="party-header__stat-value">31:47</dd>
+      </div>
+    </dl>
+  </header>
+
+  <main class="party-screen__main">
+    <div class="party-main" id="member-panel" role="tabpanel">
+      <section class="hero-portrait" aria-label="Portrait and level">
+        <div class="hero-portrait__halo" aria-hidden="true"></div>
+        <img class="hero-portrait__art" src="art/rhosyn.webp" alt="" width="1024" height="1536" fetchpriority="high">
+        <div class="hero-portrait__identity"></div>
+      </section>
+
+      <section class="status-panel ui-surface ui-surface--framed" aria-labelledby="status-title">
+        <div class="status-panel__head">
+          <h2 class="ui-heading ui-heading--panel" id="status-title">Status</h2>
+          <p class="status-panel__preview"></p>
+        </div>
+        <div class="status-panel__body"></div>
+      </section>
+
+      <section class="equip-panel ui-surface ui-surface--framed" aria-labelledby="equip-title">
+        <div class="equip-panel__view" id="equip-slots-view">
+          <h2 class="ui-heading ui-heading--panel" id="equip-title">Equipment</h2>
+          <ul class="equip-panel__slots" aria-labelledby="equip-title"></ul>
+          <div class="equip-panel__detail"></div>
+        </div>
+        <div class="equip-panel__view" id="equip-picker-view" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="prompt-bar" aria-label="Keyboard controls"></footer>
+</div>
+
+<div class="equip-toast ui-surface ui-surface--elevation-5" role="status" aria-live="polite" aria-hidden="true">
+  <span class="equip-toast__icon"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></span>
+  <p class="equip-toast__message"></p>
+  <div class="equip-toast__actions">
+    <button class="ui-button ui-button--quiet ui-button--small" type="button" data-action="undo">
+      <svg class="ui-icon ui-icon--sm" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>Undo<kbd class="ui-key">Z</kbd>
+    </button>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ======================================================================
+     Data
+     ====================================================================== */
+  const CLASSES = {
+    skyreaver:   { label: 'Skyreaver',      weapon: 'lance' },
+    clockwright: { label: 'Clockwright',    weapon: 'crossbow' },
+    warden:      { label: 'Lumen Warden',   weapon: 'staff' },
+    scholar:     { label: 'Cinder Scholar', weapon: 'tome' },
+  };
+
+  const SLOTS = [
+    { id: 'weapon', label: 'Weapon',       type: 'weapon' },
+    { id: 'head',   label: 'Head',         type: 'head' },
+    { id: 'body',   label: 'Body',         type: 'body' },
+    { id: 'arms',   label: 'Arms',         type: 'arms' },
+    { id: 'acc1',   label: 'Accessory I',  type: 'accessory' },
+    { id: 'acc2',   label: 'Accessory II', type: 'accessory' },
+  ];
+  const SLOT_BY_ID = Object.fromEntries(SLOTS.map(s => [s.id, s]));
+  const SLOT_ICON = { head: 'i-helm', body: 'i-body', arms: 'i-arms', accessory: 'i-ring' };
+  const TYPE_NOUN = { head: 'head gear', body: 'body armor', arms: 'arm guards', accessory: 'accessory' };
+  const PICKER_TITLE = {
+    weapon: 'Choose a weapon', head: 'Choose head gear', body: 'Choose body armor',
+    arms: 'Choose arm guards', accessory: 'Choose an accessory',
+  };
+
+  const ATTRS = ['str', 'mag', 'vit', 'spr', 'agi', 'lck'];
+  const COMBAT = ['atk', 'def', 'matk', 'mdef', 'acc', 'eva', 'crit'];
+  const LABEL = {
+    hp: 'Max HP', mp: 'Max MP',
+    str: 'Strength', mag: 'Magic', vit: 'Vitality', spr: 'Spirit', agi: 'Agility', lck: 'Luck',
+    atk: 'Attack', def: 'Defense', matk: 'Mag. Attack', mdef: 'Mag. Defense',
+    acc: 'Accuracy', eva: 'Evasion', crit: 'Critical',
+  };
+  const SHORT = {
+    hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', vit: 'VIT', spr: 'SPR', agi: 'AGI', lck: 'LCK',
+    atk: 'ATK', def: 'DEF', matk: 'M.ATK', mdef: 'M.DEF', acc: 'ACC', eva: 'EVA', crit: 'CRIT',
+  };
+  const PCT = new Set(['acc', 'eva', 'crit']);
+
+  const ELEMENTS = [
+    { id: 'fire', label: 'Fire', icon: 'i-fire' },
+    { id: 'ice', label: 'Ice', icon: 'i-ice' },
+    { id: 'thunder', label: 'Thunder', icon: 'i-thunder' },
+    { id: 'water', label: 'Water', icon: 'i-water' },
+    { id: 'wind', label: 'Wind', icon: 'i-wind' },
+    { id: 'earth', label: 'Earth', icon: 'i-earth' },
+    { id: 'holy', label: 'Holy', icon: 'i-holy' },
+    { id: 'shadow', label: 'Shadow', icon: 'i-shadow' },
+  ];
+  const ELEMENT_BY_ID = Object.fromEntries(ELEMENTS.map(e => [e.id, e]));
+  const RESIST_WORD = { '-1': 'Weak', 0: 'Normal', 1: 'Resist', 2: 'Null', 3: 'Absorb' };
+
+  const RARITY = {
+    common: { label: 'Common', pips: 1, rank: 2 },
+    rare:   { label: 'Rare',   pips: 2, rank: 1 },
+    relic:  { label: 'Relic',  pips: 3, rank: 0 },
+  };
+
+  const ITEM_LIST = [
+    // Weapons
+    { id: 'tidewater-pike', name: 'Tidewater Pike', type: 'weapon', kind: 'lance', rarity: 'common', stats: { atk: 48, acc: 2 },
+      flavor: 'Salt-pitted steel from the harbor watch. Reliable, if a little heavy.' },
+    { id: 'gale-fang', name: 'Gale Fang', type: 'weapon', kind: 'lance', rarity: 'rare', stats: { atk: 61, agi: 4, eva: 2 },
+      flavor: 'Cut from a storm-felled weathervane. It hums a moment before every gust.' },
+    { id: 'wyrmspine-halberd', name: 'Wyrmspine Halberd', type: 'weapon', kind: 'lance', rarity: 'relic', stats: { atk: 74, str: 6, agi: -5 },
+      flavor: 'A drake’s spine set in black iron. It lands like a falling bell, and swings like one.' },
+    { id: 'iron-partisan', name: 'Iron Partisan', type: 'weapon', kind: 'lance', rarity: 'common', stats: { atk: 40, acc: 5 },
+      flavor: 'Standard issue for the Skyport guard. Light, straight and honest.' },
+    { id: 'clockwork-arbalest', name: 'Clockwork Arbalest', type: 'weapon', kind: 'crossbow', rarity: 'rare', stats: { atk: 55, acc: 8 },
+      flavor: 'Winds itself between shots. Odo swears it only jams when someone is watching.' },
+    { id: 'brass-repeater', name: 'Brass Repeater', type: 'weapon', kind: 'crossbow', rarity: 'common', stats: { atk: 44, acc: 4 },
+      flavor: 'Six bolts in a drum, and a crank that bites fingers.' },
+    { id: 'lantern-staff', name: 'Lantern Staff', type: 'weapon', kind: 'staff', rarity: 'common', stats: { matk: 30, spr: 2 },
+      flavor: 'Its flame was lit at the temple hearth and has not gone out since.' },
+    { id: 'dawnbloom-rod', name: 'Dawnbloom Rod', type: 'weapon', kind: 'staff', rarity: 'rare', stats: { matk: 42, spr: 4 },
+      flavor: 'A living rod of pale wood. It flowers whenever its bearer heals.' },
+    { id: 'cinder-codex', name: 'Cinder Codex', type: 'weapon', kind: 'tome', rarity: 'rare', stats: { matk: 52, mag: 3 },
+      flavor: 'Every page is scorched at the edges. A few are still warm.' },
+    // Head
+    { id: 'kestrel-helm', name: 'Kestrel Helm', type: 'head', rarity: 'common', stats: { def: 8 },
+      flavor: 'A fleet-issue helm with a hooked brow guard.' },
+    { id: 'windcrest-sallet', name: 'Windcrest Sallet', type: 'head', rarity: 'rare', stats: { def: 12, agi: 2 },
+      flavor: 'Swept back like a diving hawk. The wind slides right off it.' },
+    { id: 'gearwright-goggles', name: 'Gearwright Goggles', type: 'head', rarity: 'common', stats: { def: 5, acc: 4 },
+      flavor: 'Three lenses, each ground by hand. Odo can tell them apart in the dark.' },
+    { id: 'scholars-cowl', name: 'Scholar’s Cowl', type: 'head', rarity: 'common', stats: { def: 4, mdef: 8 },
+      flavor: 'Lined with ash-silk to keep sparks out of the hair. Mostly.' },
+    { id: 'circlet-of-vigil', name: 'Circlet of Vigil', type: 'head', rarity: 'rare', stats: { mdef: 12, spr: 3 },
+      flavor: 'Worn by the wardens who keep the night watch at the temple gate.' },
+    // Body
+    { id: 'ringmail-coat', name: 'Ringmail Coat', type: 'body', rarity: 'common', stats: { def: 18 },
+      flavor: 'Riveted rings over quilted wool. Heavy in the rain.' },
+    { id: 'bastion-plate', name: 'Bastion Plate', type: 'body', rarity: 'relic', stats: { def: 34, mdef: 6, agi: -4 }, classes: ['skyreaver', 'clockwright'],
+      flavor: 'Plate from the old wall-guard. Nothing gets through it, and nobody wearing it gets anywhere fast.' },
+    { id: 'emberveil-mantle', name: 'Emberveil Mantle', type: 'body', rarity: 'rare', stats: { def: 14, mdef: 14 }, resist: { fire: 1 },
+      flavor: 'Woven from salamander wool. Flame runs off it like rain.' },
+    { id: 'oilskin-jerkin', name: 'Oilskin Jerkin', type: 'body', rarity: 'common', stats: { def: 15, eva: 2 },
+      flavor: 'Waxed against engine grease and weather alike.' },
+    { id: 'wardens-vestment', name: 'Warden’s Vestment', type: 'body', rarity: 'rare', stats: { def: 10, mdef: 20, spr: 3 }, classes: ['warden', 'scholar'],
+      flavor: 'Embroidered with the seven suns of the temple.' },
+    { id: 'ashcloth-robe', name: 'Ashcloth Robe', type: 'body', rarity: 'common', stats: { def: 9, mdef: 14 }, classes: ['warden', 'scholar'],
+      flavor: 'Fireproof, more or less. The scorch marks say less.' },
+    // Arms
+    { id: 'leather-bracers', name: 'Leather Bracers', type: 'arms', rarity: 'common', stats: { def: 4 },
+      flavor: 'Boiled leather, laced tight.' },
+    { id: 'talon-gauntlets', name: 'Talon Gauntlets', type: 'arms', rarity: 'rare', stats: { def: 7, str: 3, crit: 3 },
+      flavor: 'Steel knuckles shaped like talons. They grip a lance the way a hawk grips a perch.' },
+    { id: 'silk-armlets', name: 'Silk Armlets', type: 'arms', rarity: 'common', stats: { def: 3, mdef: 4 },
+      flavor: 'Light enough to forget you are wearing them.' },
+    { id: 'riveted-vambraces', name: 'Riveted Vambraces', type: 'arms', rarity: 'common', stats: { def: 6 }, classes: ['skyreaver', 'clockwright'],
+      flavor: 'Plate forearms, scarred from a hundred engine repairs.' },
+    // Accessories
+    { id: 'feather-charm', name: 'Feather Charm', type: 'accessory', rarity: 'common', stats: { eva: 5 },
+      flavor: 'A single grey feather bound in brass wire.' },
+    { id: 'stormglass-pendant', name: 'Stormglass Pendant', type: 'accessory', rarity: 'rare', stats: { mag: 2 }, resist: { thunder: 2 },
+      flavor: 'The glass clouds over before a storm, and lightning will not touch whoever wears it.' },
+    { id: 'ember-ring', name: 'Ember Ring', type: 'accessory', rarity: 'common', stats: {}, resist: { fire: 1 },
+      flavor: 'Warm to the touch, even on the coldest deck.' },
+    { id: 'hourglass-fob', name: 'Hourglass Fob', type: 'accessory', rarity: 'relic', stats: { agi: 8 },
+      flavor: 'Its sand runs a little slower than the world does.' },
+    { id: 'copper-compass', name: 'Copper Compass', type: 'accessory', rarity: 'common', stats: { acc: 3, lck: 2 },
+      flavor: 'Points somewhere useful. Rarely north.' },
+    { id: 'mercy-locket', name: 'Mercy Locket', type: 'accessory', rarity: 'rare', stats: { spr: 5, hp: 120 },
+      flavor: 'Holds a pressed dawnbloom and a name Mireille never says aloud.' },
+    { id: 'owl-monocle', name: 'Owl Monocle', type: 'accessory', rarity: 'common', stats: { mag: 3, acc: 3 },
+      flavor: 'Ground from owl-eye crystal. Reads small print and smaller runes.' },
+    { id: 'lucky-die', name: 'Lucky Die', type: 'accessory', rarity: 'common', stats: { lck: 6, crit: 2 },
+      flavor: 'Lands on six more often than it should.' },
+  ];
+  const ITEMS = Object.fromEntries(ITEM_LIST.map(it => [it.id, it]));
+
+  const CHARACTERS = {
+    rhosyn: {
+      id: 'rhosyn', name: 'Rhosyn Vael', short: 'Rhosyn', classId: 'skyreaver', level: 42,
+      expToNext: 26400, expProgress: 0.62, hp: [3120, 3480], mp: [212, 260], surge: 72,
+      attrs: { str: 48, mag: 19, vit: 41, spr: 24, agi: 44, lck: 27 }, resist: { wind: 1, earth: -1 },
+      art: 'art/rhosyn.webp', face: [0.586, 0.215, '520%'],
+      alt: 'Rhosyn Vael, a sky-lancer in slate-blue lamellar armor and a feathered mantle, holding a winged lance.',
+    },
+    odo: {
+      id: 'odo', name: 'Odo Brannock', short: 'Odo', classId: 'clockwright', level: 40,
+      expToNext: 31800, expProgress: 0.38, hp: [2890, 2950], mp: [148, 150], surge: 35,
+      attrs: { str: 39, mag: 22, vit: 36, spr: 21, agi: 38, lck: 41 }, resist: { thunder: 1, water: -1 },
+      art: 'art/odo.webp', face: [0.557, 0.2, '440%'],
+      alt: 'Odo Brannock, an engineer in a tool-hung leather apron with goggles on his brow and a clockwork crossbow on his shoulder.',
+    },
+    mireille: {
+      id: 'mireille', name: 'Mireille Sablon', short: 'Mireille', classId: 'warden', level: 41,
+      expToNext: 12950, expProgress: 0.81, hp: [2240, 2190], mp: [388, 402], surge: 100,
+      attrs: { str: 21, mag: 43, vit: 28, spr: 52, agi: 30, lck: 33 }, resist: { holy: 2, shadow: -1 },
+      art: 'art/mireille.webp', face: [0.484, 0.16, '480%'],
+      alt: 'Mireille Sablon, a temple healer in cream and gold vestments, holding a staff topped with a glowing lantern.',
+    },
+    tavi: {
+      id: 'tavi', name: 'Tavi Quell', short: 'Tavi', classId: 'scholar', level: 39,
+      expToNext: 8420, expProgress: 0.9, hp: [1680, 2050], mp: [356, 470], surge: 54,
+      attrs: { str: 17, mag: 55, vit: 22, spr: 38, agi: 34, lck: 29 }, resist: { fire: 3, ice: -1 },
+      art: 'art/tavi.webp', face: [0.445, 0.13, '420%'],
+      alt: 'Tavi Quell, a young fire scholar in a charcoal coat lined with orange, holding open a book that throws off sparks.',
+    },
+  };
+  const ORDER = Object.keys(CHARACTERS);
+
+  const START_EQUIPMENT = {
+    rhosyn:   { weapon: 'tidewater-pike', head: 'kestrel-helm', body: 'ringmail-coat', arms: 'leather-bracers', acc1: 'feather-charm', acc2: null },
+    odo:      { weapon: 'clockwork-arbalest', head: 'gearwright-goggles', body: 'oilskin-jerkin', arms: 'riveted-vambraces', acc1: 'hourglass-fob', acc2: 'copper-compass' },
+    mireille: { weapon: 'lantern-staff', head: 'circlet-of-vigil', body: 'wardens-vestment', arms: 'silk-armlets', acc1: 'mercy-locket', acc2: null },
+    tavi:     { weapon: 'cinder-codex', head: 'scholars-cowl', body: 'ashcloth-robe', arms: null, acc1: 'owl-monocle', acc2: null },
+  };
+
+  /* ======================================================================
+     State
+     ====================================================================== */
+  const state = {
+    current: 'rhosyn',
+    equipment: structuredClone(START_EQUIPMENT),
+    newItems: new Set(['gale-fang', 'emberveil-mantle', 'lucky-die']),
+    seen: new Set(),
+    view: 'slots',
+    pickerSlot: null,
+    selectedItem: null,
+    detailSlot: 'weapon',
+    undo: null,
+  };
+
+  /* ======================================================================
+     Rules
+     ====================================================================== */
+  function ownerOf(itemId, equip = state.equipment) {
+    for (const charId of ORDER) {
+      for (const slot of SLOTS) {
+        if (equip[charId][slot.id] === itemId) return { charId, slotId: slot.id };
+      }
+    }
+    return null;
+  }
+
+  function applyEquip(equip, charId, slotId, itemId) {
+    const next = structuredClone(equip);
+    if (itemId) {
+      const owner = ownerOf(itemId, next);
+      if (owner) next[owner.charId][owner.slotId] = null;
+    }
+    next[charId][slotId] = itemId;
+    return next;
+  }
+
+  function lockReason(item, char) {
+    if (!item.classes || item.classes.includes(char.classId)) return null;
+    const names = item.classes.map(id => CLASSES[id].label);
+    const who = names.length > 1 ? `${names.slice(0, -1).join(', ')} or ${names.at(-1)}` : names[0];
+    return `Only a ${who} can ${item.type === 'weapon' ? 'wield' : 'wear'} this.`;
+  }
+
+  function candidatesFor(charId, slotId) {
+    const slot = SLOT_BY_ID[slotId];
+    const char = CHARACTERS[charId];
+    const equippedId = state.equipment[charId][slotId];
+    const group = item => {
+      if (lockReason(item, char)) return 2;
+      return ownerOf(item.id) ? 1 : 0;
+    };
+    return ITEM_LIST
+      .filter(it => it.type === slot.type && it.id !== equippedId)
+      .filter(it => slot.type !== 'weapon' || it.kind === CLASSES[char.classId].weapon)
+      .sort((a, b) => group(a) - group(b)
+        || RARITY[a.rarity].rank - RARITY[b.rarity].rank
+        || a.name.localeCompare(b.name));
+  }
+
+  function computeStats(charId, equip) {
+    const c = CHARACTERS[charId];
+    const items = SLOTS.map(s => equip[charId][s.id]).filter(Boolean).map(id => ITEMS[id]);
+    const bonus = key => items.reduce((sum, it) => sum + (it.stats[key] ?? 0), 0);
+    const attrs = Object.fromEntries(ATTRS.map(k => [k, c.attrs[k] + bonus(k)]));
+    const combat = {
+      atk: attrs.str + bonus('atk'),
+      def: Math.floor(attrs.vit / 2) + bonus('def'),
+      matk: attrs.mag + bonus('matk'),
+      mdef: Math.floor(attrs.spr / 2) + bonus('mdef'),
+      acc: Math.min(100, 85 + Math.floor(attrs.agi / 8) + bonus('acc')),
+      eva: Math.floor(attrs.agi / 4) + bonus('eva'),
+      crit: Math.floor(attrs.lck / 5) + bonus('crit'),
+    };
+    const vitals = { hp: c.hp[1] + bonus('hp'), mp: c.mp[1] + bonus('mp') };
+    const resist = Object.fromEntries(ELEMENTS.map(el => [
+      el.id,
+      Math.max(c.resist[el.id] ?? 0, ...items.map(it => it.resist?.[el.id] ?? -1)),
+    ]));
+    return { attrs, combat, vitals, resist };
+  }
+
+  function diffStats(a, b) {
+    const out = [];
+    const push = (group, keys) => {
+      for (const k of keys) {
+        const from = a[group][k], to = b[group][k];
+        if (from !== to) out.push({ kind: 'stat', key: k, label: LABEL[k], from, to, delta: to - from });
+      }
+    };
+    push('vitals', ['hp', 'mp']);
+    push('attrs', ATTRS);
+    push('combat', COMBAT);
+    for (const el of ELEMENTS) {
+      const from = a.resist[el.id], to = b.resist[el.id];
+      if (from !== to) out.push({ kind: 'resist', key: el.id, label: `${el.label} resistance`, short: el.label, from, to, delta: to - from });
+    }
+    return out;
+  }
+
+  function previewFor(itemId) {
+    return applyEquip(state.equipment, state.current, state.pickerSlot, itemId);
+  }
+
+  /* ======================================================================
+     Markup helpers
+     ====================================================================== */
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const fmt = n => n.toLocaleString('en-US');
+  const signed = n => (n > 0 ? '+' : '−') + Math.abs(n);
+  const icon = (id, size = '') =>
+    `<svg class="ui-icon${size ? ` ui-icon--${size}` : ''}" aria-hidden="true" focusable="false"><use href="#${id}"/></svg>`;
+  const shard = cls => `<span class="${cls}" aria-hidden="true"><span class="ui-shard"></span></span>`;
+
+  function itemNameHTML(item, { locked = false } = {}) {
+    const r = RARITY[item.rarity];
+    return `<span class="ui-item-name ui-item-name--${locked ? 'locked' : item.rarity}">${esc(item.name)}`
+      + `<span class="ui-rarity ui-rarity--${item.rarity}" aria-hidden="true">${'<span class="ui-rarity__pip"></span>'.repeat(r.pips)}</span>`
+      + `<span class="ui-visually-hidden">, ${r.label}</span></span>`;
+  }
+
+  function deltaHTML(delta, { pct = false, word = null, resist = false, compact = false } = {}) {
+    const up = delta > 0;
+    const sr = resist ? (up ? 'better, ' : 'worse, ') : (up ? 'up ' : 'down ');
+    const text = word ?? `${Math.abs(delta)}${pct ? '%' : ''}`;
+    return `<span class="ui-delta ui-delta--${up ? 'gain' : 'loss'}${compact ? ' ui-delta--compact' : ''}">${icon(up ? 'i-up' : 'i-down', 'xs')}`
+      + `<span class="ui-visually-hidden">${sr}</span>${esc(text)}</span>`;
+  }
+
+  function slotIcon(slot, char) {
+    return slot.type === 'weapon' ? `i-${CLASSES[char.classId].weapon}` : SLOT_ICON[slot.type];
+  }
+
+  function itemNoun(item) {
+    return item.type === 'weapon' ? item.kind : TYPE_NOUN[item.type];
+  }
+
+  function headline(item) {
+    const s = item.stats;
+    if (s.atk) return `ATK ${s.atk}`;
+    if (s.matk) return `M.ATK ${s.matk}`;
+    if (s.def) return `DEF ${s.def}`;
+    if (s.mdef) return `M.DEF ${s.mdef}`;
+    const first = Object.entries(s)[0];
+    if (first) return `${SHORT[first[0]]} ${signed(first[1])}${PCT.has(first[0]) ? '%' : ''}`;
+    const res = Object.entries(item.resist ?? {})[0];
+    return res ? `${RESIST_WORD[res[1]]} ${ELEMENT_BY_ID[res[0]].label}` : '';
+  }
+
+  function bonusesHTML(item) {
+    const parts = Object.entries(item.stats).map(([k, v]) =>
+      `<li><span class="item-detail__bonus-value${v < 0 ? ' item-detail__bonus-value--loss' : ''}">${signed(v)}${PCT.has(k) ? '%' : ''}</span> ${LABEL[k]}</li>`);
+    for (const [el, lv] of Object.entries(item.resist ?? {})) {
+      parts.push(`<li><span class="item-detail__bonus-value">${RESIST_WORD[lv]}</span> ${ELEMENT_BY_ID[el].label}</li>`);
+    }
+    return `<ul class="item-detail__bonuses">${parts.join('')}</ul>`;
+  }
+
+  /* ======================================================================
+     DOM
+     ====================================================================== */
+  const root = document.documentElement;
+  const rail = document.querySelector('.party-rail');
+  const memberPanel = document.getElementById('member-panel');
+  const portraitArt = document.querySelector('.hero-portrait__art');
+  const identity = document.querySelector('.hero-portrait__identity');
+  const statusPreview = document.querySelector('.status-panel__preview');
+  const statusBody = document.querySelector('.status-panel__body');
+  const equipPanel = document.querySelector('.equip-panel');
+  const slotsView = document.getElementById('equip-slots-view');
+  const slotsList = document.querySelector('.equip-panel__slots');
+  const slotDetail = document.querySelector('.equip-panel__detail');
+  const pickerView = document.getElementById('equip-picker-view');
+  const promptBar = document.querySelector('.prompt-bar');
+  const toast = document.querySelector('.equip-toast');
+  const toastMessage = document.querySelector('.equip-toast__message');
+  const toastActions = document.querySelector('.equip-toast__actions');
+
+  /* ======================================================================
+     Motion: pointer-caused changes animate; keyboard-caused ones are instant
+     ====================================================================== */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let lastInput = 'pointer';
+  window.addEventListener('pointerdown', () => { lastInput = 'pointer'; }, true);
+  window.addEventListener('keydown', () => { lastInput = 'keyboard'; }, true);
+  const cssVar = name => getComputedStyle(root).getPropertyValue(name).trim();
+
+  function animateIn(el, { x = 0, duration = '--duration-200' } = {}) {
+    if (lastInput === 'keyboard' || !el.animate) return;
+    if (reduceMotion.matches) {
+      el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: parseFloat(cssVar('--duration-150')), easing: 'ease' });
+      return;
+    }
+    el.animate(
+      [{ opacity: 0, transform: `translateX(${x}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+      { duration: parseFloat(cssVar(duration)), easing: cssVar('--ease-out') },
+    );
+  }
+
+  /* ======================================================================
+     Render
+     ====================================================================== */
+  function buildRail() {
+    rail.innerHTML = ORDER.map(id => {
+      const c = CHARACTERS[id];
+      const [fx, fy, zoom] = c.face;
+      return `<button class="party-rail__tab" type="button" role="tab" id="tab-${id}" data-member="${id}" aria-controls="member-panel">
+          <span class="party-rail__avatar" style="--face-x:${fx};--face-y:${fy};--face-zoom:${zoom}">
+            <img class="party-rail__avatar-art" src="${c.art}" alt="" width="1024" height="1536" decoding="async">
+          </span>
+          <span class="party-rail__text">
+            <span class="party-rail__name">${esc(c.short)}</span>
+            <span class="party-rail__meta">Lv ${c.level} · ${CLASSES[c.classId].label}</span>
+          </span>
+        </button>`;
+    }).join('');
+  }
+
+  function updateRail() {
+    for (const tab of rail.querySelectorAll('.party-rail__tab')) {
+      const on = tab.dataset.member === state.current;
+      tab.classList.toggle('is-selected', on);
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+    }
+    memberPanel.setAttribute('aria-labelledby', `tab-${state.current}`);
+  }
+
+  function renderPortrait(animate) {
+    const c = CHARACTERS[state.current];
+    portraitArt.src = c.art;
+    portraitArt.alt = c.alt;
+    identity.innerHTML = `
+      <p class="hero-portrait__class">${CLASSES[c.classId].label}</p>
+      <h2 class="hero-portrait__name">${esc(c.name)}</h2>
+      <div class="hero-portrait__level">
+        <p class="hero-portrait__level-line">Level <span class="hero-portrait__level-value">${c.level}</span></p>
+        <div class="ui-meter ui-meter--exp">
+          <span class="ui-meter__label">EXP</span>
+          <span class="ui-meter__track" aria-hidden="true"><span class="ui-meter__fill" style="--fill:${c.expProgress}"></span></span>
+          <span class="hero-portrait__exp-note">${fmt(c.expToNext)} to level ${c.level + 1}</span>
+        </div>
+      </div>`;
+    if (animate) {
+      animateIn(portraitArt, { x: 12, duration: '--duration-250' });
+      animateIn(identity, { x: 12, duration: '--duration-250' });
+    }
+  }
+
+  function renderStatus(previewEquip = null, previewItem = null) {
+    const id = state.current;
+    const c = CHARACTERS[id];
+    const now = computeStats(id, state.equipment);
+    const next = previewEquip ? computeStats(id, previewEquip) : null;
+    const delta = (group, k) => {
+      if (!next) return '';
+      const d = next[group][k] - now[group][k];
+      return d ? deltaHTML(d, { pct: PCT.has(k) }) : '';
+    };
+
+    statusPreview.innerHTML = previewItem ? `Preview · ${itemNameHTML(previewItem)}` : '';
+
+    const hpNow = Math.min(c.hp[0], now.vitals.hp);
+    const mpNow = Math.min(c.mp[0], now.vitals.mp);
+    const meter = (mod, label, value, fill, d = '') => `
+      <div class="ui-meter ui-meter--${mod}">
+        <span class="ui-meter__label">${label}</span>
+        <span class="ui-meter__track" aria-hidden="true"><span class="ui-meter__fill" style="--fill:${fill.toFixed(3)}"></span></span>
+        <span class="ui-meter__value">${value}</span>
+        <span class="ui-meter__delta">${d}</span>
+      </div>`;
+    const pool = (cur, max) =>
+      `<span class="ui-meter__now">${fmt(cur)}</span><span class="ui-meter__max"> / ${fmt(max)}</span>`;
+
+    const vitals = [
+      meter('hp', 'HP', pool(hpNow, now.vitals.hp), hpNow / now.vitals.hp, delta('vitals', 'hp')),
+      meter('mp', 'MP', pool(mpNow, now.vitals.mp), mpNow / now.vitals.mp, delta('vitals', 'mp')),
+      meter('surge', 'Surge', `<span class="ui-meter__now">${c.surge >= 100 ? 'Ready' : `${c.surge}%`}</span>`, c.surge / 100),
+    ].join('');
+
+    const rows = (group, keys) => keys.map(k => `
+      <div class="stat-list__row">
+        <dt class="stat-list__label">${LABEL[k]}</dt>
+        <dd class="stat-list__value">${now[group][k]}${PCT.has(k) ? '%' : ''}</dd>
+        <dd class="stat-list__delta">${delta(group, k)}</dd>
+      </div>`).join('');
+
+    const resist = ELEMENTS.map(el => {
+      const lv = now.resist[el.id];
+      const nv = next ? next.resist[el.id] : lv;
+      const mod = lv < 0 ? ' resist-grid__item--weak' : lv > 0 ? ' resist-grid__item--guarded' : '';
+      const word = lv === 0 ? '<span aria-hidden="true">—</span><span class="ui-visually-hidden">Normal</span>' : RESIST_WORD[lv];
+      const level = nv !== lv ? deltaHTML(nv - lv, { word: RESIST_WORD[nv], resist: true, compact: true }) : word;
+      return `<li class="resist-grid__item${mod}">
+          <span class="resist-grid__icon">${icon(el.icon)}</span>
+          <span class="resist-grid__name">${el.label}</span>
+          <span class="resist-grid__level">${level}</span>
+        </li>`;
+    }).join('');
+
+    statusBody.innerHTML = `
+      <div class="status-panel__vitals">${vitals}</div>
+      <div class="status-panel__columns">
+        <section class="status-panel__section" aria-labelledby="attr-title">
+          <h3 class="ui-heading ui-heading--section" id="attr-title">Attributes</h3>
+          <dl class="stat-list">${rows('attrs', ATTRS)}</dl>
+        </section>
+        <section class="status-panel__section" aria-labelledby="combat-title">
+          <h3 class="ui-heading ui-heading--section" id="combat-title">Combat</h3>
+          <dl class="stat-list">${rows('combat', COMBAT)}</dl>
+        </section>
+      </div>
+      <section class="status-panel__section" aria-labelledby="resist-title">
+        <h3 class="ui-heading ui-heading--section" id="resist-title">Resistances</h3>
+        <ul class="resist-grid">${resist}</ul>
+      </section>`;
+  }
+
+  function renderSlots() {
+    const c = CHARACTERS[state.current];
+    slotsList.innerHTML = SLOTS.map(slot => {
+      const itemId = state.equipment[c.id][slot.id];
+      const item = itemId ? ITEMS[itemId] : null;
+      const hasNew = candidatesFor(c.id, slot.id).some(it => state.newItems.has(it.id) && !lockReason(it, c));
+      return `<li>
+        <button class="equip-slot${item ? '' : ' equip-slot--empty'}" type="button" data-slot="${slot.id}">
+          ${shard('equip-slot__shard')}
+          <span class="equip-slot__icon">${icon(slotIcon(slot, c))}</span>
+          <span class="equip-slot__text">
+            <span class="equip-slot__label">${slot.label}</span>
+            <span class="equip-slot__item">${item ? itemNameHTML(item) : 'Nothing equipped'}</span>
+          </span>
+          <span class="equip-slot__aside">
+            ${hasNew ? '<span class="ui-badge ui-badge--new">New</span>' : ''}
+            ${item ? `<span class="equip-slot__stat">${headline(item)}</span>` : ''}
+          </span>
+        </button>
+      </li>`;
+    }).join('');
+  }
+
+  function renderSlotDetail(slotId) {
+    state.detailSlot = slotId;
+    const slot = SLOT_BY_ID[slotId];
+    const itemId = state.equipment[state.current][slotId];
+    const item = itemId ? ITEMS[itemId] : null;
+    if (!item) {
+      slotDetail.innerHTML = `<div class="item-detail">
+          <p class="item-detail__meta">${slot.label}</p>
+          <p class="item-detail__empty">Nothing is equipped here. Choose the slot to see what in your pack fits it.</p>
+        </div>`;
+      return;
+    }
+    slotDetail.innerHTML = `<div class="item-detail">
+        <p class="item-detail__meta">${slot.label} · ${RARITY[item.rarity].label} ${itemNoun(item)}</p>
+        <h3 class="item-detail__name">${itemNameHTML(item)}</h3>
+        <p class="item-detail__flavor">${esc(item.flavor)}</p>
+        ${bonusesHTML(item)}
+      </div>`;
+  }
+
+  function optionHTML(item, baseline) {
+    const c = CHARACTERS[state.current];
+    const locked = lockReason(item, c);
+    const owner = ownerOf(item.id);
+    const selected = item.id === state.selectedItem;
+    const badges = [];
+    if (state.newItems.has(item.id)) badges.push('<span class="ui-badge ui-badge--new">New</span>');
+    if (owner && owner.charId !== c.id) {
+      badges.push(`<span class="ui-badge ui-badge--worn">${icon('i-person', 'xs')}<span class="ui-visually-hidden">Worn by </span>${esc(CHARACTERS[owner.charId].short)}</span>`);
+    } else if (owner) {
+      badges.push(`<span class="ui-badge ui-badge--worn"><span class="ui-visually-hidden">Worn in </span>${SLOT_BY_ID[owner.slotId].label}</span>`);
+    }
+
+    let aside;
+    if (locked) {
+      aside = `<span class="ui-badge ui-badge--locked">${icon('i-lock', 'xs')}Locked</span>`;
+    } else {
+      const diff = diffStats(baseline, computeStats(c.id, previewFor(item.id)));
+      const pri = item.type === 'weapon' ? [item.stats.matk ? 'matk' : 'atk']
+        : item.type === 'accessory' ? [] : ['def', 'mdef'];
+      const largest = list => [...list].sort((p, q) => Math.abs(q.delta) - Math.abs(p.delta))[0];
+      let d = largest(diff.filter(x => pri.includes(x.key)));
+      if (!d) d = largest(diff.filter(x => x.kind === 'stat'));
+      if (!d) d = diff.find(x => x.kind === 'resist');
+      if (!d) aside = 'No change';
+      else if (d.kind === 'resist') aside = `${deltaHTML(d.delta, { word: RESIST_WORD[d.to], resist: true, compact: true })}<span class="equip-option__delta-label">${d.short}</span>`;
+      else aside = `${deltaHTML(d.delta, { pct: PCT.has(d.key), compact: true })}<span class="equip-option__delta-label">${SHORT[d.key]}</span>`;
+    }
+
+    return `<li class="equip-option${selected ? ' is-selected' : ''}" role="option"
+        id="opt-${item.id}" data-item="${item.id}" aria-selected="${selected}"${locked ? ' aria-disabled="true"' : ''} tabindex="${selected ? 0 : -1}">
+        ${shard('equip-option__shard')}
+        <span class="equip-option__name">${itemNameHTML(item, { locked: Boolean(locked) })}</span>
+        <span class="equip-option__badges">${badges.join('')}</span>
+        <span class="equip-option__delta">${aside}</span>
+      </li>`;
+  }
+
+  function renderPicker() {
+    const c = CHARACTERS[state.current];
+    const slot = SLOT_BY_ID[state.pickerSlot];
+    const currentId = state.equipment[c.id][slot.id];
+    const current = currentId ? ITEMS[currentId] : null;
+    const cands = candidatesFor(c.id, slot.id);
+    const baseline = computeStats(c.id, state.equipment);
+
+    const list = cands.length
+      ? `<ul class="equip-picker__list" role="listbox" id="picker-list" aria-labelledby="picker-title">${cands.map(it => optionHTML(it, baseline)).join('')}</ul>`
+      : `<p class="equip-picker__empty">Nothing else in the pack fits this slot. Gear found on the road, or bought in Halvard’s markets, will show up here.</p>`;
+
+    pickerView.innerHTML = `
+      <div class="equip-picker">
+        <div class="equip-picker__head">
+          <button class="ui-button ui-button--quiet ui-button--small" type="button" data-action="back" aria-label="Back to equipment">
+            ${icon('i-back', 'sm')}Back
+          </button>
+          <h2 class="ui-heading ui-heading--panel" id="picker-title">${PICKER_TITLE[slot.type]}</h2>
+        </div>
+        <div class="equip-picker__current">
+          <div class="equip-picker__current-text">
+            <span class="ui-badge ui-badge--equipped">${icon('i-check', 'xs')}${slot.label} · equipped</span>
+            ${current
+              ? `<span class="equip-picker__current-name">${itemNameHTML(current)}</span>`
+              : '<span class="equip-picker__current-name equip-picker__current-name--empty">Nothing equipped</span>'}
+          </div>
+          ${current ? `<button class="ui-button ui-button--quiet ui-button--small" type="button" data-action="unequip" aria-label="Unequip ${esc(current.name)}">Unequip</button>` : ''}
+        </div>
+        ${list}
+        <div class="equip-picker__detail"></div>
+      </div>`;
+    renderPickerDetail();
+  }
+
+  function renderPickerDetail() {
+    const host = pickerView.querySelector('.equip-picker__detail');
+    if (!host) return;
+    const item = state.selectedItem ? ITEMS[state.selectedItem] : null;
+    if (!item) {
+      host.hidden = true;
+      renderStatus(null);
+      return;
+    }
+    host.hidden = false;
+    const c = CHARACTERS[state.current];
+    const slot = SLOT_BY_ID[state.pickerSlot];
+    const locked = lockReason(item, c);
+    const currentId = state.equipment[c.id][slot.id];
+    const owner = ownerOf(item.id);
+
+    let body;
+    const notes = [];
+    if (locked) {
+      body = bonusesHTML(item);
+      notes.push(`<p class="item-detail__note item-detail__note--locked">${icon('i-lock', 'sm')}${esc(locked)}</p>`);
+      renderStatus(null);
+    } else {
+      const preview = previewFor(item.id);
+      const diff = diffStats(computeStats(c.id, state.equipment), computeStats(c.id, preview));
+      body = diff.length
+        ? `<dl class="item-detail__changes">${diff.map(changeRowHTML).join('')}</dl>`
+        : `<p class="item-detail__empty">No change to ${esc(c.short)}’s stats.</p>`;
+      if (owner && owner.charId !== c.id) {
+        const other = CHARACTERS[owner.charId];
+        notes.push(`<p class="item-detail__note item-detail__note--warning">${icon('i-warning', 'sm')}Taken from ${esc(other.short)}, who will have nothing in ${SLOT_BY_ID[owner.slotId].label}.</p>`);
+      } else if (owner) {
+        notes.push(`<p class="item-detail__note">${icon('i-swap', 'sm')}Moves over from ${SLOT_BY_ID[owner.slotId].label}, leaving it empty.</p>`);
+      }
+      notes.push(currentId
+        ? `<p class="item-detail__note">${icon('i-swap', 'sm')}Replaces ${esc(ITEMS[currentId].name)}, which goes back to the pack.</p>`
+        : `<p class="item-detail__note">${icon('i-swap', 'sm')}Fills the empty ${slot.label} slot.</p>`);
+      renderStatus(preview, item);
+    }
+
+    host.innerHTML = `<div class="item-detail" id="picker-detail">
+        <p class="item-detail__meta">${RARITY[item.rarity].label} ${itemNoun(item)}</p>
+        <h3 class="item-detail__name">${itemNameHTML(item, { locked: Boolean(locked) })}</h3>
+        <p class="item-detail__flavor">${esc(item.flavor)}</p>
+        ${body}
+        ${notes.join('')}
+        <div class="item-detail__actions">
+          <button class="ui-button ui-button--primary ui-button--block" type="button" data-action="equip"${locked ? ' disabled' : ''}>
+            Equip ${esc(item.name)}
+          </button>
+        </div>
+      </div>`;
+  }
+
+  function changeRowHTML(d) {
+    if (d.kind === 'resist') {
+      return `<div class="item-detail__change">
+          <dt class="item-detail__change-label">${d.label}</dt>
+          <dd class="item-detail__values"><span class="item-detail__from">${RESIST_WORD[d.from]} → </span>${RESIST_WORD[d.to]}</dd>
+          <dd class="item-detail__delta">${deltaHTML(d.delta, { word: '', resist: true })}</dd>
+        </div>`;
+    }
+    const pct = PCT.has(d.key) ? '%' : '';
+    return `<div class="item-detail__change">
+        <dt class="item-detail__change-label">${d.label}</dt>
+        <dd class="item-detail__values"><span class="item-detail__from">${fmt(d.from)}${pct} → </span>${fmt(d.to)}${pct}</dd>
+        <dd class="item-detail__delta">${deltaHTML(d.delta, { pct: Boolean(pct) })}</dd>
+      </div>`;
+  }
+
+  function renderPrompts() {
+    const hints = state.view === 'picker'
+      ? [[['↑', '↓'], 'Compare'], [['Enter'], 'Equip'], [['Esc'], 'Back']]
+      : [[['Q', 'E'], 'Switch member'], [['↑', '↓'], 'Move'], [['Enter'], 'Choose slot']];
+    if (state.undo) hints.push([['Z'], 'Undo']);
+    promptBar.innerHTML = hints.map(([keys, label]) =>
+      `<span class="prompt-bar__hint">${keys.map(k => `<kbd class="ui-key">${k}</kbd>`).join('')}<span class="prompt-bar__label">${label}</span></span>`).join('');
+  }
+
+  function renderMember(animate) {
+    updateRail();
+    renderPortrait(animate);
+    renderStatus(null);
+    renderSlots();
+    renderSlotDetail(state.detailSlot);
+    renderPrompts();
+  }
+
+  /* ======================================================================
+     Actions
+     ====================================================================== */
+  const slotButton = slotId => slotsList.querySelector(`.equip-slot[data-slot="${slotId}"]`);
+
+  function selectMember(id, { focusTab = false } = {}) {
+    if (!CHARACTERS[id] || id === state.current) return;
+    const active = document.activeElement;
+    let focusSlot = active?.closest?.('.equip-slot')?.dataset.slot ?? null;
+    if (state.view === 'picker') {
+      if (pickerView.contains(active)) focusSlot = state.pickerSlot;
+      closePicker({ animate: false });
+    }
+    state.current = id;
+    renderMember(true);
+    if (focusTab) rail.querySelector(`#tab-${id}`).focus();
+    else if (focusSlot) slotButton(focusSlot)?.focus();
+  }
+
+  function cycleMember(dir) {
+    const i = ORDER.indexOf(state.current);
+    const onRail = rail.contains(document.activeElement);
+    selectMember(ORDER[(i + dir + ORDER.length) % ORDER.length], { focusTab: onRail });
+  }
+
+  function openPicker(slotId) {
+    const c = CHARACTERS[state.current];
+    state.view = 'picker';
+    state.pickerSlot = slotId;
+    state.seen.clear();
+    const cands = candidatesFor(c.id, slotId);
+    // Opening another slot means the player has moved on: close the undo window
+    // rather than let the toast sit over this picker's Equip button.
+    if (toast.classList.contains('is-visible')) hideToast();
+    const first = cands.find(it => !lockReason(it, c)) ?? cands[0] ?? null;
+    state.selectedItem = first ? first.id : null;
+    if (first) state.seen.add(first.id);
+    renderPicker();
+    slotsView.hidden = true;
+    pickerView.hidden = false;
+    animateIn(pickerView, { x: 8 });
+    const target = pickerView.querySelector('.equip-option.is-selected') ?? pickerView.querySelector('[data-action="back"]');
+    target?.focus({ preventScroll: true });
+    renderPrompts();
+  }
+
+  function closePicker({ focusSlot = null, animate = true } = {}) {
+    if (state.view !== 'picker') return;
+    for (const id of state.seen) state.newItems.delete(id);
+    state.seen.clear();
+    const slotId = state.pickerSlot;
+    state.view = 'slots';
+    state.pickerSlot = null;
+    state.selectedItem = null;
+    pickerView.hidden = true;
+    pickerView.innerHTML = '';
+    slotsView.hidden = false;
+    renderSlots();
+    renderSlotDetail(slotId ?? state.detailSlot);
+    renderStatus(null);
+    renderPrompts();
+    if (animate) animateIn(slotsView, { x: -8 });
+    if (focusSlot) slotButton(focusSlot)?.focus();
+  }
+
+  function selectOption(itemId) {
+    const list = pickerView.querySelector('.equip-picker__list');
+    if (!list || !ITEMS[itemId]) return;
+    state.selectedItem = itemId;
+    state.seen.add(itemId);
+    for (const opt of list.querySelectorAll('.equip-option')) {
+      const on = opt.dataset.item === itemId;
+      opt.classList.toggle('is-selected', on);
+      opt.setAttribute('aria-selected', String(on));
+      opt.tabIndex = on ? 0 : -1;
+      if (on) {
+        opt.focus({ preventScroll: true });
+        opt.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    renderPickerDetail();
+  }
+
+  function commit(nextEquipment, message) {
+    state.undo = structuredClone(state.equipment);
+    state.equipment = nextEquipment;
+    const slotId = state.pickerSlot;
+    closePicker({ focusSlot: slotId });
+    showToast(message, true);
+  }
+
+  function equipSelected() {
+    const c = CHARACTERS[state.current];
+    const item = state.selectedItem ? ITEMS[state.selectedItem] : null;
+    if (!item || lockReason(item, c)) return;
+    const prevId = state.equipment[c.id][state.pickerSlot];
+    const owner = ownerOf(item.id);
+    let msg = `Equipped ${item.name}.`;
+    if (owner && owner.charId !== c.id) msg += ` Taken from ${CHARACTERS[owner.charId].short}.`;
+    if (prevId) msg += ` ${ITEMS[prevId].name} went back to the pack.`;
+    commit(previewFor(item.id), msg);
+  }
+
+  function unequipCurrent() {
+    const c = CHARACTERS[state.current];
+    const prevId = state.equipment[c.id][state.pickerSlot];
+    if (!prevId) return;
+    commit(applyEquip(state.equipment, c.id, state.pickerSlot, null), `Unequipped ${ITEMS[prevId].name}. It went back to the pack.`);
+  }
+
+  function undo() {
+    if (!state.undo) return;
+    const hadFocus = toast.contains(document.activeElement);
+    state.equipment = state.undo;
+    state.undo = null;
+    if (state.view === 'picker') closePicker({ animate: false });
+    renderStatus(null);
+    renderSlots();
+    renderSlotDetail(state.detailSlot);
+    showToast('Change undone. The gear is back where it was.', false);
+    if (hadFocus) slotButton(state.detailSlot)?.focus();
+  }
+
+  /* ---------- Toast ---------- */
+  const TOAST_MS = 6000;
+  let toastTimer = null;
+  let toastHeld = false;
+
+  function showToast(message, undoable) {
+    toastActions.hidden = !undoable;
+    toast.setAttribute('aria-hidden', 'false');
+    toast.classList.add('is-visible');
+    toastMessage.textContent = '';
+    requestAnimationFrame(() => { toastMessage.textContent = message; });
+    scheduleToastHide();
+    renderPrompts();
+  }
+
+  function scheduleToastHide() {
+    clearTimeout(toastTimer);
+    if (!toastHeld) toastTimer = setTimeout(hideToast, TOAST_MS);
+  }
+
+  function hideToast() {
+    clearTimeout(toastTimer);
+    if (toast.contains(document.activeElement)) slotButton(state.detailSlot)?.focus();
+    toast.classList.remove('is-visible');
+    toast.setAttribute('aria-hidden', 'true');
+    state.undo = null;
+    renderPrompts();
+  }
+
+  toast.addEventListener('pointerenter', () => { toastHeld = true; clearTimeout(toastTimer); });
+  toast.addEventListener('pointerleave', () => { toastHeld = false; scheduleToastHide(); });
+  toast.addEventListener('focusin', () => { toastHeld = true; clearTimeout(toastTimer); });
+  toast.addEventListener('focusout', e => {
+    if (toast.contains(e.relatedTarget)) return;
+    toastHeld = false;
+    scheduleToastHide();
+  });
+  toast.addEventListener('click', e => {
+    if (e.target.closest('[data-action="undo"]')) undo();
+  });
+
+  /* ======================================================================
+     Events
+     ====================================================================== */
+  rail.addEventListener('click', e => {
+    const tab = e.target.closest('.party-rail__tab');
+    if (tab) selectMember(tab.dataset.member, { focusTab: true });
+  });
+  rail.addEventListener('keydown', e => {
+    const i = ORDER.indexOf(state.current);
+    const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: ORDER.length - 1 };
+    if (!(e.key in map)) return;
+    e.preventDefault();
+    selectMember(ORDER[(map[e.key] + ORDER.length) % ORDER.length], { focusTab: true });
+  });
+
+  slotsList.addEventListener('focusin', e => {
+    const btn = e.target.closest('.equip-slot');
+    if (btn && btn.dataset.slot !== state.detailSlot) renderSlotDetail(btn.dataset.slot);
+  });
+  slotsList.addEventListener('pointerover', e => {
+    const btn = e.target.closest('.equip-slot');
+    if (btn && e.pointerType === 'mouse' && btn.dataset.slot !== state.detailSlot) renderSlotDetail(btn.dataset.slot);
+  });
+  slotsList.addEventListener('keydown', e => {
+    if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
+    const btns = [...slotsList.querySelectorAll('.equip-slot')];
+    let i = btns.indexOf(document.activeElement);
+    if (i < 0) return;
+    e.preventDefault();
+    if (e.key === 'Home') i = 0;
+    else if (e.key === 'End') i = btns.length - 1;
+    else i = (i + (e.key === 'ArrowDown' ? 1 : -1) + btns.length) % btns.length;
+    btns[i].focus();
+  });
+
+  equipPanel.addEventListener('click', e => {
+    const action = e.target.closest('[data-action]');
+    if (action) {
+      const a = action.dataset.action;
+      if (a === 'back') closePicker({ focusSlot: state.pickerSlot });
+      else if (a === 'unequip') unequipCurrent();
+      else if (a === 'equip') equipSelected();
+      return;
+    }
+    const slot = e.target.closest('.equip-slot');
+    if (slot) { openPicker(slot.dataset.slot); return; }
+    const opt = e.target.closest('.equip-option');
+    if (opt) selectOption(opt.dataset.item);
+  });
+  equipPanel.addEventListener('dblclick', e => {
+    const opt = e.target.closest('.equip-option');
+    if (opt && opt.getAttribute('aria-disabled') !== 'true') equipSelected();
+  });
+
+  pickerView.addEventListener('keydown', e => {
+    const opt = e.target.closest('.equip-option');
+    if (!opt) return;
+    const opts = [...pickerView.querySelectorAll('.equip-option')];
+    let i = opts.indexOf(opt);
+    switch (e.key) {
+      case 'ArrowDown': i = (i + 1) % opts.length; break;
+      case 'ArrowUp': i = (i - 1 + opts.length) % opts.length; break;
+      case 'Home': i = 0; break;
+      case 'End': i = opts.length - 1; break;
+      case 'Enter': e.preventDefault(); equipSelected(); return;
+      case ' ': e.preventDefault(); selectOption(opt.dataset.item); return;
+      default: return;
+    }
+    e.preventDefault();
+    selectOption(opts[i].dataset.item);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === 'q') { e.preventDefault(); cycleMember(-1); }
+    else if (k === 'e') { e.preventDefault(); cycleMember(1); }
+    else if (k === 'z' && state.undo) { e.preventDefault(); undo(); }
+    else if (e.key === 'Escape' && state.view === 'picker') { e.preventDefault(); closePicker({ focusSlot: state.pickerSlot }); }
+  });
+
+  /* ======================================================================
+     Start
+     ====================================================================== */
+  buildRail();
+  renderMember(false);
+})();
+</script>
+</body>
+</html>

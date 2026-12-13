@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Kestrel CRM — Layout Primitives
+   Each primitive owns one spatial job and composes by nesting.
+   ========================================================================== */
+
+@layer layout {
+  /* Vertical rhythm via parent gap */
+  .layout-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .layout-stack--loose {
+    gap: var(--space-6);
+  }
+
+  /* Horizontal wrapping cluster */
+  .layout-cluster {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  /* Form two-column grid (collapses intrinsically on narrow widths) */
+  .layout-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  /* Primary application shell: fixed rail + fluid main workspace */
+  .layout-shell {
+    display: grid;
+    grid-template-columns: var(--nav-width) minmax(0, 1fr);
+    min-height: 100dvh;
+  }
+
+  .layout-shell__rail {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    background-color: var(--color-surface-alt);
+    border-right: 1px solid var(--color-border); /* pixel-aligned hairline */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    z-index: var(--z-sticky);
+  }
+
+  .layout-shell__workspace {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layout-shell__mobile-bar {
+    display: none;
+  }
+
+  /* Asymmetric Contact Dossier: wide activity canvas + narrower facts rail */
+  .layout-dossier {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--dossier-rail-width);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .layout-dossier__primary {
+    min-width: 0;
+  }
+
+  .layout-dossier__aside {
+    min-width: 0;
+    position: sticky;
+    top: var(--space-5);
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--color-border); /* pixel-aligned hairline */
+  }
+
+  /* Breakpoint: dossier collapses before rail gets cramped */
+  @media (max-width: 66rem) {
+    .layout-dossier {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+
+    .layout-dossier__aside {
+      position: static;
+      padding-left: 0;
+      padding-top: var(--space-5);
+      border-left: 0;
+      border-top: 1px solid var(--color-border); /* pixel-aligned hairline */
+    }
+  }
+
+  /* Breakpoint: sidebar collapses to slide-in drawer + compact sticky header */
+  @media (max-width: 56rem) {
+    .layout-shell {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .layout-shell__mobile-bar {
+      position: sticky;
+      top: 0;
+      z-index: var(--z-sticky);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-2) var(--space-4);
+      min-height: var(--hit-min);
+      background-color: var(--color-surface-sticky);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border); /* pixel-aligned hairline */
+    }
+
+    .layout-shell__rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: min(82vw, 18rem);
+      z-index: var(--z-modal);
+      transform: translateX(-100%);
+      transition: transform var(--duration-250) var(--ease-out);
+      visibility: hidden;
+    }
+
+    .layout-shell__rail.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+  }
+}

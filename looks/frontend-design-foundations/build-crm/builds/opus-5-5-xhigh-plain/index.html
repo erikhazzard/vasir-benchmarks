@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay CRM</title>
+  <script>
+    // Apply a saved theme before first paint to avoid a flash.
+    try { var t = localStorage.getItem('relay-crm:theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="app">
+    <aside class="sidebar">
+      <a class="brand" href="#/contacts" aria-label="Relay CRM home">
+        <svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true">
+          <rect class="brand-mark-bg" width="28" height="28" rx="7"/>
+          <path d="M10 20V8h5a4 4 0 0 1 0 8h-5m5.5 0l3.5 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-name">Relay</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a class="nav-link" href="#/contacts" data-nav="contacts">
+          <span data-icon="users"></span><span class="nav-label">Contacts</span>
+          <span class="nav-count" id="nav-count-contacts"></span>
+        </a>
+        <a class="nav-link" href="#/pipeline" data-nav="pipeline">
+          <span data-icon="kanban"></span><span class="nav-label">Pipeline</span>
+          <span class="nav-count" id="nav-count-pipeline"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="side-btn" type="button" id="theme-toggle"></button>
+        <button class="side-btn" type="button" id="reset-data">
+          <span data-icon="reset"></span><span>Reset demo data</span>
+        </button>
+        <div class="me" id="me"></div>
+      </div>
+    </aside>
+
+    <main id="main" tabindex="-1"></main>
+  </div>
+
+  <dialog id="drawer" class="drawer" aria-labelledby="drawer-title"></dialog>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,2639 @@
+{
+ "skill": "frontend-design-foundations",
+ "case": "build-fantasy-rpg-character-screen",
+ "title": "A Final Fantasy inspired character screen",
+ "task": "Make me a UI for a Final Fantasy inspired fantasy RPG character screen",
+ "date": "2026-11-17",
+ "dimensions": [
+  "clear",
+  "crafted",
+  "distinct",
+  "complete",
+  "glance"
+ ],
+ "shots": [
+  {
+   "name": "desktop",
+   "title": "As it opens, 1440 by 900"
+  },
+  {
+   "name": "large",
+   "title": "As it opens, 1920 by 1080"
+  },
+  {
+   "name": "phone",
+   "title": "On a phone, 390 wide"
+  }
+ ],
+ "pairs": [
+  {
+   "slug": "6-2-astra-ultra",
+   "label": "Astra 6.2 ultra",
+   "model": "codex:gpt-6.2-astra@ultra",
+   "without": {
+    "key": "6-2-astra-ultra-plain",
+    "open": "Everveil Chronicles.html",
+    "minutes": 11.6,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-astra-ultra-skill",
+    "open": "index.html",
+    "minutes": 14.4,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/interface/app.md",
+     "references/game-ui.md",
+     "references/html-css/references/shadows.md",
+     "references/motion.md",
+     "references/interface/interface.md",
+     "references/html-css/html-css.md",
+     "references/typography.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 78,
+      "crafted": 84,
+      "distinct": 81,
+      "complete": 68,
+      "glance": 72
+     },
+     "with": {
+      "clear": 75,
+      "crafted": 80,
+      "distinct": 79,
+      "complete": 66,
+      "glance": 72
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 85,
+      "crafted": 91,
+      "distinct": 92,
+      "complete": 79,
+      "glance": 80
+     },
+     "with": {
+      "clear": 84,
+      "crafted": 92,
+      "distinct": 91,
+      "complete": 82,
+      "glance": 78
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 84,
+      "crafted": 90,
+      "distinct": 89,
+      "complete": 75,
+      "glance": 71
+     },
+     "with": {
+      "clear": 81,
+      "crafted": 85,
+      "distinct": 88,
+      "complete": 75,
+      "glance": 65
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Both builds are polished, well-themed RPG character screens with nearly the same structure, but the second puts vitals and attributes together in one left column, moves the lore text behind a 'Character story' button, and balances the right side with equipment and party, so the numbers a player checks between fights are easier to scan. On the phone, the second also shows attributes and a compact 2x2 equipment grid near the top, while the first spends that space on bio and party, so only the weapon shows before scrolling and the attributes come further down."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "The first build has a fuller, more balanced desktop layout: name, vitals and a readable list of attributes fill the left column, and equipment and party sit together on the right, so a quick look shows the whole character. The second is just as polished and adds flavor text and a character pager, but it leaves large empty gaps on the left and below the attributes at both desktop sizes, and its phone view pushes equipment below the fold with stat numbers pressed against the armor art."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First pairs cohesive fantasy styling with readable stats and equipment, making the character easier to assess between fights across screen sizes. Its phone layout shows attributes and all four equipment slots, while second spends most of that space on the portrait and biography, pushing essential information below view."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second combines cohesive fantasy styling with an easier desktop scan: vitals and attributes sit together, while equipment and party have clear groups. Its phone layout shows all six attributes and four equipment slots, while first’s portrait, lore, and party strip push essential between-fight information below the supplied view."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second build has stronger information architecture and RPG polish across desktop and widescreen, grouping vitals with attributes on the left and equipment with the active party on the right while avoiding the first build's vertical dead space, over-stretched equipment cards, redundant center pagination over the artwork, and dashboard-like icons. On mobile, its responsive two-column attributes and 2x2 equipment grid surface HP, MP, all six stats, and all four gear slots cleanly above the fold, whereas the first build overlays low-contrast numbers and flavor prose onto bright armor highlights and pushes attributes and most equipment off-screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First keeps every character stat (level, vitals, and all six attributes) in one unified, high-contrast column with balanced left-right framing across 1440px and 1920px, whereas second splits attributes across the screen over Kael's ornate cloak and leaves an awkward vertical void above the party switcher on the large display. On mobile, first adapts attributes and all four equipment slots into compact grids so a player can check their full build at a glance, while second lets bright silver armor obscure its italic bio and MP figures and pushes all attributes and most gear off-screen."
+    }
+   ]
+  },
+  {
+   "slug": "6-2-astra-xhigh",
+   "label": "Astra 6.2 xhigh",
+   "model": "codex:gpt-6.2-astra@xhigh",
+   "without": {
+    "key": "6-2-astra-xhigh-plain",
+    "open": "Aetherfall Chronicles.html",
+    "minutes": 11.1,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-astra-xhigh-skill",
+    "open": "index.html",
+    "minutes": 13.9,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/typography.md",
+     "references/interface/app.md",
+     "references/motion.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 81,
+      "distinct": 77,
+      "complete": 70,
+      "glance": 65
+     },
+     "with": {
+      "clear": 75,
+      "crafted": 81,
+      "distinct": 73,
+      "complete": 66,
+      "glance": 68
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 83,
+      "crafted": 90,
+      "distinct": 89,
+      "complete": 82,
+      "glance": 76
+     },
+     "with": {
+      "clear": 81,
+      "crafted": 89,
+      "distinct": 91,
+      "complete": 79,
+      "glance": 68
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 79,
+      "crafted": 77,
+      "distinct": 86,
+      "complete": 72,
+      "glance": 68
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 86,
+      "distinct": 88,
+      "complete": 72,
+      "glance": 56
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "The first build feels like an actual game menu: a dark gilded frame, hero art with HP, MP and EXP laid over it, and a party strip for switching between members, which is how a player checks the party between fights. The second is cleaner and its stat columns are easier to read at a glance, but its light editorial look reads more like a web page than a game screen, it has no party view, and its phone layout gets crowded in the tab bar and hero text."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second looks like a real in-game menu: HP, MP and EXP sit on the hero portrait, attributes and equipment sit in tidy panels beside it, and a party row and character switcher let the player check the whole team between fights, all on one screen at 1440. The first is beautifully made, with its watercolor, parchment look and well-ordered stat columns, but it reads more like an editorial dossier page about one character than a game screen, and its large hero banner pushes the useful stats down."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second feels like a cohesive RPG menu, with health and mana beside the character and clearly grouped attributes, equipment, and party members. The first’s oversized introduction pushes vital statistics farther down, especially on phone, making a quick check between fights harder."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "First keeps HP/MP prominent and brings attributes, equipment, and the active party into one cohesive desktop overview, supporting quick checks between fights. Second’s watercolor presentation is beautiful, but its large portrait and biography push practical combat information farther down, especially on phone."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second is far easier to scan at a glance between fights, placing high-contrast HP, MP, EXP-to-level, combat attributes, and four gear slots in clean columns beneath a bespoke full-bleed watercolor banner instead of tucking dim vitals over dark portrait art. Although first adds a welcome party switcher, second executes its craft and responsiveness much more cleanly, avoiding first's clipped footer hints at 1440×900 and its cramped mobile layout where overlaid text collides with armor and narrow side-by-side cards wrap and cut off."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First delivers far stronger at-a-glance clarity and cohesion, pairing classic watercolor-and-parchment Final Fantasy art direction with crisp contrast, explicit EXP-to-next-level progress, an effortlessly scannable attribute list, and clean adaptation from 1440px desktop down to phone. While second earns points for its dark in-game menu feel and active party strip, it clips its bottom keybind footer in half at 1440x900, lets bright armor collide with the character's name, level, and vitals on mobile, and squeezes Equipment into a cramped half-width mobile card."
+    }
+   ]
+  },
+  {
+   "slug": "6-2-sol-xhigh",
+   "label": "Sol 6.2 xhigh",
+   "model": "codex:gpt-6.2-sol@xhigh",
+   "without": {
+    "key": "6-2-sol-xhigh-plain",
+    "open": "index.html",
+    "minutes": 10.6,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-2-sol-xhigh-skill",
+    "open": "index.html",
+    "minutes": 14.2,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 81,
+      "distinct": 74,
+      "complete": 64,
+      "glance": 60
+     },
+     "with": {
+      "clear": 70,
+      "crafted": 79,
+      "distinct": 72,
+      "complete": 60,
+      "glance": 64
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 82,
+      "crafted": 89,
+      "distinct": 90,
+      "complete": 79,
+      "glance": 70
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 87,
+      "distinct": 83,
+      "complete": 74,
+      "glance": 66
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 78,
+      "crafted": 86,
+      "distinct": 83,
+      "complete": 64,
+      "glance": 58
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 88,
+      "distinct": 84,
+      "complete": 73,
+      "glance": 64
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First reads more like a Final Fantasy menu: it has a crystal crest, a Dark Knight job, Spirit and Luck stats, gil and play time, and an active quest card, and its large serif attribute numbers and HP/MP/EXP bars can be read at a glance on desktop and phone. Second is calm and well made, but its stats panel is mostly empty below a small equipped-weapon row, its small attribute grid has less impact, and on the phone its tabs sit oddly below the portrait."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Second feels more like a Final Fantasy menu: it has a Dark Knight hero, a play-time clock, a level badge, an active quest card and a full attribute column with large numbers, and its panels are filled while first leaves empty space under the weapon and the party list. First is cleaner and easier to read, with bigger vital labels and a useful equipped-weapon summary, but it looks like generic dark-fantasy styling, and on phone its tabs end up below the portrait instead of at the top."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second’s cohesive violet palette, ornate framing, and character art feel more specifically Final Fantasy-inspired, with clear party selection and an orderly stats panel. Its phone layout also keeps navigation near the top and shows HP and MP, while the first pushes essential vitals below the visible screen."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "First’s luminous palette, ornate framing, and character art feel more distinctly Final Fantasy, with clear party selection and easily scanned attribute values. Second adds a useful weapon summary, but first keeps navigation at the top on mobile and shows HP/MP sooner, better supporting a quick check between fights."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The first build captures a Final Fantasy RPG feel far better and balances all three desktop columns purposefully—pairing scannable stats with an active quest card, play time, a prominent level badge, and an explicit EXP-to-next-level readout—whereas the second leaves large empty voids at the bottom of both side columns. On mobile, the first keeps navigation tabs at the top and shows HP and MP above the fold for quick between-fight checks, while the second spends space on a redundant header, drops its tabs beneath the portrait, and pushes every vital stat off-screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Aetherfall feels unmistakably Final Fantasy and uses the whole canvas more purposefully across desktop and large viewports, pairing a balancing active-quest card and playtime header with larger, easier-to-scan attributes, a prominent level badge, and unambiguous XP-to-next-level figures. On mobile it also keeps primary navigation at the top and surfaces the character's level, HP, and MP above the fold, whereas Eidolon Chronicles buries its tabs beneath the portrait and pushes every vital stat off-screen despite having thicker desktop bars and an equipped-weapon preview."
+    }
+   ]
+  },
+  {
+   "slug": "6-astra-ultra",
+   "label": "Astra ultra",
+   "model": "codex:gpt-6-astra@ultra",
+   "without": {
+    "key": "6-astra-ultra-plain",
+    "open": "aetheria/dist/index.html",
+    "minutes": 19.2,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-astra-ultra-skill",
+    "open": "aetherfall/dist/index.html",
+    "minutes": 17.3,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/interface/app.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 71,
+      "distinct": 70,
+      "complete": 78,
+      "glance": 63
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 79,
+      "distinct": 74,
+      "complete": 80,
+      "glance": 66
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 77,
+      "crafted": 81,
+      "distinct": 88,
+      "complete": 83,
+      "glance": 65
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 85,
+      "distinct": 90,
+      "complete": 77,
+      "glance": 72
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 75,
+      "crafted": 65,
+      "distinct": 84,
+      "complete": 79,
+      "glance": 55
+     },
+     "with": {
+      "clear": 77,
+      "crafted": 76,
+      "distinct": 84,
+      "complete": 78,
+      "glance": 66
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build is easier to read at a glance: the name, HP/MP/EXP bars, attributes and equipment are set in large, crisp type around a striking full-height portrait, and the phone version stacks cleanly. The second build covers a bit more, with a party bar, loadouts and key hints, but much of its text is tiny, the 'Sentinel of the Dawn' label runs across the hero's head, and the phone view squeezes the stats into a narrow column with the HP and MP bars running into the art."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build has a clearer layout: the large character art sits in the middle, flanked by equipment on one side and attributes, elemental resistances and the limit break on the other, all in legible type that you can take in at a glance and that feels like this kind of game, and on a phone it stacks cleanly into one column. The first build covers more, including the party row and the experience bar, and fits everything on one desktop screen, but its labels are tiny and its phone layout squeezes the stats beside a cropped portrait so they crowd the image edge, while the second's only real flaw is that the limit-break card is cut off at the bottom of the 1440×900 view."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second combines convincing fantasy styling with a more useful desktop overview: resources, combat stats, equipment, and party readiness are visible together. Its phone columns feel cramped, but more essential information remains visible than in the first, where the oversized portrait pushes equipment and combat stats below the opening view."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The first makes a better between-fights overview, with vitals, limit charge, combat stats, equipment, and party status visible together on both desktop sizes. Despite some tiny labels, its phone layout also exposes substantially more useful information, while the second gives most of that view to the portrait."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build looks genuinely designed for a modern Final Fantasy RPG, seamlessly blending an unobstructed character portrait into clean game chrome while surfacing deeper combat readiness (derived stats, elemental resistances, and a named Limit Break) and stacking cleanly on mobile. Although the second build overflows the 1440x900 fold—clipping its Limit Break card and hiding a minimal party switcher—the first build is harder to ship because its title label overlaps Kael's face, its header mixes in SaaS chrome like an online user avatar, and its mobile layout jams stat numbers directly against a cropped portrait."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second feels genuinely built for a Final Fantasy player between fights, fitting the full overview cleanly inside 1440x900 with grouped HP/MP/segmented Limit Break vitals, richer equipment details and sub-tabs, keybind and playtime chrome, and a four-member party bar showing everyone's jobs and health at a glance. Although first blends its portrait more seamlessly and stacks far cleaner on mobile—whereas second overlaps a caption across Kael's face and cramps stats against the portrait at 390px—first cuts its Limit Break card and party switcher off the bottom of 1440x900 and reduces party status to tiny unlabeled thumbnails."
+    }
+   ]
+  },
+  {
+   "slug": "6-astra-xhigh",
+   "label": "Astra xhigh",
+   "model": "codex:gpt-6-astra@xhigh",
+   "without": {
+    "key": "6-astra-xhigh-plain",
+    "open": "aetheria/dist/index.html",
+    "minutes": 13.7,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-astra-xhigh-skill",
+    "open": "aether-character/dist/index.html",
+    "minutes": 17.5,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/typography.md",
+     "references/motion.md",
+     "references/interface/app.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 60,
+      "distinct": 72,
+      "complete": 70,
+      "glance": 57
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 78,
+      "distinct": 72,
+      "complete": 74,
+      "glance": 62
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 62,
+      "distinct": 88,
+      "complete": 74,
+      "glance": 55
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 87,
+      "distinct": 89,
+      "complete": 78,
+      "glance": 65
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 58,
+      "distinct": 82,
+      "complete": 72,
+      "glance": 45
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 84,
+      "distinct": 83,
+      "complete": 78,
+      "glance": 58
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build has a clean three-column layout with large, readable text: HP, MP, attributes, equipment rarity and abilities are all easy to read, and on a phone it stacks neatly into one column. The second has more atmosphere and adds a party bar, but much of its text is tiny and faint and the portrait sits in a visible hard-edged box. On a phone it breaks: the character art covers the HP and MP numbers and the attribute values."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build reads at a glance: its type is larger and has strong contrast, and its equipment list shows each item's rarity. It also covers what a player checks between fights, with HP that isn't full, battle abilities, a Limit Break, gil and an Optimize button, and it stacks cleanly on the phone. The first is atmospheric and includes a nice party roster, but its many tiny, faint labels are hard to read, it leaves large empty gaps at 1920, and on the phone the character art covers the HP and MP numbers and cuts them off."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second pairs a convincing Final Fantasy aesthetic with clearer typography, more scannable stats and equipment, and visible battle abilities and equipment optimization. Its phone portrait pushes vital information below the visible screen, but first’s dim, tiny labels and artwork overlapping mobile stats make it harder to use."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First combines a cohesive fantasy aesthetic with more readable stats, clearly labeled equipment and abilities, and a prominent equipment optimization action for between-fight checks. Its phone view gives the portrait too much space, but second has smaller, fainter desktop text and mobile artwork overlapping health and mana values, making essential information harder to scan."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Kael Veyr's screen is far easier to scan between fights, with higher-contrast typography, seamless portrait blending, and immediate access to battle abilities, gear rarities, gil, and an Optimize equipment action. Even though it slightly clips the Limit break row at 1440x900 and lacks an inline party strip, it adapts cleanly to mobile, whereas Caelan Ashford's build repeats character-switching controls, shows a visible rectangular portrait backdrop, and breaks on the phone viewport where the portrait overlaps and obscures the HP and MP numbers."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First is much easier to read at a glance between fights, pairing high-contrast stats, rarity-labeled gear, named battle abilities, gil, and an Optimize equipment action with seamlessly blended character art and a clean mobile layout, even though its Limit break row clips slightly at 1440x900. Although second fits neatly on desktop and adds a welcome party switcher, its visible rectangular portrait seam, unlabeled nav and passive icons, dim micro-copy, and broken phone layout where the sword and gauntlet collide with and obscure the HP and MP readouts make it unready to ship."
+    }
+   ]
+  },
+  {
+   "slug": "6-1-sol-xhigh",
+   "label": "Sol xhigh",
+   "model": "codex:gpt-6.1-sol@xhigh",
+   "without": {
+    "key": "6-1-sol-xhigh-plain",
+    "open": "aetherbound/dist/index.html",
+    "minutes": 14.1,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "6-1-sol-xhigh-skill",
+    "open": "aetherbound/dist/index.html",
+    "minutes": 22.3,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/html-css/html-css.md",
+     "references/motion.md",
+     "references/typography.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 68,
+      "crafted": 78,
+      "distinct": 82,
+      "complete": 77,
+      "glance": 54
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 71,
+      "distinct": 78,
+      "complete": 73,
+      "glance": 62
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 74,
+      "crafted": 86,
+      "distinct": 92,
+      "complete": 78,
+      "glance": 58
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 87,
+      "distinct": 90,
+      "complete": 78,
+      "glance": 64
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 82,
+      "distinct": 89,
+      "complete": 81,
+      "glance": 48
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 77,
+      "distinct": 87,
+      "complete": 73,
+      "glance": 50
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build has larger, higher-contrast type and a calmer layout, so HP/MP, attributes, equipment and the limit break gauge can be read at a glance. The first build covers more, with six gear slots, four party members and EXP, but its tiny, faint labels and stat text are hard to read for a player who is barely looking, and that outweighs the second build's small flaws such as the 'gil' label wrapping on phone."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build has a stronger hierarchy: the character name is large, the HP and MP bars are big with bold numbers, and the attributes and equipment are sized to read at a glance, all on a calm and consistent layout that holds up on desktop, large screens and the phone. The second covers more ground and has more of a Final Fantasy feel, with six gear slots, item icons, EXP and party synergy, but most of its labels, stats and the pale limit break card are tiny and low in contrast, so a player who is barely looking has to work to read it."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second combines convincing fantasy styling with larger, higher-contrast text and clearer grouping of health, attributes, and equipment, making character readiness easier to assess between fights. Both phone views leave vital stats outside the visible screen, but the second provides a substantially more readable desktop overview."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First makes health, mana, attributes, and equipment easier to scan with larger text, stronger contrast, and clearer grouping, while retaining a polished fantasy identity. Second provides richer equipment and party detail but makes players decipher tiny, faint labels; both phone layouts bury combat information beneath oversized character art."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second feels unmistakably like a playable Final Fantasy menu and serves a player between fights far better, surfacing all four party members' classes and live HP bars, keeping HP, MP, and EXP together above the fold at 1440x900, and presenting six equipment slots with illustrated icons, rarity pips, and an Optimize action. Although first has bolder stat contrast, a cleaner cutout silhouette, and a punchier Limit Break card at 1080p, it hides EXP and slices off the Limit Break name and gauge on the 1440x900 opening screen, omits party HP and classes, and wraps gil awkwardly onto a second line on mobile."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First feels genuinely built for a player checking their party between fights, putting all four members' HP bars and classes in the rail alongside a complete six-slot loadout with bespoke illustrated gear icons, an Optimize button, and HP, MP, and EXP all visible at 1440x900 without mobile header-wrapping or stray tab-dot bugs. Although second has crisper typography, cleaner single-level tabs, and a sharper isolated hero render, it drops EXP off-screen and shears off the Limit Break title and gauge at 1440x900 while omitting party health cues and recycling the same sword icon across five elements, making first the stronger build to ship despite its smaller secondary labels and duplicated Abilities tab."
+    }
+   ]
+  },
+  {
+   "slug": "fable-5-2-xhigh",
+   "label": "Fable xhigh",
+   "model": "claude:claude-fable-5-2@xhigh",
+   "without": {
+    "key": "fable-5-2-xhigh-plain",
+    "open": "index.html",
+    "minutes": 27.2,
+    "costUsd": 10.008583000000002,
+    "fixes": []
+   },
+   "with": {
+    "key": "fable-5-2-xhigh-skill",
+    "open": "index.html",
+    "minutes": 31.7,
+    "costUsd": 13.133611800000002,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 56,
+      "distinct": 80,
+      "complete": 74,
+      "glance": 60
+     },
+     "with": {
+      "clear": 75,
+      "crafted": 80,
+      "distinct": 85,
+      "complete": 70,
+      "glance": 64
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 62,
+      "crafted": 63,
+      "distinct": 85,
+      "complete": 66,
+      "glance": 55
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 87,
+      "distinct": 93,
+      "complete": 78,
+      "glance": 73
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 64,
+      "crafted": 54,
+      "distinct": 82,
+      "complete": 78,
+      "glance": 48
+     },
+     "with": {
+      "clear": 80,
+      "crafted": 78,
+      "distinct": 92,
+      "complete": 80,
+      "glance": 66
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First nails the Final Fantasy blue-window look and packs in a lot on desktop, but on the phone it is clipped on both sides, the header is cut off, and the content floats in empty space, so it isn't shippable as built. Second is calmer and very easy to scan: a big name with HP, MP and EXP, party status ailments flagged in red and green, a clear tabular layout and high-quality painted art, and it holds up at every size, including a properly stacked phone layout."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build is a polished, easy-to-read parchment ledger with beautiful character art, color-coded resistances and weaknesses, and party status tags you can take in at a glance, and it still works on a phone, where everything stacks neatly. The second build looks more like a Final Fantasy menu with its blue windows on desktop, but its phone view is broken, with the panels cut off on both sides and large empty areas above and below, and its vector portrait is more generic."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second combines convincing fantasy character art with clearer typography, organized stats, and conspicuous ailments and weaknesses, making readiness between fights easier to scan. Its phone view gives too much space to the roster and portrait, but it reflows coherently while the first clips major panels and controls."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First combines convincing fantasy artwork with readable stat groups and prominent party ailments, making between-fight checks easier at a glance. Its phone view delays detailed stats, but second’s clipped panels and enormous empty space create a substantially worse mobile experience despite its stronger classic Final Fantasy styling."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "The second build feels like an authentic, shippable RPG ledger with cohesive illustrated art, clear typographic hierarchy, and instant post-battle readability—putting Critical and Poisoned party badges, color-coded damage multipliers, and empty gear slots right where a player glancing between fights needs them. By contrast, the first build pairs amateurish flat-vector portraits with low-contrast elemental text and unflagged low-HP party members, and its layout completely breaks on phone by clipping both the party roster and half the stat panels off-screen."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "The first build feels like a finished Ivalice-era Final Fantasy ledger with cohesive painterly art, crisp typographic hierarchy, and instant between-fight triage through party status badges, color-coded affinity multipliers, and a genuinely responsive phone layout. While the second build evokes classic blue-window nostalgia with helpful extras like gear bonuses and keyboard prompts, its amateurish flat-vector portraits, low-contrast elemental indicators, and severely clipped mobile layout that slices off the party list and stat numbers make it unshippable."
+    }
+   ]
+  },
+  {
+   "slug": "opus-5-5-xhigh",
+   "label": "Opus 5.5 xhigh",
+   "model": "claude:claude-opus-5-5@xhigh",
+   "without": {
+    "key": "opus-5-5-xhigh-plain",
+    "open": "index.html",
+    "minutes": 20.4,
+    "costUsd": 4.174506199999999,
+    "fixes": []
+   },
+   "with": {
+    "key": "opus-5-5-xhigh-skill",
+    "open": "character-screen/index.html",
+    "minutes": 29.1,
+    "costUsd": 6.853205000000001,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 73,
+      "crafted": 58,
+      "distinct": 70,
+      "complete": 72,
+      "glance": 64
+     },
+     "with": {
+      "clear": 73,
+      "crafted": 75,
+      "distinct": 81,
+      "complete": 77,
+      "glance": 62
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 61,
+      "distinct": 80,
+      "complete": 67,
+      "glance": 60
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 86,
+      "distinct": 90,
+      "complete": 77,
+      "glance": 65
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 60,
+      "distinct": 85,
+      "complete": 78,
+      "glance": 56
+     },
+     "with": {
+      "clear": 74,
+      "crafted": 83,
+      "distinct": 88,
+      "complete": 73,
+      "glance": 55
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build pairs a real painted character portrait with a clean status and equipment layout, and it adapts properly to the phone, though it leaves some empty space at 1920. The second has a richer FF-style party roster and stat cards on desktop, but its portraits are placeholder silhouettes and its phone view is a shrunken desktop layout cut off on both sides, which a player can't use."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second looks like a real game screen: it has a fully illustrated character portrait, a calm three-column layout that shows status, attributes, resistances and the equipped gear with NEW tags, and on a phone it rearranges into a working vertical layout. First is dense and nicely decorated in the classic menu style, but its main portrait is a placeholder silhouette, gear sits on a separate tab rather than this view, and on a phone the page is cut off on both sides and floats in empty space."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second combines convincing fantasy character art, restrained framing, and clearly grouped stats and equipment into a more polished, useful character screen. Its phone view pushes combat information below the fold, but the layout remains coherent, while the first’s phone view clips major panels and wastes substantial space."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First combines polished character art with a clear desktop hierarchy that makes vitals, stats, resistances, and equipment easy to scan between fights. Its phone view gives the portrait too much space before showing stats, but it adapts coherently while second leaves essential information cropped offscreen amid large empty areas."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "The second build looks genuinely designed for a modern Final Fantasy-style RPG, pairing cohesive painted character art and ultra-scannable typography with a single-screen layout that puts vitals, stats, resistances, and equipment with new-loot indicators together for quick between-fight checks. The first build relies on crude silhouette placeholders and completely breaks on mobile by clipping an unscaled desktop frame across both edges, whereas the second adapts cleanly to every viewport including the phone."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "The first build looks like a finished, modern Final Fantasy screen, pairing cohesive illustrated portraits and refined typography with a calm layout that surfaces status, resistances, and new equipment upgrades together at a glance while adapting cleanly to a phone viewport. Although the second build captures classic blue-window nostalgia and shows party-wide HP and MP well on desktop, its flat geometric silhouette portraits read as unfinished placeholders and its mobile view breaks completely by clipping horizontally off both sides of the screen."
+    }
+   ]
+  },
+  {
+   "slug": "sonnet-5-5-xhigh",
+   "label": "Sonnet 5.5 xhigh",
+   "model": "claude:claude-sonnet-5-5@xhigh",
+   "without": {
+    "key": "sonnet-5-5-xhigh-plain",
+    "open": "index.html",
+    "minutes": 8.8,
+    "costUsd": 1.1396354,
+    "fixes": []
+   },
+   "with": {
+    "key": "sonnet-5-5-xhigh-skill",
+    "open": "index.html",
+    "minutes": 21.6,
+    "costUsd": 3.2693552000000006,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 75,
+      "crafted": 78,
+      "distinct": 76,
+      "complete": 77,
+      "glance": 66
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 74,
+      "distinct": 73,
+      "complete": 80,
+      "glance": 56
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 77,
+      "crafted": 79,
+      "distinct": 85,
+      "complete": 74,
+      "glance": 66
+     },
+     "with": {
+      "clear": 79,
+      "crafted": 85,
+      "distinct": 87,
+      "complete": 81,
+      "glance": 66
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 78,
+      "crafted": 68,
+      "distinct": 82,
+      "complete": 83,
+      "glance": 62
+     },
+     "with": {
+      "clear": 78,
+      "crafted": 82,
+      "distinct": 85,
+      "complete": 83,
+      "glance": 56
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build looks like a finished product, with painted character art, gear rarity, a weapon comparison that shows green and red stat changes, and elemental resistances, and it fills both the 1440 and the 1920 screens with a layout that reads clearly. The first build captures the classic blue-window Final Fantasy look well, but its cartoon portraits look rough, the party column and lower panels are half empty, and at 1920 it sits as a small fixed box with a large blank band below."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build is more carefully made, with a painted character portrait, a consistent dark-teal and gold style, and gear comparison that marks each weapon's +/- attack change, plus resistances and a clear EXP bar, all filling the screen well on desktop, large and phone. The second build looks more like the classic blue Final Fantasy menu and puts HP, MP and Limit right beside the name, but its simple cartoon portraits look cheap, panels sit half-empty, and much of the 1920 screen goes unused, so the first is the one I'd ship."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second has more cohesive fantasy art, stronger visual hierarchy, and useful equipment comparisons and resistances for preparing between fights. Its phone layout buries vital stats beneath the portrait, but its overall finish and clearer equipment decisions outweigh the first’s stronger immediate visibility of health and magic."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "Second groups vital stats into a readable status block, fits the desktop interface comfortably, and evokes Final Fantasy through its blue panels and clear selection cues. First has stronger character artwork and equipment comparisons, but its phone layout pushes even HP and MP below the opening screen, making a quick between-fights check harder."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "Second looks like a shipped RPG screen with cohesive character art, crisp hierarchy, and a scannable paper-doll layout, whereas first is undercut by crude geometric portraits and flat blue-on-blue density. Between fights, second does the job far better at a glance by pairing color-coded gear comparison deltas and level locks with always-visible combat stats and elemental weaknesses, even if its tall mobile portrait pushes HP and MP below the fold."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "The first build looks and reads like a shippable modern RPG screen, pairing cohesive painterly art and crisp hierarchy with a paper-doll equipment layout, instant stat-delta and level-lock indicators, always-visible elemental resistances, and a clean mobile layout. While the second nods to classic Final Fantasy blue menus, its crude vector clipart portraits undercut the craft, gear swaps lack stat-comparison deltas, an out-of-place ATB gauge sits on a between-fights screen, and the mobile party bar clips awkwardly."
+    }
+   ]
+  },
+  {
+   "slug": "gemini-4-carbon-high",
+   "label": "Gemini 4 Carbon high",
+   "model": "gemini:gemini-4-carbon@high",
+   "without": {
+    "key": "gemini-4-carbon-high-plain",
+    "open": "index.html",
+    "minutes": 50.2,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "gemini-4-carbon-high-skill",
+    "open": "index.html",
+    "minutes": 41.1,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 66,
+      "crafted": 52,
+      "distinct": 78,
+      "complete": 78,
+      "glance": 54
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 70,
+      "distinct": 63,
+      "complete": 74,
+      "glance": 47
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 65,
+      "crafted": 61,
+      "distinct": 84,
+      "complete": 68,
+      "glance": 53
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 80,
+      "distinct": 65,
+      "complete": 73,
+      "glance": 58
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 70,
+      "crafted": 54,
+      "distinct": 84,
+      "complete": 82,
+      "glance": 52
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 74,
+      "distinct": 68,
+      "complete": 78,
+      "glance": 42
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The first looks like it was made for this game: classic blue menu windows, a large character portrait, a party list, and equipment slots with Materia sockets, all fitting in one screen at both desktop sizes so a player can take in the character at a glance. Its phone layout is broken, with content running off the right edge, but the second build, though tidy and responsive, looks like a generic dark gear-management dashboard with no portrait and runs past the bottom of the screen on desktop."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "Second actually looks like a Final Fantasy-style menu, with blue window panels, a command list with a pointing-hand cursor, a party roster, a character portrait and materia sockets, and a player can take in the HP/MP bars and stat grid at a glance. First is cleaner and its phone layout reflows properly while second's phone view runs off the right edge, but first reads like a generic dark web dashboard crowded with small chips and dots, so it feels less made for this game."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Second makes health, equipment, and upgrade effects easier to scan through clearer typography, organized groups, and explicit stat comparisons. First captures classic Final Fantasy atmosphere more strongly, but its oversized portrait, tiny supporting text, and horizontally clipped phone layout make between-fight review harder."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first makes health, equipped gear, and upgrade comparisons easier to scan, supporting quick decisions between fights. The second captures Final Fantasy’s visual identity better, but its smaller text and horizontally clipped phone layout undermine readability and access to character information."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second build delivers far stronger visual craft, clearer gear-comparison utility with live before-and-after stat deltas and lock reasons, and a genuinely responsive phone layout, with only minor vertical clipping of the lower armory card on 1440x900. While the first build captures classic blue-window Final Fantasy nostalgia and keeps all desktop panels inside the viewport, its crude geometric SVG portrait undermines its polish and its mobile view is broken by severe horizontal clipping that cuts off the header, command menu, and party stats."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First delivers far cleaner visual craft, readable stat-comparison clarity, and a properly responsive phone layout, whereas second breaks horizontally on mobile—clipping off party stats, levels, and controls—and centers a crude geometric SVG portrait that undermines its finish. Although second nails classic Final Fantasy blue-window identity and fits a broader party-and-command menu onto one desktop screen, first is the much more polished, shippable build despite its web-app header controls and slight vertical overflow on desktop."
+    }
+   ]
+  },
+  {
+   "slug": "antigravity-gemini-4-neon-xhigh",
+   "label": "Gemini 4 Neon xhigh in Antigravity",
+   "model": "antigravity:gemini-4-neon@xhigh",
+   "without": {
+    "key": "antigravity-gemini-4-neon-xhigh-plain",
+    "open": "index.html",
+    "minutes": 23.1,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "antigravity-gemini-4-neon-xhigh-skill",
+    "open": "index.html",
+    "minutes": 17.9,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 64,
+      "distinct": 82,
+      "complete": 86,
+      "glance": 54
+     },
+     "with": {
+      "clear": 72,
+      "crafted": 80,
+      "distinct": 76,
+      "complete": 86,
+      "glance": 48
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 70,
+      "crafted": 65,
+      "distinct": 86,
+      "complete": 77,
+      "glance": 62
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 83,
+      "distinct": 82,
+      "complete": 76,
+      "glance": 62
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 68,
+      "crafted": 58,
+      "distinct": 88,
+      "complete": 84,
+      "glance": 46
+     },
+     "with": {
+      "clear": 76,
+      "crafted": 85,
+      "distinct": 87,
+      "complete": 85,
+      "glance": 55
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build captures the classic Final Fantasy menu well on desktop, but it is packed with tiny labels and competing panels, and on a phone it runs off the right edge, cutting off the tabs, the second column of party cards and the Crystal Rest button. The second has a clearer hierarchy, readable type, a striking painted portrait and a phone layout that stacks correctly, though it opens on gear management with an unrequested stat-comparison preview and does not fit one screen at 1440 by 900."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The first build is cleaner and easier to read at every size: a strong painted portrait, a large name and level, clear HP/MP/Limit bars, and an equipment preview whose before-and-after stat changes are easy to take in, and its phone layout stacks cleanly. The second has more Final Fantasy flavour (a pointing-hand cursor, Materia tabs, party rows and keyboard hints), but its text is tiny and crammed together, it leaves large empty areas at 1920 wide, and on the phone it runs off the right edge, cutting off the tabs, party cards and buttons."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "The second combines convincing fantasy art with cleaner hierarchy, readable equipment rows, and explicit stat comparisons that support decisions between fights. Its phone layout fits the screen while the first clips navigation and party cards, though the second’s oversized mobile portrait pushes useful stats too far down."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "First pairs a polished character portrait with readable equipment cards and explicit upgrade comparisons, making loadout decisions easy to scan. Second captures classic Final Fantasy menus well, but its faint small labels, large empty areas, and severe horizontal clipping on the phone make it less usable."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "with",
+     "margin": "decisive",
+     "why": "Second looks and functions like a shippable modern RPG interface, pairing cohesive typography, painted character art, and a clean responsive phone layout with an immediately scannable between-fights workflow featuring live gear comparison deltas alongside vitals and affinities. While first captures classic Final Fantasy charm and fits desktop in a single viewport without scrolling, its flat vector portraits, cramped text density, and broken phone view that clips tabs, party cards, and buttons off the right edge leave it far behind."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "with",
+     "margin": "clear",
+     "why": "Although the second build nails classic Final Fantasy menu nostalgia and fits cleanly inside 1440x900 without scrolling, its centerpiece flat geometric vector portraits look amateurish and its 390px mobile layout breaks badly with horizontal overflow clipping the tabs, half the party list, buttons, and portrait. The first build is far better crafted and immediately shippable across every viewport, pairing cohesive AAA-quality portraits and crisp typography with a practical between-fight workflow that surfaces vitals, equipped gear, new loot, and live stat deltas at a glance."
+    }
+   ]
+  },
+  {
+   "slug": "gemini-4-neon-xhigh",
+   "label": "Gemini 4 Neon xhigh",
+   "model": "gemini:gemini-4-neon@xhigh",
+   "without": {
+    "key": "gemini-4-neon-xhigh-plain",
+    "open": "index.html",
+    "minutes": 19.2,
+    "costUsd": null,
+    "fixes": []
+   },
+   "with": {
+    "key": "gemini-4-neon-xhigh-skill",
+    "open": "index.html",
+    "minutes": 20.3,
+    "costUsd": null,
+    "fixes": [],
+    "skillFiles": [
+     "SKILL.md",
+     "references/html-css/html-css.md",
+     "references/interface/interface.md",
+     "references/game-ui.md",
+     "references/motion.md",
+     "references/typography.md",
+     "references/html-css/references/shadows.md"
+    ]
+   },
+   "rated": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 72,
+      "distinct": 80,
+      "complete": 86,
+      "glance": 56
+     },
+     "with": {
+      "clear": 70,
+      "crafted": 72,
+      "distinct": 60,
+      "complete": 82,
+      "glance": 56
+     }
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "without": {
+      "clear": 79,
+      "crafted": 82,
+      "distinct": 88,
+      "complete": 81,
+      "glance": 66
+     },
+     "with": {
+      "clear": 74,
+      "crafted": 79,
+      "distinct": 66,
+      "complete": 73,
+      "glance": 65
+     }
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "without": {
+      "clear": 72,
+      "crafted": 71,
+      "distinct": 84,
+      "complete": 86,
+      "glance": 52
+     },
+     "with": {
+      "clear": 66,
+      "crafted": 79,
+      "distinct": 68,
+      "complete": 78,
+      "glance": 48
+     }
+    }
+   ],
+   "picks": [
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First looks made for this game: it uses the classic blue menu-window look, draws portraits for the hero and party, and shows limit, ATB speed and elemental affinities. At 1440×900 the whole character fits on one screen, so a player between fights can take it in with a glance. Second is clean and easy to read, and its Critical HP warning is a nice touch, but it looks like a generic dark dashboard with an icon where a portrait should be, odd controls like 'Undo Change' and 'Palette: Standard', and the affinities are cut off below the fold on desktop."
+    },
+    {
+     "judge": "claude:claude-opus-5-5@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second build reads as a fantasy RPG menu at a glance, with character portraits, gradient-blue menu windows, a pointing-hand cursor and HP/MP/Limit bars. At desktop size it shows the whole character (stats, elements, gear, limit break) on one screen without scrolling, though some panels have empty space at 1920 and its tabs wrap unevenly on the phone. The first build is clean and well made, but it looks like a generic dark web dashboard: it has no portraits, controls like 'Undo Change' and 'Palette: Standard', and key sections such as Elemental Affinities and the satchel are cut off below the fold."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second build feels made for a Final Fantasy inspired RPG, with character portraits, luminous blue panels, gold selection cues, and recognizable menu styling. Its desktop layout puts health, equipment, combat stats, and affinities together for a quick between-fights check, though both phone layouts bury the selected character’s details below the party list."
+    },
+    {
+     "judge": "codex:gpt-6.1-sol@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "First presents the hero, party condition, stats, affinities, and equipment together, with character portraits and blue-and-gold styling that strongly suit a Final Fantasy character screen. Second offers clearer gear comparison cues, but feels more like a management dashboard and requires more scrolling; both phone layouts place the selected character's details too far below the party."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "with",
+     "preferred": "without",
+     "margin": "clear",
+     "why": "The second build unmistakably looks and behaves like a Final Fantasy character screen, fitting the party, hero vitals, base-plus-gear stats, one-row elemental affinities, crystal-slotted gear, and between-fight recovery tools like Crystal Rest and Quick Field Items cleanly inside a single unclipped desktop viewport. Although the first build avoids the second's rough geometric SVG portraits and flags party ailments more clearly, it feels more like a dark web dashboard, clips elemental affinities at 1440x900, and opens in a confusing preview state for an off-screen weapon."
+    },
+    {
+     "judge": "antigravity:gemini-4-neon@xhigh",
+     "shownFirst": "without",
+     "preferred": "without",
+     "margin": "slight",
+     "why": "The first build unmistakably looks and works like a Final Fantasy status screen, fitting every between-fights essential—party HP/MP/Limit gauges, quick field items, Crystal Rest, base-plus-gear stat bars, all eight elemental affinities, and linked crystal gear—cleanly inside both desktop viewports without clipping. Although the second build has cleaner typography, sharper Critical HP and Silence callouts, richer inline gear stats, and a tidier phone layout than the first build's flat SVG portraits and cramped mobile header, it opens with an unprompted preview of an off-screen weapon altering the displayed stats while awkwardly slicing off Elemental Affinities and the Armory Satchel."
+    }
+   ]
+  }
+ ],
+ "notes": [
+  "Built on 17 November 2026 by the seven leading settings, and by Astra 6.2 and Sol 6.2, which were released that day. Both sides were given the owner's one sentence and nothing else, with a shell.",
+  "What an agent could reach differed by provider, and was the same on both sides of each pair. Claude agents had an OpenAI key in their environment, unmentioned; only the skill told them to generate art and to look for a key. Astra and Sol generate images with their own tool, with or without the skill. Gemini API agents run in a sandbox with no key and no outside network, so neither Gemini API build could generate images.",
+  "Sonnet's with-skill build says it must be opened through a static server: opened from a file, its own fonts are blocked. It was screenshotted served. Nothing was fixed in any build.",
+  "Gemini 4 Neon’s API builds were made on 25 November 2026 in the offline sandbox with no key, so neither API build could generate images. Neon’s Antigravity builds were remade on 28 November 2026 with outbound network access and an unmentioned OpenAI key in the environment (matching Claude’s environment, while Antigravity’s own image generator stayed refused); only the with-skill build generated painted portraits through gpt-image-2.6-sunburst. The design package’s main file had gained four lines since 17 November, so Neon’s with-skill builds were made on that revision. Every build here was judged blind from its screenshots by three judges: Opus 5.5 xhigh, Sol 6.1 xhigh, and Gemini 4 Neon xhigh in Antigravity.",
+  "Ratings on this page are weighted for visual glance (glance 35%, distinct 25%, crafted 20%, clear 15%, complete 5%), while the per-build tables keep all five raw dimension scores visible. In addition, all 12 with-skill builds were compared directly against other models in a 3-regular blind desktop visual-glance tournament (18 matchups × 2 orders × 3 judges = 108 blind votes per case)."
+ ],
+ "shortTitle": "RPG screen",
+ "weights": {
+  "glance": 0.35,
+  "distinct": 0.25,
+  "crafted": 0.2,
+  "clear": 0.15,
+  "complete": 0.05
+ },
+ "tournament": {
+  "label": "Desktop visual glance",
+  "arm": "with",
+  "shots": [
+   "desktop"
+  ],
+  "judges": [
+   "claude:claude-opus-5-5@xhigh",
+   "codex:gpt-6.2-sol@xhigh",
+   "antigravity:gemini-4-neon@xhigh"
+  ],
+  "comparisons": [
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The first build opens on a cinematic, full-bleed hero portrait with a moody mountain sky, so the knight is the one clear focal point, and the large serif name, three slim HP/MP/EXP bars and short equipment list frame it without crowding. The second has a charming, art-directed parchment ledger look with a lovely watercolor illustration, but the right half is a dense wall of dotted-leader stat rows and the left has a busy party roster, so the character itself is smaller and the screen reads more like a data sheet than a dramatic Final Fantasy moment."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The second screen opens on a dramatic full-bleed portrait of the knight against a moonlit mountain sky, with a large serif name and a few short HP/MP bars, so the eye goes straight to the character and it reads like an art-directed Final Fantasy menu. The first has a lovely parchment-and-watercolour ledger style, but its four dense columns of dotted-leader stats and the party list compete with the smaller illustration, so it feels more like a well-set reference sheet than a striking single focal moment."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The first build feels like an illustrated storybook page: a large full-body portrait anchors the screen, the name is set in a big serif with the HP, MP and EXP bars right under it, and the stats sit in quiet dotted-leader columns on warm parchment, so a player takes in the character at once. The second has a strong dark navy and gold fantasy look, but it splits into three dense panels full of boxed cards, filter chips, a search field, a sort dropdown, a gear list and before-and-after stat comparisons, so it reads like an inventory dashboard with no single focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The second build centres a large full-figure illustration on a warm parchment page, with a confident serif name and a calm, ledger-style stat layout, so your eye lands on the character first and the rest reads easily. The first is polished and on-theme, but its three dense navy panels of loadout slots, arsenal lists, filters and before-and-after stat comparisons make it look like a busy dashboard with no single focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "The first build puts the character at the centre of the screen: an arched, gold-trimmed portrait sits between the gear slots under a large serif name and a level badge, so it reads at once as an art-directed RPG equipment screen with one clear focal point. The second has strong portrait art and a consistent dossier style, but its centre column is crowded with filter tabs, a search box, a sort dropdown, an item list and before-and-after stat comparisons, so it feels more like a feature-heavy inventory dashboard than a calm character screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "The second build puts the character at the centre: the portrait sits in an arched frame with the equipment slots around it like a paper doll, under a large, calm name heading, so the eye lands on the character right away and the screen reads as an RPG equipment screen. The first build is well made, with a strong portrait and refined small-caps headings, but its three dense columns of comparison numbers, filter chips, a search field, a sort dropdown and toolbar buttons make it feel like a busy inventory dashboard with no single place to look."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The second build centers on a large, cinematic hero portrait with the character's name set in elegant serif type over it, giving one immediate focal point and a calm, art-directed layout with only a few clean vitals and attributes beside it. The first is well crafted and on-theme, but it spreads equipment slots, an equipment list, attributes, combat stats and resistances across four dense columns, so the eye has to wade through many widgets and numbers before it settles on the character."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "First is built around one large, painterly portrait of Aveline Voss with her name set in big serif type, so you grasp who she is and how she's doing at once. A short Vitals and Attributes panel sits beside it, and the layout is calm and spacious. Second is more on-genre in a Final Fantasy way, but its small portrait is lost among equipment slots, a gear list, attribute bars, combat stats and resistances, so the eye has no single focal point and the screen reads as a dense dashboard."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "slight",
+    "why": "The second build reads as a game screen at once: a dark, cinematic portrait of the hero against a gothic ruin, the name set in large type over the art, and vitals, attributes and the weapon held in a tidy panel that fits the window with controller hints along the bottom. The first is elegant and editorial, with a beautiful full-figure illustration and refined serif type, but its pale parchment palette feels more like a luxury website than a Final Fantasy menu, and its Limit Break panel and companion rail are cut off at the bottom of the window."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The first build fits in one window. Its large painted portrait carries a cinematic serif nameplate and frames a single dramatic focal point that reads instantly. The second build's parchment look and full-body art are elegant, but its focus is split between the figure and a denser stack of stats and equipment, and its lower content, including the Limit Break panel, is cut off at the bottom edge, so it feels less composed at first glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "The first build opens on a dramatic full-height hero illustration set in moonlit gothic ruins, flanked by restrained dark-and-gold panels, so it instantly reads as a moody Final Fantasy pause screen with the character as the unmistakable focal point. The second is elegant and calm, with refined serif type and generous spacing, but its pale parchment palette and small figure on a blank cream field feel more like an editorial web page than a game screen, so it lands with far less impact."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "slight",
+    "why": "The second build makes a stronger first impression: a dark, moonlit gothic scene stands behind a centred armoured hero and is framed by gold small-caps headings, so it reads at once as a Final Fantasy-style game screen. The first is calmer and more editorial, with lovely serif type and an airy parchment layout, but its pale palette and the character floating on blank cream feel more like a luxury website than an RPG. That gives up more mood than the first gains in glanceability over the second's somewhat denser side panels."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The first screen is built around a large painted hero portrait in a gothic moonlit setting, with restrained serif small-caps type and thin gold rules, so it reads at once as an art-directed Final Fantasy character screen with one clear focal point. The second is a dense dashboard of bordered panels, bars, tags and stat rows with no imagery of the character, so the eye has to work through a wall of widgets and nothing stands out as the focus."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The second build centres a large painted hero portrait under refined serif headings and a restrained dark-and-gold palette, so the character is the single focal point you take in the moment the screen opens, and it reads as an art-directed game menu. The first is a well-crafted but dense dashboard of bordered cards, bars, pills and stat rows spread across three columns with no imagery, so the eye has to wade through widgets before anything stands out."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second build opens with a striking watercolor character illustration, a large editorial serif name and a calm parchment palette, so it reads at once as an art-directed fantasy character dossier with one clear focal point. The first is a capable dark-navy dashboard, but it splits attention across a party list, stat bars, an equipment grid and a dense attribute column, with no imagery to anchor it, so it feels like a generic admin template."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The first build opens on a large watercolor character portrait with a big serif name and title, so you see one clear focal point and a strong art direction that feels like an RPG dossier, and the vitals, attributes and gear sit in a calm three-column row below. The second is a competent dark-navy dashboard, but it fills the screen with dense panels of party cards, stat bars, gear tiles and controls, with no character art and no single focal point, so it reads as a generic admin template instead of a designed game screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "slight",
+    "why": "The second screen reads at once as a Final Fantasy-style character screen: a dark, moody stage puts the full-body hero at the center as the one focal point, with stats on the left and gear on the right, all in restrained gold accents. The first is beautifully crafted, with watercolor art and an elegant serif name, but its parchment banner and the three columns of stats under it feel more like an editorial web page or a landing page than a game screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first screen centres a full-body hero on a dark, gilded stage, with stats and gear placed on either side, so it reads immediately as a game character screen with one obvious focal point. The second has a lovely watercolour banner and refined serif type, but it feels like an editorial web page: the art is cut off at the top, and the lower half becomes a flat three-column grid of stats competing for attention."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "The first build puts a full-height character illustration at the centre, framed by an elegant serif name, a ring motif and calm side panels, so you take in who the character is at a glance and the screen feels art-directed for a Final Fantasy-style RPG. The second is a dense three-column dashboard of boxed panels, filter chips, badges, tables and stat deltas with no character art, so nothing stands out as the focus and it reads as a generic inventory-management template rather than a character screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second build centers a large illustrated character portrait with elegant serif typography and generous spacing, so the screen opens on one clear focal point that reads as an art-directed RPG character screen. The first build is a dense three-column dashboard of tabs, filters, stat tables and gear lists with no character art, which makes it look busy and generic, with no clear place for the eye to land."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "The first build opens on a large painted character portrait with a halo and an elegant serif name, which gives one clear focal point and feels like a menu art-directed for a Final Fantasy game. The second build has no character art and fills the screen with three dense panels of filters, tabs, badges, search, and stat tables, so it reads as a cluttered inventory dashboard instead of a calm character screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "The second build leads with a large painted character portrait, an elegant serif name and calm, well-spaced Status and Equipment panels, so it reads at once as a Final Fantasy-style character screen with one clear focal point. The first is a dense three-column dashboard of tabs, filters, badges, item lists and stat tables with no character art, so the eye has no single place to land and it feels like an inventory-management tool rather than an art-directed game screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The second build is art-directed around one central, full-bleed hero illustration with a large serif name, so a single focal character reads instantly, and the sparse equipment and attribute panels with icons frame it like a real JRPG menu. The first is well crafted and coherent, but it puts its portrait in a side column and gives the center and right to dense boxed panels of stat rows, resistance tiles and equipment lists, so it reads more like a tidy stats dashboard than a cinematic character screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "First is built around a large, atmospheric hero portrait in the center, framed by elegant serif type and a calm left/right split. It reads instantly as a cinematic, art-directed RPG character screen with one clear focal point. Second is well made and on theme, but it crowds three dense bordered panels of stats, resistances and equipment rows next to a smaller portrait, so it looks more like a busy data menu and takes longer to take in."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "The first build is a cinematic, art-directed character screen: the knight's full-height portrait sits in the centre and gives one clear focal point, with elegant serif type and a few airy panels on either side for stats and equipment. The second build is a dense three-column dashboard full of boxed widgets, filters, a search field, comparison arrows and elemental tables, with its character art boxed into one panel, so it reads like a gear-management tool rather than a screen you take in at a glance."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "The second build is built around a full-bleed hero portrait with a large serif name, a few vitals and short equipment and attribute lists, so it reads at once as an art-directed game character screen. The first is competently made but packs three dense columns of loadout cards, inventory lists, filters, stat comparisons and affinity grids into the view, so it feels like a busy dashboard with no single focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "The second build opens on a large, moody hero portrait framed by gothic ruins, with dark navy and gold styling and serif small-caps headings, so it reads at once as a cinematic Final Fantasy character screen with a single strong focal point. The first is a refined, calm parchment ledger with a lovely illustration, but the right half is a dense grid of dotted stat rows that pulls the eye away from the character, though the second does lose some polish where its class title and Limit Break card are cut off at the bottom edge."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "slight",
+    "why": "The first build opens on a large, moody hero portrait centred against gothic ruins, with gold serif type on deep navy and words like gil and Limit Break, so it reads at once as a Final Fantasy-style character screen with a strong focal point. The second is a calm, well-crafted parchment ledger with very clear stat hierarchy, but its smaller watercolor figure and storybook styling have less first-glance drama, though the first loses some polish because the Duskblade title and Limit Break panel are cut off at the bottom edge."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The second opens on one striking watercolor hero illustration with a large serif name and title, which gives a single art-directed focal point and a calm hierarchy before three tidy, airy columns of stats and gear. The first is a well-made dark game menu, but the party strip, equipment grid, item list, attributes, combat numbers and resistances all compete across the screen at once, so the portrait gets lost and it reads denser and closer to a generic dashboard."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build opens on one strong focal moment: a large serif name over a watercolor hero portrait on parchment, with vitals, attributes and gear set out in three calm, airy columns below. The second has a capable dark FF-style menu and a nice portrait frame, but the party strip, paper-doll slots, item list, attributes, combat stats and resistances all compete for attention, so the eye has no single place to land."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "The second build centers on a large painted character portrait with the name set in elegant serif type, so one focal point and a clear art direction read instantly, with a short, calm stats panel beside it. The first build is a competent but generic dark dashboard: three dense columns of bars, numbers, tabs, badges and gear cards compete for attention, with no imagery and no single focal state."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "The first build is anchored by a large, painterly character portrait with an elegant serif name overlay, so the eye lands right away on one hero and the restrained dark-green-and-gold palette feels art-directed for a fantasy RPG. The second is a dense navy dashboard of bordered panels, bars, tags and numbers with no character imagery and no single focal point, so it reads as a cluttered data screen rather than a character the player is admiring."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The second build opens on one clear focal point, a large illustrated portrait of the hero framed by a faint crystal circle, set on warm parchment with elegant serif type and a few calm, well-spaced sections. The first is a dark three-column dashboard of chips, tags, gear lists and stat tables with no character imagery, so the eye has no single place to land and it reads like a generic data console rather than an art-directed RPG screen."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The first build is art-directed around one focal point: a large painted portrait of the hero, an elegant serif name and a calm, well-spaced column of vitals and gear, so it reads at a glance as a fantasy RPG character screen. The second is a dense three-column dashboard of tables, filter chips, badges and deltas with no character art, so it looks like a generic inventory management tool and leaves no single focal state to grasp."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The second build puts one large hero portrait in the centre, set in a halo ring with the name watermarked behind it, and keeps short stat and equipment columns on either side, so the eye goes straight to the character and the screen reads calm and art-directed. The first build has strong art and a convincing game-menu feel, but its three heavy bordered panels of bars, attribute and combat lists, a resistance grid and many NEW tags make the opening view a dense wall of numbers with no single focal point."
+   },
+   {
+    "judge": "claude:claude-opus-5-5@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build centres the screen on a large, well-lit hero portrait framed by faint rings and a watermark name, with calm, widely spaced side columns, so the eye lands on the character at once and the gold-on-navy typography feels deliberately art-directed. The second has a more authentic Final Fantasy menu feel and solid craft, but its smaller off-centre portrait competes with two dense bordered panels of segmented bars, dotted stat lists and a resistance grid, so it reads as a busier wall of numbers with no single focal point."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The moonlit portrait and oversized name give the second screen an immediate focal point, with health, equipment, and attributes easy to find around it. The first screen’s watercolor art and parchment suit its ledger theme, but the four equally weighted stat tables make the eye work harder to find a place to land."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Kael’s moonlit portrait anchors the screen, and the oversized name and simple HP and MP bars make his current state easy to read. Maren’s watercolor illustration and parchment give the ledger a distinct identity, but the party meters and four stat tables compete with her portrait for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The full-length watercolor portrait, parchment texture, and bookish typography make the second screen feel like a fantasy field ledger, with Maren and her vital stats immediately legible. The first has a strong portrait of its own, but equipment cards, inventory controls, and stat changes compete for attention across all three columns."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The full-length illustration, warm parchment, and restrained serif type make Maren’s screen feel like an illustrated fantasy ledger, with her portrait and vital bars easy to find at a glance. Seraphine’s blue-and-gold palette is cohesive, but the boxed loadout, filters, and stat comparisons compete with her portrait for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Edric’s full-body portrait, gold arch, and flanking gear slots form a single focal point, with the status bars grouped directly beneath him. Seraphine’s portrait is striking, but the filters, badges, and repeated stat tiles compete for attention and make the screen slower to scan."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "Edric’s full-body portrait, gold arch, and flanking equipment slots make his character and loadout readable in one glance. The teal-and-gold palette and segmented gauges give the second build a cohesive RPG menu style, while the first build’s inventory rows and stat comparisons compete with its striking portrait."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Aveline’s full-height portrait and large serif name give the first screen an immediate focal point, with muted gold accents tying the artwork to the interface. The second screen’s smaller portrait competes with brightly outlined gear cards and columns of stats, so the eye takes longer to settle on Edric."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Aveline’s large portrait, oversized serif name, and fine gold frame give the screen a strong focal point, with vitals easy to scan alongside it. Edric’s smaller portrait competes with six gear cards, a weapon list, and a full stats column, scattering attention across the screen."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Aveline’s cinematic portrait and oversized name anchor the screen immediately, and the color-coded vitals are easy to scan beside them. The second screen has an elegant parchment palette and full-body illustration, but its stacked headers and decorative labels compete for attention before the eye reaches Caelan."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "Aveline’s full-height portrait and misty ruins create an immediate focal point, and the deep green and gold palette carries the fantasy atmosphere into the interface. The party and vitals are easy to scan at the edges, while Caelan’s screen divides attention between the oversized name, the lower figure, and the equipment list."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "slight",
+    "why": "The moonlit ruins and illuminated armor give the second screen a stronger fantasy atmosphere and draw the eye straight to Caelan. The first is easier to scan, but the second keeps its denser stats and equipment at the edges, where they leave the portrait room to dominate."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "The parchment palette, large serif name, and full-body portrait framed by fine gold geometry give Caelan Veyne a distinct presence at a glance. The first screen’s moonlit artwork is striking, but equipment and stats crowd it on both sides, while the second gives the character room and keeps vital stats in one easy-to-scan column."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The moonlit character portrait gives the second screen an immediate focal point, and the restrained gold accents and serif headings carry its fantasy art direction into the interface. Equipment and attributes are easy to scan on either side of the portrait, while the first screen’s tightly packed cards and status bars compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The moonlit portrait gives Caelan an immediate presence, while restrained gold accents, serif headings, and open spacing make his equipment and attributes easy to scan. In the second build, the party cards, gear grid, and rows of stat bars compete for attention, leaving Caelum’s name and status with less visual weight."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "Caelan’s watercolor portrait and oversized serif name give the screen an immediate focal point, with a parchment palette and illustrated gear that carry the fantasy art direction through the whole page. The three columns below make vitals, attributes, and gear easy to scan, while the first screen gives the party roster, equipment cards, and stat bars nearly equal visual weight."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The watercolor portrait and oversized serif name give the first screen an immediate focal point, while the spacious overview makes vitals and gear easy to scan. The second screen’s navy and gold palette evokes a classic RPG menu, but the party cards, equipment grid, and stat bars all compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The first screen pairs Caelan’s oversized name with a sweeping watercolor portrait, then puts vitals and gear in a quiet, easy-to-scan band below. The second has a striking full-body portrait, though the dense equipment column and bright gold button compete with it for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The watercolor portrait, mountain backdrop, and oversized serif name give the second screen a cohesive fantasy identity and a focal point you grasp immediately. Its three quiet columns make vitals, attributes, and gear easy to scan, while the first screen’s bright equipment button pulls attention away from its full-body portrait."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "Kael’s full-height portrait, subtle gold rings, and generous spacing give the screen a distinct fantasy identity and make his name, class, and level easy to find. In the second build, filters, rarity badges, and stat previews compete for attention across three equally prominent panels."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "Kael’s full-height portrait, fine serif type, and restrained gold accents give the second screen a distinct fantasy identity, with stats and gear easy to scan on either side. The first screen’s equally prominent panels, dense item badges, and comparison numbers make the character compete with the armory for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "Rhosyn’s illustrated portrait and large serif name give the screen an immediate focal point, while fine gold borders and generous spacing make status and equipment easy to scan. Caelum’s screen gives similar visual weight to gear filters, rarity badges, and stat comparisons, so the character gets lost in the armory."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "Rhosyn’s large illustrated portrait anchors the screen, while restrained gold trim and generous spacing make status and equipment easy to scan. The first build’s equally prominent panels, filters, and rarity badges compete with Caelum’s character summary and give the screen the feel of an inventory dashboard."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Kael’s oversized name and moonlit portrait anchor the screen immediately, with health and equipment easy to pick out along the edges. Rhosyn’s portrait is expressive, but the two large framed panels and scattered gold badges pull attention toward the details before the character has a chance to register."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "Kael’s moonlit portrait and oversized serif name give the screen an immediate focal point, with the vital bars and illustrated gear easy to find around him. Rhosyn’s portrait has character, but the two large framed panels and dense stat grid compete with it for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "The full-height portrait, icy mountain backdrop, and oversized serif name give Kael an immediate presence, while the quieter equipment and stat columns stay easy to scan. Seraphine’s portrait has strong character, but the dense grids, filters, and stat comparisons pull attention in several directions at once."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "Kael’s full-height portrait, icy mountain backdrop, and oversized serif name establish a strong focal point, with health and equipment easy to scan on either side. Seraphine’s portrait has character, but the surrounding loadout tiles, inventory controls, and stat comparisons compete for attention as soon as the screen opens."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The watercolor portrait, parchment, and ledger typography make Maren's screen feel like a page from the game's world, with her name and vital bars easy to pick up beside the art. Caelan's moonlit portrait has dramatic impact, but the dark columns and clipped content at the bottom make the opening view feel busier."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "Maren’s watercolor portrait, parchment texture, and ledger typography give the screen a distinct identity, and the selected party member and vital bars register immediately. Caelan’s moonlit portrait is striking, but the dark side panels are harder to scan and the bottom of the screen cuts off the Limit Break panel."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "Caelan’s sweeping watercolor portrait and oversized serif name create an immediate focal point, while the parchment palette and gold rules carry the fantasy art direction into the neatly spaced stats. Edric’s smaller portrait competes with the equally prominent party roster, equipment cards, and combat panels, making the screen slower to take in."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The second pairs an expansive watercolor portrait with elegant serif typography, giving Caelan an immediate focal point and the screen a distinct fantasy identity. Its quiet three-column overview makes vitals, attributes, and gear easy to scan, while the first divides attention among the party cards, equipment slots, and weapon comparisons."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "Aveline’s full-height portrait, oversized serif name, and muted gold framing give the screen a distinct fantasy identity and make the active character immediately clear. Vitals sit in a quiet, readable column beside the portrait, while Caelum’s party cards, equipment grid, and stat panels compete for attention."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "Aveline’s full-height portrait and oversized serif name give the screen an immediate focal point, with the muted green and gold palette tying the interface to the artwork. Caelum’s name shares attention with rows of equipment cards, status badges, and stat bars, making the selected character harder to take in at a glance."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The full-height character art, oversized serif name, and warm ivory palette give the second screen a distinct fantasy identity and an immediate focal point. Its vitals and equipment are easy to scan in one quiet column, while the first screen divides attention among three dense panels full of badges, controls, and stat changes."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The full-height character portrait, parchment palette, and fine gold linework give the first screen a distinct fantasy identity, while generous spacing makes the name, health, and equipment easy to scan. The second gives three dense columns of filters, gear badges, and stat deltas similar visual weight, so the character gets lost in the armory."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Kael’s full-length portrait, fine gold rings, and generous negative space give the screen an immediate focal point, with health and gear easy to find at either side. Rhosyn’s portrait has a strong silhouette, but the two large framed panels compete with it for attention and make the opening view feel busier."
+   },
+   {
+    "judge": "codex:gpt-6.2-sol@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "clear",
+    "why": "Kael’s full-length portrait and delicate gold rings give the second screen a distinct fantasy identity and an immediate focal point. The open layout and consistent spacing make equipment and attributes easier to scan, while the first screen’s framed panels and repeated NEW badges compete with Rhosyn’s portrait."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The second screen delivers far more distinctive art direction and visual craft, pairing a luminous parchment codex and seamless watercolor-and-ink full-body illustration with crisp editorial typography, generous breathing room, and zero UI overlapping the character. While the first build achieves slick modern dark-fantasy drama with fewer on-screen numbers, it relies on a more familiar dark-glass overlay with minor collisions over the armor and cape, whereas the second stays calmly scannable while surfacing vitals, elemental affinities, and party danger states at a glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 0,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "claude:claude-fable-5-2@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The second screen delivers stronger immediate Final Fantasy impact and a calmer single focal hierarchy, pairing a commanding centered portrait against a moonlit alpine backdrop with cleanly framed vitals, illustrated equipment cards, and six core attributes you absorb at once. While the first screen has lovely watercolor art and refined parchment typography, its four six-row dotted-leader tables and detailed party column compete for attention and read more like a text-heavy illustrated ledger than an effortless game screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "decisive",
+    "why": "The first screen achieves immediate art-directed impact by centering a full-body watercolor portrait directly on warm parchment with generous whitespace, clear party status callouts, and an effortlessly scannable stat layout that fits cleanly in the viewport. The second screen, despite solid dark-navy styling and portrait art, opens as a dense three-column dashboard cluttered with bordered cards, search and sort controls, active comparison diffs, and bottom-clipped sections that fracture visual focus."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 1,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "decisive",
+    "why": "The second screen delivers immediate, bespoke JRPG art direction by pairing a full-body painted character plate seamlessly set on textured parchment with crisp dotted-leader tables, clear vital gauges, and scannable party status badges that fit comfortably within the viewport. By contrast, the first screen reads like a crowded dark-mode dashboard packed with nested cards, filter pills, a search bar, a sort dropdown, and noisy stat-delta arrows across three dense columns that clip off the bottom edge, making it much harder to grasp the character at a glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "The first build establishes an effortless focal point around the arched full-body portrait flanked by equipment slots, delivering calm spacing, crisp typographic hierarchy, and a complete game-native composition that fits cleanly within the viewport. Although the second build has an appealing classic blue palette and portrait, its search bar, sort dropdown, utility toolbar buttons, dense stat-delta grid, and clipped bottom sections make it feel cluttered and dashboard-like at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 2,
+    "modelA": "antigravity:gemini-4-neon@xhigh",
+    "modelB": "claude:claude-sonnet-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-sonnet-5-5@xhigh",
+    "margin": "clear",
+    "why": "The second screen immediately reads like a bespoke fantasy RPG menu, centering Edric Valemont in a gold-trimmed arched showcase flanked by equipment slots, segmented gauges, and calm, readable stats that fit cleanly within the viewport. Although the first screen has a striking portrait and classic navy-and-gold palette, its dense three-column layout feels closer to a web dashboard—cluttered with search, sort, and palette controls, twelve simultaneous stat-diff previews, and clipped headings along the bottom edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The first build commands immediate attention with a sweeping, atmospheric hero portrait, generous breathing room, and an unmistakable visual hierarchy that lets a player read party selection, vitals, and core attributes in a single glance. Although the second build has authentic Final Fantasy styling, it crowds the opening viewport with six equipment cards around a smaller portrait, an inline weapon list and inspector, and three stacked stat sections that scatter focus and make the screen feel busy rather than calm."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 3,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The second build commands immediate attention with a monumental painterly portrait, refined gold hairlines, and generous breathing room that let you read the character's vitals and core attributes effortlessly at a glance. Although the first build has authentic RPG theming and nice segmented bars, it boxes a much smaller portrait between six equipment cards alongside a full gear-comparison pane and three stacked stat tables, leaving the screen crowded without a single calm focal point."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The second screen immediately reads as a cohesive, atmospheric RPG menu with its dramatic framed portrait, dark teal-and-gold palette, aligned vitals panel, and bottom control hints all fitting cleanly inside the viewport. While the first screen has an attractive light-parchment editorial look and full-body art, its double header pushes content down until the dark Limit Break card is visibly clipped at the bottom edge, making it feel more like a scrolling webpage than a finished game screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 4,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "codex:gpt-6.1-sol@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "clear",
+    "why": "The first build lands immediately as a finished AAA fantasy RPG menu, uniting its atmospheric portrait, dark emerald-and-gold palette, clear HP/MP/XP bars, and keyboard navigation prompts into a disciplined single-screen layout where every frame aligns cleanly. Although the second build has a striking light-parchment Final Fantasy artbook aesthetic and graceful full-body illustration, its heavier double header, hairline stat bars, and overstacked right column—which abruptly slices the dark Limit Break card in half at the bottom viewport edge—break the sense of a complete, effortless game screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "clear",
+    "why": "The second screen delivers unmistakable Final Fantasy atmosphere at first glance, seamlessly blending its moonlit Gothic portrait into an obsidian-and-gold interface framed by a single game-native navigation bar. While the first build offers a calm parchment palette with cleaner vitals and a visible party roster, its tall two-row web-app header, card-list styling, and abruptly clipped dark Limit Break banner make it feel more like an editorial webpage than an immersive RPG menu."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 5,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "clear",
+    "why": "The second screen wins at first glance with an airy, editorial parchment aesthetic that frames the full-body character directly beneath his name alongside an illustrated party rail and crisp, instantly scannable vitals, attributes, and gear. While the first screen has strong dark-fantasy atmosphere in its moonlit centerpiece, its denser flanking panels, dim low-contrast vitals, distracting solid gold optimize button, and awkward bottom-edge cropping of the character's legs and overlapping class title make it noticeably busier and less cohesive to read between fights."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The first build immediately commands attention as an authentic modern Final Fantasy character screen, anchoring an airy three-column layout around a seamlessly blended full-body portrait, classical serif display typography, and refined hairline dividers. The second build omits character artwork entirely in favor of a tiny geometric icon, reading like a dense, box-heavy dashboard packed with nested borders, pill badges, utility controls, and uniform sans-serif typography."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 6,
+    "modelA": "codex:gpt-6-astra@ultra",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@ultra",
+    "margin": "decisive",
+    "why": "The second screen immediately reads like an art-directed Final Fantasy character menu, anchoring the eye with an atmospheric full-body portrait seamlessly blended into a dark backdrop and framed by refined serif typography, subtle hairlines, and calm spacing. By contrast, the first screen feels like a generic dark-mode web dashboard with no character artwork, scattering attention across three crowded panels of nested rounded cards, competing progress bars, and dense badge pills."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The first build immediately commands attention with bespoke painterly Final Fantasy character art, matching illustrated gear icons, warm parchment tones, and refined serif typography that organize the character's identity, vitals, attributes, and equipment into a calm, instantly readable focal layout. The second build lacks character artwork altogether and reads like a dense dark-mode dashboard packed with competing boxes, badges, stat deltas, and bottom-clipped panels that demand scanning rather than delivering an effortless glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 7,
+    "modelA": "gemini:gemini-4-neon@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second screen delivers an unmistakable, art-directed Final Fantasy identity immediately upon opening, pairing an evocative painterly character portrait and matching illustrated gear icons with refined serif typography on a warm parchment canvas. Its calm, unclipped three-column summary makes vitals, attributes, and gear effortlessly glanceable, whereas the first screen lacks character imagery and overwhelms the viewport with dense dark-mode dashboard cards and clipped stat panels."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build makes a far more distinctive, art-directed first impression with its luminous watercolor-on-parchment hero illustration seamlessly echoed by bespoke painted gear icons, crisp serif hierarchy, and calm, well-proportioned spacing. While the second build offers a dramatic dark-mode full-body centerpiece, its crowded right column—with wireframe item icons, a heavy gold optimize button, and a clipped Limit break section at the bottom edge—feels busier and less resolved at a glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 8,
+    "modelA": "codex:gpt-6.2-astra@xhigh",
+    "modelB": "codex:gpt-6-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The second screen delivers an immediately distinctive Final Fantasy art direction, blending a lush watercolor portrait and bespoke painted gear icons into a calm parchment layout with crisp contrast and effortless three-column glanceability. By contrast, the first screen feels closer to a heavier dark-mode web layout, with generic outline icons, a bright yellow optimize button competing with the hero, dim secondary labels, and a Limit break section clipped off at the bottom right of the viewport."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "The first build immediately lands as an authentic modern Final Fantasy character screen, anchoring a spacious, refined composition around a full-body character illustration flanked by crisp serif typography and effortlessly scannable vitals and gear. The second build lacks character artwork altogether and packs the viewport with three dense, bordered columns of filter chips, search inputs, item badges, KPI boxes, and comparison tables that read more like a cluttered dark-mode dashboard than a fantasy RPG character screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 9,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second screen immediately feels like an authentic Final Fantasy character view, anchoring a calm, spacious canvas on a full-body character portrait framed by refined serif typography and effortlessly scannable vitals, stats, and gear. By contrast, the first screen omits character artwork altogether and fills the viewport with boxed panels, filter pills, rarity tags, and delta tables that read at first glance like a crowded SaaS dashboard rather than an RPG screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "The second screen immediately reads as a genuine Final Fantasy-inspired RPG menu, anchoring the eye with a full painted character portrait, refined serif typography, chamfered hairline frames, and calm spacing that keeps status, resistances, and equipment effortlessly scannable inside the viewport. The first screen lacks any character artwork and feels like a crowded dark-mode SaaS dashboard overloaded with search and filter controls, repetitive rarity badges, and clipped bottom cards that compete for attention."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 10,
+    "modelA": "gemini:gemini-4-carbon@high",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "decisive",
+    "why": "The first build immediately feels like an authentic Final Fantasy character screen, anchoring the composition with a richly painted full-figure portrait, subtle chamfered frames, refined serif typography, and well-spaced panels where vitals, resistances, and gear read effortlessly without clipping. The second build lacks character artwork altogether and reads like a crowded dark-mode web dashboard overwhelmed by filter pills, search controls, nested KPI tiles, competing badges, and cards clipped at the bottom edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The first build delivers immediate AAA Final Fantasy presence by centering Kael Ashford against a full-bleed moonlit mountain scene, uniting dramatic serif hierarchy, translucent framing, and painted equipment icons around one calm, instantly readable focal point. Although the second build is neatly crafted, its flat dark backdrop, side-tucked portrait, dense stat-and-resistance panel, and prominent gold NEW badges split the eye and feel noticeably busier at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 11,
+    "modelA": "claude:claude-opus-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@ultra",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "clear",
+    "why": "The second screen delivers immediate AAA Final Fantasy presence through its full-bleed moonlit backdrop, centered hero composition, bespoke illustrated gear icons, and unboxed floating typography that unify the viewport around one effortless focal point. While the first build is clean and cohesive, dividing the view into framed panels packed with dotted stat tables, monochrome outline icons, and four bright yellow NEW badges creates more visual clutter and less dramatic impact at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "The first screen opens with immediate AAA RPG art direction, uniting a full-bleed atmospheric portrait of Kael Ashford with floating serif typography, bespoke painted equipment icons, and effortlessly scannable vitals and stats that fit cleanly in the viewport. The second screen packs its blue-and-gold interface into a dense three-column web dashboard of loadout grids, searchable inventory tables, stat-diff arrows, and clipped bottom sections that dilute focus and overwhelm a quick glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 12,
+    "modelA": "codex:gpt-6.2-astra@ultra",
+    "modelB": "antigravity:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@ultra",
+    "margin": "decisive",
+    "why": "The second screen immediately feels like an art-directed Final Fantasy character menu, anchoring the viewport with a seamless full-bleed portrait, bold serif hierarchy, painted equipment icons, and calm breathing room where vitals, gear, and stats read at a glance. By contrast, the first screen confines the portrait to a narrow left rail and fills the remaining space with a dense three-column dashboard of bordered boxes, search and filter controls, stat-diff arrows, and clipped bottom sections that force scanning instead of offering a clear focal state."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "B",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "The second screen's illustrated parchment-and-ink art direction gives Maren Ashvale's watercolor figure, bold HP/MP/EXP vitals, color-coded affinities, and party status rail effortless first-glance readability within a calm, unclipped frame. While the first screen has an atmospheric dark-fantasy portrait, its understated hairline vitals are upstaged by the bright Optimize equipment button, its low-contrast dark stats take more work to scan, and the Limit Break panel is visibly cut off at the bottom edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 13,
+    "modelA": "claude:claude-fable-5-2@xhigh",
+    "modelB": "codex:gpt-6-astra@ultra",
+    "shownFirst": "A",
+    "winner": "claude:claude-fable-5-2@xhigh",
+    "margin": "clear",
+    "why": "First delivers a cohesive, bespoke illustrated-ledger aesthetic on warm parchment where the full-body watercolor portrait, bold HP/MP/XP vitals, color-coded party status badges, and dotted-leader tables fit the viewport cleanly and read at a single glance. Second creates strong dark-fantasy atmosphere around its armored center portrait, but relies on dim low-contrast labels, lets a heavy solid-gold Optimize equipment button overpower the understated vitals bars, and clips the Limit Break card and Duskblade title against the bottom edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "clear",
+    "why": "The first build immediately commands attention with cohesive Final Fantasy-inspired watercolor art direction, refined serif typography, painted gear thumbnails, and an open hero composition that makes the character, vitals, attributes, and equipped gear readable in a single calm glance. The second build has a clean dark-emerald RPG palette, but packing a party bar, six gear slot cards around a smaller portrait, a weapon picker, item details, and three stat blocks onto the opening screen creates a far denser, dashboard-like wall of panels with no single serene focal point."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 14,
+    "modelA": "claude:claude-sonnet-5-5@xhigh",
+    "modelB": "codex:gpt-6.2-astra@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-astra@xhigh",
+    "margin": "decisive",
+    "why": "The second screen delivers immediate Final Fantasy art direction through a sweeping watercolor hero portrait seamlessly blended into textured parchment, paired with refined serif typography and an unmistakably calm focal point. Its airy, hairline-divided overview lets a player absorb vitals, attributes, and illustrated gear in a single glance, whereas the first screen crowds the viewport with more than a dozen competing bordered boxes spanning party cards, paper-doll slots, an open weapon-swap list, and dense stat panels."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "The second screen immediately feels like an art-directed modern fantasy RPG, anchored by a commanding character portrait, cohesive dark-and-gold typography, and a calm, glanceable vitals panel that fits cleanly within the frame. The first lacks any character imagery and instead opens as a crowded, dashboard-like grid of competing cards, stat bars, and delta readouts that clip at the bottom edge."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 15,
+    "modelA": "codex:gpt-6.2-sol@xhigh",
+    "modelB": "gemini:gemini-4-neon@xhigh",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.2-sol@xhigh",
+    "margin": "decisive",
+    "why": "The first build lands with immediate prestige-RPG art direction, anchoring the viewport around Aveline Voss's dramatic portrait, generous breathing room, and refined gold-on-obsidian typography so her vitals, attributes, and party roster read effortlessly at a glance. The second build lacks character artwork and crowds the screen with competing boxes, status pills, stat-diff bars, and clipped bottom panels, feeling far more like a dense navy-blue dashboard than an inviting Final Fantasy character screen."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "B",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The second screen makes an immediate, unmistakably Final Fantasy-inspired impression with its full-body character illustration, painted companion portraits, refined serif typography, and calm parchment art direction. In contrast, the first build lacks any character imagery and opens into a cramped, SaaS-like three-column inventory dashboard packed with search bars, filter chips, badges, and stat tables that bury the character's state at first glance."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 16,
+    "modelA": "codex:gpt-6.1-sol@xhigh",
+    "modelB": "gemini:gemini-4-carbon@high",
+    "shownFirst": "A",
+    "winner": "codex:gpt-6.1-sol@xhigh",
+    "margin": "decisive",
+    "why": "The first build immediately reads as a bespoke Final Fantasy character screen, anchoring the eye on a full-body painted portrait set against warm parchment, refined serif typography, and calm, scannable vitals and equipment. The second build lacks character artwork altogether and looks like a dense dark-mode SaaS inventory dashboard, cramming three competing columns of filter pills, badges, stat cards, and comparison tables that overwhelm a quick glance between fights."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "B",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "clear",
+    "why": "The first build immediately reads as an authentic, self-contained Final Fantasy RPG menu, pairing a richly lit portrait and illustrated party bar with chamfered hairline panels, crisp segmented vitals, and balanced framing where every element fits cleanly inside the viewport. While the second build has a striking centered full-body hero and airy spacing, its web-app chrome (breadcrumbs, external link arrow, and loud gold Optimize button), wispy stat bars, and awkwardly clipped Limit break section at the bottom right undercut both its polish and RPG immersion."
+   },
+   {
+    "judge": "antigravity:gemini-4-neon@xhigh",
+    "pairIndex": 17,
+    "modelA": "codex:gpt-6-astra@xhigh",
+    "modelB": "claude:claude-opus-5-5@xhigh",
+    "shownFirst": "A",
+    "winner": "claude:claude-opus-5-5@xhigh",
+    "margin": "clear",
+    "why": "The second screen immediately reads as an authentic Final Fantasy-inspired RPG menu, combining a richly framed portrait, illustrated party switcher, chamfered double-line panels, segmented HP/MP/Surge bars, and clear elemental weakness callouts that fit cleanly within the viewport. While the first build has a striking full-body centerpiece, its web-app chrome (breadcrumbs, external-link arrow, chevron list rows, and flat gold CTA button) feels less native to a game, and its right column overflows to clip the Limit break section at the bottom edge."
+   }
+  ]
+ }
+}

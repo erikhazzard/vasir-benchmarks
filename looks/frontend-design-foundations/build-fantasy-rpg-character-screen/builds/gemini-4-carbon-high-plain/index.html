@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="crystal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astral Chronicles — Final Fantasy Inspired Character Menu</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Shared Global SVG Defs (Prevents duplicate gradient IDs across repeated cursors) -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none">
+    <defs>
+      <linearGradient id="gloveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="65%" stop-color="#dfe7f7"/>
+        <stop offset="100%" stop-color="#a8b7d8"/>
+      </linearGradient>
+      <linearGradient id="cuffGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7dfa0"/>
+        <stop offset="100%" stop-color="#b68938"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- Ambient Lifestream / Crystal Starlight Backdrop -->
+  <canvas id="aether-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- TOP TELEMETRY & CONFIG BAR -->
+    <header class="ff-window top-bar" role="banner">
+      <span class="corner-ornament tl" aria-hidden="true"></span>
+      <span class="corner-ornament tr" aria-hidden="true"></span>
+      <span class="corner-ornament bl" aria-hidden="true"></span>
+      <span class="corner-ornament br" aria-hidden="true"></span>
+
+      <div class="brand-cluster">
+        <div class="crystal-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 36" width="22" height="28">
+            <defs>
+              <linearGradient id="hdrCrystal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e0f2fe"/>
+                <stop offset="45%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <polygon points="14,1 26,15 14,35 2,15" fill="url(#hdrCrystal)" stroke="#fef08a" stroke-width="1.2"/>
+            <polyline points="14,1 14,35 M2,15 26,15" stroke="#ffffff" stroke-width="0.8" opacity="0.65"/>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="eyebrow-crumb">
+            <span class="series-title">ASTRAL CHRONICLES</span>
+            <span class="crumb-sep">▸</span>
+            <span id="active-mode-crumb" class="crumb-current">EQUIP &amp; MATERIA</span>
+          </div>
+          <div class="location-line">
+            <span class="loc-pin" aria-hidden="true">✦</span>
+            <span>Floating Continent — Sanctum of the Wind Crystal</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="telemetry-cluster">
+        <div class="telemetry-stat" data-help="Party Gil reserves available at weapon smiths and apothecaries.">
+          <span class="tel-label">GIL</span>
+          <span id="gil-display" class="tel-value gold-text">148,650 <small>G</small></span>
+        </div>
+
+        <div class="telemetry-divider" aria-hidden="true"></div>
+
+        <div class="telemetry-stat" data-help="Total elapsed journey time since departing Lindblum.">
+          <span class="tel-label">TIME</span>
+          <span id="clock-display" class="tel-value">42:18:09</span>
+        </div>
+
+        <div class="telemetry-divider" aria-hidden="true"></div>
+
+        <div class="theme-switcher" role="group" aria-label="FF Window Color Theme">
+          <span class="tel-label">WINDOW</span>
+          <button type="button" class="theme-chip active" data-theme-select="crystal" data-help="Window Style: Classic Crystal Cobalt (FFIV / FFVII / FFIX)">Crystal</button>
+          <button type="button" class="theme-chip" data-theme-select="eorzea" data-help="Window Style: Astral Obsidian & Gold Filigree (FFXIV / FFXVI)">Obsidian</button>
+          <button type="button" class="theme-chip" data-theme-select="mako" data-help="Window Style: Mako Reactor Emerald-Slate (FFVII Remake)">Mako</button>
+          <button type="button" class="theme-chip" data-theme-select="ivalice" data-help="Window Style: Archadian Bronze & Parchment Dusk (FFXII)">Ivalice</button>
+        </div>
+
+        <button type="button" id="sfx-toggle" class="sfx-btn" aria-pressed="true" data-help="Toggle synthesized Final Fantasy crystal menu chimes [Shortcut: M]">
+          <span id="sfx-icon" aria-hidden="true">♫</span>
+          <span id="sfx-label">SFX ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN 3-COLUMN CHARACTER WORKSPACE -->
+    <main class="screen-grid">
+      <!-- COLUMN 1: COMMAND MENU & PARTY ROSTER -->
+      <aside class="left-rail" aria-label="Menu Commands and Party Roster">
+        <!-- Classic FF Command Window -->
+        <nav class="ff-window command-panel" aria-label="Character Submenus">
+          <span class="corner-ornament tl" aria-hidden="true"></span>
+          <span class="corner-ornament tr" aria-hidden="true"></span>
+          <span class="corner-ornament bl" aria-hidden="true"></span>
+          <span class="corner-ornament br" aria-hidden="true"></span>
+
+          <div class="window-caption">COMMAND</div>
+          <ul id="command-list" class="command-list" role="tablist">
+            <li role="presentation">
+              <button type="button" role="tab" class="cmd-btn active" data-tab="equip" aria-selected="true"
+                data-help="Equip weapons, armor, and relics, or link Crystallia Materia orbs into sockets.">
+                <span class="cmd-cursor-slot" aria-hidden="true"></span>
+                <span class="cmd-name">Equip &amp; Materia</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="tab" class="cmd-btn" data-tab="status" aria-selected="false"
+                data-help="Inspect complete attributes, elemental affinities, radar balance, and character lore.">
+                <span class="cmd-cursor-slot" aria-hidden="true"></span>
+                <span class="cmd-name">Status &amp; Lore</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="tab" class="cmd-btn" data-tab="abilities" aria-selected="false"
+                data-help="Review Job Arts, Magic, and Eidolons, track AP Mastery, and cast restorative spells.">
+                <span class="cmd-cursor-slot" aria-hidden="true"></span>
+                <span class="cmd-name">Abilities &amp; Magic</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="tab" class="cmd-btn" data-tab="crystarium" aria-selected="false"
+                data-help="Spend Crystal Points (CP) along the character’s astral constellation to unlock permanent stat upgrades.">
+                <span class="cmd-cursor-slot" aria-hidden="true"></span>
+                <span class="cmd-name">Crystarium</span>
+                <span id="nav-cp-badge" class="cmd-badge">3 CP</span>
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" role="tab" class="cmd-btn" data-tab="items" aria-selected="false"
+                data-help="Use Potions, Ethers, and Elixirs on party members, or inspect rare Key Items.">
+                <span class="cmd-cursor-slot" aria-hidden="true"></span>
+                <span class="cmd-name">Items &amp; Relics</span>
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Party Formation Roster -->
+        <section class="ff-window party-panel" aria-label="Party Formation">
+          <span class="corner-ornament tl" aria-hidden="true"></span>
+          <span class="corner-ornament tr" aria-hidden="true"></span>
+          <span class="corner-ornament bl" aria-hidden="true"></span>
+          <span class="corner-ornament br" aria-hidden="true"></span>
+
+          <div class="party-panel-header">
+            <span class="window-caption">PARTY</span>
+            <span id="target-prompt-pill" class="target-prompt-pill hidden">SELECT TARGET [ESC]</span>
+          </div>
+
+          <div id="party-list" class="party-list">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </section>
+      </aside>
+
+      <!-- COLUMN 2: ACTIVE CHARACTER HERO PORTRAIT & LIVE VITALS -->
+      <section class="ff-window hero-panel" aria-label="Selected Character Overview">
+        <span class="corner-ornament tl" aria-hidden="true"></span>
+        <span class="corner-ornament tr" aria-hidden="true"></span>
+        <span class="corner-ornament bl" aria-hidden="true"></span>
+        <span class="corner-ornament br" aria-hidden="true"></span>
+
+        <div id="hero-stage-mount" class="hero-stage-mount">
+          <!-- Populated dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- COLUMN 3: INTERACTIVE SUB-SCREEN WORKSPACE -->
+      <section class="ff-window workspace-panel" aria-label="Active Subscreen Details">
+        <span class="corner-ornament tl" aria-hidden="true"></span>
+        <span class="corner-ornament tr" aria-hidden="true"></span>
+        <span class="corner-ornament bl" aria-hidden="true"></span>
+        <span class="corner-ornament br" aria-hidden="true"></span>
+
+        <div id="workspace-header" class="workspace-header">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div id="workspace-body" class="workspace-body">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- CLASSIC FINAL FANTASY CONTEXTUAL HELP FOOTER -->
+    <footer class="ff-window help-bar" role="status" aria-live="polite">
+      <span class="corner-ornament tl" aria-hidden="true"></span>
+      <span class="corner-ornament tr" aria-hidden="true"></span>
+      <span class="corner-ornament bl" aria-hidden="true"></span>
+      <span class="corner-ornament br" aria-hidden="true"></span>
+
+      <div class="help-main">
+        <span class="help-crystal-dot" aria-hidden="true">❖</span>
+        <span id="help-text">Select equipment slots or Materia sockets to customize your party before ascending the Sanctum.</span>
+      </div>
+      <div class="help-shortcuts" aria-label="Keyboard Shortcuts">
+        <span><kbd>1</kbd>–<kbd>4</kbd> / <kbd>Q</kbd><kbd>E</kbd> Ally</span>
+        <span><kbd>[</kbd><kbd>]</kbd> Tab</span>
+        <span><kbd>R</kbd> Row</span>
+        <span><kbd>M</kbd> SFX</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Scripts loaded in clean dependency order (works both via file:// and http://) -->
+  <script src="audio.js"></script>
+  <script src="portraits.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
