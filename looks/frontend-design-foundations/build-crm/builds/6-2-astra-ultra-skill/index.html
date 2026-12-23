@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#163c33">
+  <meta name="description" content="Relay sales workspace for deals and contacts.">
+  <title>Deals pipeline · Relay</title>
+  <link rel="icon" href="assets/relay.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="pipeline.css">
+  <link rel="stylesheet" href="contacts.css">
+  <script defer src="seed.js"></script>
+  <script defer src="marks.js"></script>
+  <script defer src="pipeline.js"></script>
+  <script defer src="contacts.js"></script>
+  <script defer src="workspace.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#page">Skip to content</a>
+  <div class="workspace">
+    <aside class="workspace-rail" id="workspace-rail" aria-label="Workspace">
+      <div class="workspace-rail__head">
+        <a class="relay-brand" href="#pipeline" aria-label="Relay home">
+          <svg class="relay-brand__mark" width="33" height="33" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><g fill="#e65732"><path d="M1 9.5 12 5v11l-11 5z"/><path d="M14 4.1 25 0v21l-11 4.7z"/><path d="M9 27.5 20 23l8 9.5L17 36z"/><path d="m22 22 10.8-4.7 2.3 3-6.5 10.4z"/></g></svg>
+          <span>Relay</span>
+        </a>
+        <button class="workspace-rail__close" id="close-nav" type="button" aria-label="Close navigation"><span data-icon="x"></span></button>
+      </div>
+      <div class="workspace-rail__body">
+        <button class="team-selector" data-team type="button" aria-label="View Northstar sales team">
+          <span class="team-selector__mark" data-icon="aperture"></span>
+          <span class="team-selector__copy"><strong>Northstar</strong><small>Sales workspace</small></span>
+          <span class="team-selector__chevrons" data-icon="chevrons-up-down"></span>
+        </button>
+        <nav class="workspace-nav" aria-label="Main navigation">
+          <p class="rail-label">Workspace</p>
+          <a class="workspace-nav__link" href="#pipeline" data-nav="pipeline"><span data-icon="columns-3"></span>Deals pipeline</a>
+          <a class="workspace-nav__link" href="#contacts" data-nav="contacts"><span data-icon="contact-round"></span>Contacts</a>
+        </nav>
+        <section class="pinned-contacts" aria-labelledby="pinned-label">
+          <div class="pinned-contacts__head">
+            <p class="rail-label" id="pinned-label">Pinned contacts</p>
+            <button class="rail-icon" type="button" id="manage-pins" aria-label="Manage pinned contacts" title="Manage pinned contacts"><span data-icon="plus"></span></button>
+          </div>
+          <div id="pinned-list"></div>
+        </section>
+      </div>
+      <button class="account-menu" data-team type="button" aria-label="View sales team, signed in as Alex Morgan">
+        <img src="assets/alex.webp" width="34" height="34" class="account-menu__portrait" alt="">
+        <span class="account-menu__copy"><strong>Alex Morgan</strong><small>Sales lead</small></span>
+        <span class="account-menu__more" data-icon="more-horizontal"></span>
+      </button>
+    </aside>
+    <button class="mobile-scrim" hidden type="button" aria-label="Close navigation"></button>
+    <div class="workspace__body">
+      <header class="workspace-bar">
+        <div class="workspace-bar__trail">
+          <button type="button" class="bar-toggle" id="toggle-nav" aria-expanded="true" aria-controls="workspace-rail" aria-label="Toggle navigation" title="Toggle navigation"><span data-icon="panel-left"></span></button>
+          <nav class="workspace-crumbs" aria-label="Breadcrumb" id="breadcrumbs"></nav>
+        </div>
+        <div class="workspace-bar__actions">
+          <button class="workspace-search" id="open-search" type="button" aria-label="Search workspace"><span data-icon="search"></span><span class="workspace-search__label">Search</span><kbd id="search-shortcut">⌘ K</kbd></button>
+          <span class="workspace-bar__rule" aria-hidden="true"></span>
+          <button class="team-stack" data-team type="button" aria-label="View the three sales team members">
+            <img class="team-stack__portrait" src="assets/alex.webp" alt="" width="26" height="26">
+            <img class="team-stack__portrait" src="assets/maya.webp" alt="" width="26" height="26">
+            <img class="team-stack__portrait" src="assets/sam.webp" alt="" width="26" height="26">
+          </button>
+        </div>
+      </header>
+      <main class="workspace-page" id="page" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog class="ui-modal ui-surface ui-surface--elevation-5" aria-labelledby="modal-title" id="workspace-modal">
+    <div class="ui-modal__head">
+      <h2 class="ui-modal__title" id="modal-title"></h2>
+      <button class="ui-button ui-button--icon" id="modal-close" type="button" aria-label="Close dialog"><span data-icon="x"></span></button>
+    </div>
+    <div class="ui-modal__body" id="modal-body"></div>
+  </dialog>
+  <div class="ui-toast" id="workspace-toast" role="status" aria-live="polite"></div>
+  <noscript>Enable JavaScript to open the Relay workspace.</noscript>
+</body>
+</html>

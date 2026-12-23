@@ -1,0 +1,5 @@
+Mode: built-in image_gen; original concept art.
+
+CAELAN: Vertical 2:3 full-body original silver-haired male knight for an elegant dark fantasy JRPG character screen. Engraved steel armor over a black/navy long coat, antique gold trim, desaturated blue mantle, narrow longsword pointing down. Full body with boots visible. Realistic Japanese RPG painterly key art. Dark moonlit ruined gothic arches, blue-gray mountains, low mist, near-black edges. Calm and resolute, elegant and melancholy. No text, watermark, logos or UI.
+
+PARTY: Landscape 3:2 image split exactly at 50% into two vertical equal-width full-body portraits. Left: original auburn-haired female mage, deep teal and black ornate robe, bronze trims, azure crystal staff. Right: original dark-skinned male ranger, black shoulder-length hair, dark leather armor and charcoal-green cape, longbow down by side. Moonlit ruined gothic cathedral and blue-gray fog background for each panel. Detailed realistic high-end fantasy JRPG art, restrained silver-blue lighting. Each complete character stays within their half. No text, border, watermark, logos or UI.

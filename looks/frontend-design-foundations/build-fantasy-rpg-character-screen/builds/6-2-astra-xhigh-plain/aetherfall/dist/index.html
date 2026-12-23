@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e17"><meta name="description" content="Explore the heroes of Aetherfall Chronicles, their attributes, equipment, and arcane abilities.">
+<title>Aetherfall Chronicles · Character overview</title>
+<link rel="icon" href="assets/crystal.svg" type="image/svg+xml">
+<link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/kael.webp" as="image">
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header"><div class="header-inner">
+  <div class="brand"><img src="assets/crystal.svg" width="42" height="48" alt=""><div>Aetherfall<small>Chronicles</small></div></div>
+  <nav aria-label="Main menu"><button data-view="Characters"><i data-icon="party"></i>Characters</button><button data-view="Equipment"><i data-icon="swords"></i>Equipment</button><button data-view="Abilities"><i data-icon="sparkles"></i>Abilities</button></nav>
+  <div class="header-utils"><span class="wallet"><i data-icon="coins"></i>18,450 <small>Gil</small></span><button class="sound" id="sound" aria-label="Enable menu sounds" title="Enable menu sounds"></button></div>
+</div></header>
+<main id="main">
+  <div class="page-heading"><div><div class="breadcrumb"><span>Main menu</span><i data-icon="right"></i><span>Party</span></div><h1 id="page-title">Character overview</h1></div>
+    <div class="cycle"><button data-step="-1" aria-label="Previous character"><i data-icon="left"></i></button><span id="page-count">01 <b>/</b> 03</span><button data-step="1" aria-label="Next character"><i data-icon="right"></i></button></div>
+  </div>
+  <div class="overview">
+    <section class="hero" id="hero" aria-label="Selected character"></section>
+    <aside class="sidebar" id="sidebar" aria-label="Character details"></aside>
+  </div>
+  <section class="party-section" aria-labelledby="party-title"><div class="section-heading"><i data-icon="party"></i><h2 id="party-title">Active party</h2><span class="heading-rule"></span><span class="party-count">3 / 3</span></div><div class="party-grid" id="party"></div></section>
+  <footer><div class="location"><i data-icon="pin"></i><span>Eryndor Highlands</span></div><span class="footer-ornament" aria-hidden="true">✧</span><div class="key-guide"><kbd>←</kbd><kbd>→</kbd><span>Switch character</span><kbd>I</kbd><span>Character info</span></div></footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"><div id="dialog-inner"></div></dialog>
+<div id="announcement" class="sr" aria-live="polite"></div>
+</body></html>

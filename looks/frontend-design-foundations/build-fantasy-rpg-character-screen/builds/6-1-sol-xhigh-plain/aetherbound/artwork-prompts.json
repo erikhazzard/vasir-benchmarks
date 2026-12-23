@@ -1,0 +1,13 @@
+{
+  "tool": "Built-in image_gen.imagegen",
+  "assets": [
+    {
+      "path": "dist/assets/cael-art.jpg",
+      "prompt": "Use case: stylized-concept. Asset type: centerpiece character illustration for a premium fantasy RPG equipment screen. Create a portrait-oriented 2:3 image, a richly detailed hand-painted Japanese fantasy RPG concept illustration. A handsome young adult male knight with tousled medium-length ash brown hair, light skin, thoughtful expression, ornate weathered silver plate armor with subtle aged gold trims, dark charcoal leather straps, forest green cloth and a long flowing black-green cape, carrying a long elegant steel sword point-down. Full figure from head to boots, centered with margin around head and feet, standing on a windswept grassy ruined marble terrace. Behind him: pale misty green mountain valleys, tiny distant gothic spires and an enormous faint circular ancient stone arch. Tactile watercolor and fine ink illustration, painterly realism, classic 2000s fantasy video game key art, sophisticated art book finish. Restrained palette of moss green, pewter, warm ivory, golden sunlight. Soft luminous ivory sky, warm backlighting. Image edges blend into off-white warm pale parchment, especially left and right edges. Hero silhouette crisp and highly detailed, background faint and dreamy. Composition character occupies 80 percent of image height; sword visible alongside legs, not cropped. No text, no lettering, no UI, no logos, no watermark."
+    },
+    {
+      "path": "dist/assets/party-art.jpg",
+      "prompt": "Use case: stylized-concept. Asset type: RPG party portrait sprite image. Create a wide landscape image with exactly three equally sized vertical portrait panels side by side, with no gutters. Each panel has a different fantasy hero painted with fine ink and luminous watercolor, detailed realistic faces, high-end classic Japanese RPG concept art on pale warm parchment with misty sage green backgrounds. LEFT THIRD: a serene beautiful young adult woman mage with flowing silver-white hair, pale blue eyes, deep indigo embroidered robe, a hint of violet magic in hand, visible from head to waist. CENTER THIRD: handsome adult red-brown haired male rogue, stubble, burgundy leather jacket, white shirt, charming sly smile, leather strap, visible from head to waist. RIGHT THIRD: beautiful dark-skinned young adult woman healer with braided dark hair, golden hair jewelry and round pendant, ivory and sage robe, visible from head to waist. Each portrait centered strictly within its own third; no overlaps between panels. Soft atmospheric cream backdrop, subdued elegant art book finish. No text, no lettering, no logo, no watermark, no frames."
+    }
+  ]
+}

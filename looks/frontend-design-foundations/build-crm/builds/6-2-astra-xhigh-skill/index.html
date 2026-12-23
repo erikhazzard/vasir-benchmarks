@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fc">
+  <title>Contacts · Folio CRM</title>
+  <link rel="icon" href="assets/folio.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="ui-skip" href="#main-content">Skip to content</a>
+  <div class="workspace-shell">
+    <aside class="workspace-nav" id="workspace-nav" aria-label="Workspace sidebar"></aside>
+    <div class="workspace-shell__page">
+      <header class="workspace-bar" id="workspace-bar"></header>
+      <main class="workspace-main" id="main-content" tabindex="-1"></main>
+    </div>
+  </div>
+  <button class="nav-scrim" id="nav-scrim" aria-label="Close navigation" hidden></button>
+  <dialog class="ui-dialog ui-surface ui-surface--elevated" id="editor" aria-labelledby="dialog-title"></dialog>
+  <div class="ui-toast" role="status" id="toast"></div>
+  <noscript>Enable JavaScript to open your Folio workspace.</noscript>
+</body>
+</html>

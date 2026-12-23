@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#303c32">
+  <meta name="description" content="Gather — a thoughtful workspace for your team’s contacts, conversations, and next great opportunity.">
+  <title>Contacts · Gather</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23303c32'/%3E%3Cpath d='M20 8v24M8 20h24M12 12l16 16M12 28l16-16' stroke='%23e6c68e' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/jakarta-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="crm-shell">
+    <aside class="crm-sidebar" id="sidebar" aria-label="Workspace navigation">
+      <a class="gather-brand" href="#contacts" aria-label="Gather home">
+        <svg class="gather-brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M8.7 31.3L31.3 8.7"/></svg>
+        <span>gather<span class="gather-brand__period">.</span></span>
+      </a>
+      <div class="crm-workspace"><span class="crm-workspace__icon">S</span><div><strong class="crm-workspace__name">Studio North</strong><span class="crm-workspace__subtitle">Team workspace</span></div><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 9 3-3 3 3m-6 6 3 3 3-3"/></svg></div>
+      <p class="crm-sidebar__label">Workspace</p>
+      <nav class="crm-nav" aria-label="Main">
+        <a class="crm-nav__link is-current" href="#contacts" data-nav="contacts" aria-current="page"><span data-icon="users"></span><span>Contacts</span><span class="crm-nav__count" id="nav-contact-count">24</span></a>
+        <a class="crm-nav__link" href="#pipeline" data-nav="pipeline"><span data-icon="columns"></span><span>Deals pipeline</span><span class="crm-nav__count" id="nav-deal-count">12</span></a>
+      </nav>
+      <div class="crm-sidebar__divider"></div>
+      <p class="crm-sidebar__label">Your people</p>
+      <nav class="crm-nav" aria-label="Saved contact views">
+        <a class="crm-nav__link" href="#contacts?view=mine" data-nav="mine"><span data-icon="user"></span><span>Assigned to me</span></a>
+        <a class="crm-nav__link" href="#contacts?view=followup" data-nav="followup"><span data-icon="clock"></span><span>Needs a follow-up</span><span class="crm-nav__dot" aria-hidden="true"></span></a>
+        <a class="crm-nav__link" href="#contacts?view=starred" data-nav="starred"><span data-icon="star"></span><span>Starred contacts</span></a>
+      </nav>
+      <div class="crm-sidebar__bottom">
+        <div class="crm-sidebar__note"><span class="crm-sidebar__note-icon" data-icon="sprout"></span><p class="crm-sidebar__note-title">Small team.<br><strong class="crm-sidebar__note-emphasis">Big relationships.</strong></p><span class="crm-sidebar__note-line"></span><span class="crm-sidebar__note-caption">A little care goes a long way.</span></div>
+        <button class="crm-account" type="button" data-action="team"><span class="ui-avatar ui-avatar--sand">JL</span><span class="crm-account__text"><strong class="crm-account__name">Jamie Lee</strong><span class="crm-account__workspace">Studio North</span></span><span data-icon="chevrons"></span></button>
+      </div>
+    </aside>
+    <div class="crm-workarea">
+      <header class="crm-topbar">
+        <button class="ui-icon-button ui-icon-button--mobile" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+        <div class="crm-breadcrumb" id="breadcrumb"><span class="crm-breadcrumb__parent">Workspace</span><span class="crm-breadcrumb__separator" data-icon="chevron-right"></span><span>Contacts</span></div>
+        <div class="crm-topbar__actions"><span class="crm-topbar__date">Tuesday, November 17</span><span class="crm-topbar__divider"></span><button class="ui-icon-button" type="button" data-action="help" aria-label="Help and keyboard shortcuts"><span data-icon="help"></span></button><button class="ui-icon-button" type="button" data-action="notifications" aria-label="View recent activity"><span data-icon="bell"></span><span class="crm-topbar__notification" aria-hidden="true"></span></button></div>
+      </header>
+      <main class="crm-main" id="main" tabindex="-1"></main>
+      <footer class="crm-footer"><span class="crm-footer__brand">Thoughtful connections. Lasting growth.</span><span id="storage-status"><span class="crm-footer__dot"></span>Saved on this device</span></footer>
+    </div>
+  </div>
+  <dialog class="ui-modal" id="modal" aria-labelledby="modal-title"><div id="modal-content"></div></dialog>
+  <div class="ui-toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript><p class="noscript-message">Enable JavaScript to browse your contacts and manage deals in Gather.</p></noscript>
+</body>
+</html>
