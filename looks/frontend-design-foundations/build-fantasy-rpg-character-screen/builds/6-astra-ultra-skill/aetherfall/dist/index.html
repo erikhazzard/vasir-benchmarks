@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10191f">
+  <meta name="description" content="Enter Aetherfall. Prepare your party, discover legendary equipment, and master the powers of the veil.">
+  <title>Aetherfall — Character</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="assets/caelan.png" as="image">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#character-content">Skip to character</a>
+  <div class="game-shell">
+    <header class="game-header">
+      <a class="game-brand" href="./" aria-label="Aetherfall home">
+        <svg class="game-brand__mark" viewBox="0 0 48 56" fill="none" aria-hidden="true"><path d="M24 2 42 28 24 54 6 28 24 2Z M24 10 34 28 24 46 14 28 24 10Z M2 28h44M24 2v52" stroke="currentColor" stroke-width="1"/></svg>
+        <span class="game-brand__name">Aetherfall<span class="game-brand__subtitle">Echoes of the forgotten</span></span>
+      </a>
+      <nav class="game-nav" aria-label="Main menu">
+        <button class="game-nav__item is-active" data-nav="character" aria-current="page"><span data-icon="user"></span>Character</button>
+        <button class="game-nav__item" data-nav="inventory"><span data-icon="bag"></span>Inventory</button>
+        <button class="game-nav__item" data-nav="abilities"><span data-icon="sparkles"></span>Abilities</button>
+        <button class="game-nav__item" data-nav="journal"><span data-icon="book"></span>Journal</button>
+      </nav>
+      <div class="game-header__currency"><span data-icon="coins"></span><span>24,850</span><span class="game-header__unit">gil</span></div>
+    </header>
+
+    <main class="character-screen" id="character-content">
+      <div class="screen-heading">
+        <div class="screen-heading__title"><span class="screen-heading__ornament" aria-hidden="true">◇</span><h1>Character</h1><span class="screen-heading__line" aria-hidden="true"></span></div>
+        <div class="screen-heading__location"><span data-icon="location"></span><span>The Sanctum of Ash<span class="screen-heading__chapter">Chapter IV · A light beyond the veil</span></span></div>
+      </div>
+
+      <div class="character-layout">
+        <section class="character-profile" aria-labelledby="character-name">
+          <div class="character-profile__eyebrow"><span class="character-profile__status"></span>Active party <span class="character-profile__index" id="party-index">01 / 03</span></div>
+          <h2 class="character-profile__name" id="character-name">Caelan Ashford</h2>
+          <div class="character-profile__identity"><span class="character-profile__job" id="job-label">Duskblade</span><span class="character-profile__divider">/</span><span>Level <strong id="level">42</strong></span></div>
+          <div class="character-profile__vitals" id="vitals"></div>
+          <div class="equipment-heading"><h3 id="loadout-title">Equipment</h3><span id="item-level">Item level <strong>138</strong></span></div>
+          <div class="equipment-list" id="equipment-list"></div>
+          <div class="ability-list" id="ability-list" hidden></div>
+          <button class="ui-button ui-button--primary" id="optimize"><span data-icon="sparkles"></span>Optimize equipment<span data-icon="chevron"></span></button>
+          <p class="character-profile__note" id="loadout-note">Ready for the road ahead.</p>
+        </section>
+
+        <section class="character-portrait" aria-label="Character illustration">
+          <div class="character-portrait__art" id="character-art" role="img" aria-label="Caelan, a silver-haired knight, beneath moonlit cathedral ruins"></div>
+          <div class="character-portrait__topmark" aria-hidden="true"><span></span>✧<span></span></div>
+          <div class="character-portrait__caption">
+            <span class="character-portrait__crest" data-icon="swords"></span>
+            <div class="character-portrait__class" id="portrait-class">Duskblade</div>
+            <div class="character-portrait__role" id="portrait-role">Vanguard · Melee DPS</div>
+            <div class="character-portrait__ornament" aria-hidden="true"><span></span>◇<span></span></div>
+          </div>
+          <div class="party-roster" id="party-roster" aria-label="Choose party member"></div>
+        </section>
+
+        <aside class="character-details" aria-label="Character attributes">
+          <section class="character-stats" aria-labelledby="attributes-title">
+            <div class="section-heading"><h3 id="attributes-title">Attributes</h3><span class="section-heading__mark" aria-hidden="true">◇</span></div>
+            <dl class="character-stats__list" id="attributes"></dl>
+            <div class="character-stats__combat" id="combat-stats"></div>
+          </section>
+          <section class="character-resistances" aria-labelledby="resistance-title">
+            <div class="section-heading"><h3 id="resistance-title">Elemental resistance</h3></div>
+            <div class="character-resistances__list" id="resistances"></div>
+          </section>
+          <button class="limit-break" id="limit-break" aria-label="Inspect Eclipse Edge limit break">
+            <div class="limit-break__heading"><span>Limit break</span><span class="limit-break__level">Lv. 2</span></div>
+            <div class="limit-break__body"><span class="limit-break__icon" data-icon="swords"></span><div><h3 id="limit-name">Eclipse Edge</h3><p id="limit-type">A blade between light and shadow.</p></div><span data-icon="chevron"></span></div>
+            <div class="limit-break__meter" role="meter" aria-label="Limit break charge" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100"><span></span></div>
+            <div class="limit-break__caption"><span>Limit gauge</span><span>72%</span></div>
+          </button>
+          <div class="character-details__quote" id="character-quote">“Even a fading light can guide the way.”</div>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="game-footer">
+      <div class="game-footer__hint"><kbd>Tab</kbd> Navigate <span class="game-footer__separator">/</span><kbd>Enter</kbd> Select <span class="game-footer__separator">/</span><kbd>Esc</kbd> Close</div>
+      <div class="game-footer__save" id="save-state"><span data-icon="check"></span>Progress saved locally</div>
+      <button class="game-footer__settings" id="settings"><span data-icon="settings"></span><span>Settings</span></button>
+    </footer>
+  </div>
+
+  <dialog class="ui-modal" id="item-modal" aria-labelledby="modal-title">
+    <div class="ui-modal__header"><div><p class="ui-modal__eyebrow" id="modal-eyebrow">Equipment</p><h2 class="ui-modal__title" id="modal-title">Main hand</h2></div><button class="ui-button ui-button--icon" id="close-modal" aria-label="Close dialog"><span data-icon="close"></span></button></div>
+    <div class="ui-modal__content" id="modal-content"></div>
+  </dialog>
+  <div class="ui-toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

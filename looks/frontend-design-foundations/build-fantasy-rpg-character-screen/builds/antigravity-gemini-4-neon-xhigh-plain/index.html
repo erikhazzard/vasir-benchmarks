@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FINAL FANTASY: AETHERIA — Party &amp; Character Status</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Atmospheric Aether Particle Layer -->
+  <canvas id="aether-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-vignette" aria-hidden="true"></div>
+
+  <!-- Main RPG Viewport Shell -->
+  <div id="app" class="ff-shell">
+    <!-- Top Chrome Header -->
+    <header class="ff-panel ff-topbar" role="banner">
+      <div class="topbar-brand">
+        <div class="crystal-emblem" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 28,15 18,34 8,15" fill="url(#brandCrysGrad)" stroke="#d8eeff" stroke-width="1.2"/>
+            <polygon points="18,2 28,15 18,18" fill="rgba(255,255,255,0.38)"/>
+            <polygon points="18,2 8,15 18,18" fill="rgba(110,231,255,0.22)"/>
+            <line x1="18" y1="2" x2="18" y2="34" stroke="rgba(255,255,255,0.55)" stroke-width="0.8"/>
+            <line x1="8" y1="15" x2="28" y2="15" stroke="rgba(255,255,255,0.4)" stroke-width="0.7"/>
+            <defs>
+              <linearGradient id="brandCrysGrad" x1="8" y1="2" x2="28" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#a5f3fc"/>
+                <stop offset="45%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-titles">
+          <div class="brand-kicker">FINAL FANTASY · AETHERIA</div>
+          <h1 class="brand-heading">CHARACTER STATUS</h1>
+        </div>
+      </div>
+
+      <!-- Primary Menu Tabs -->
+      <nav class="topbar-tabs" role="tablist" aria-label="Character Screen Views">
+        <button class="ff-tab is-active" role="tab" aria-selected="true" data-tab="status">
+          <span class="tab-cursor" aria-hidden="true"></span>
+          <span class="tab-key">1</span>
+          <span class="tab-label">STATUS</span>
+        </button>
+        <button class="ff-tab" role="tab" aria-selected="false" data-tab="equip">
+          <span class="tab-cursor" aria-hidden="true"></span>
+          <span class="tab-key">2</span>
+          <span class="tab-label">EQUIP</span>
+        </button>
+        <button class="ff-tab" role="tab" aria-selected="false" data-tab="materia">
+          <span class="tab-cursor" aria-hidden="true"></span>
+          <span class="tab-key">3</span>
+          <span class="tab-label">MATERIA</span>
+        </button>
+        <button class="ff-tab" role="tab" aria-selected="false" data-tab="abilities">
+          <span class="tab-cursor" aria-hidden="true"></span>
+          <span class="tab-key">4</span>
+          <span class="tab-label">ABILITIES</span>
+        </button>
+      </nav>
+
+      <!-- Global World Telemetry: Location, Time, Gil, Audio -->
+      <div class="topbar-meta">
+        <div class="meta-block meta-location">
+          <span class="meta-label">LOCATION</span>
+          <span class="meta-value">Aether Spire · Upper Sanctum</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-block">
+          <span class="meta-label">TIME</span>
+          <span id="playtime-clock" class="meta-value tabular">48:27:19</span>
+        </div>
+        <div class="meta-divider" aria-hidden="true"></div>
+        <div class="meta-block">
+          <span class="meta-label">GIL</span>
+          <span id="gil-amount" class="meta-value meta-gil tabular">148,920 <small>G</small></span>
+        </div>
+        <button id="sfx-toggle" class="sfx-btn" type="button" title="Toggle JRPG Sound Effects (M)" aria-pressed="true">
+          <span class="sfx-icon" aria-hidden="true">♪</span>
+          <span class="sfx-text">SFX ON</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main 3-Column RPG Character Stage -->
+    <main class="ff-workspace">
+      <!-- LEFT RAIL: Party Roster & Formation Controls -->
+      <aside class="ff-panel party-rail" aria-label="Active Party Roster">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-ornament" aria-hidden="true">◆</span>
+            <h2 class="panel-title">PARTY</h2>
+          </div>
+          <span class="panel-badge">4 / 4 ACTIVE</span>
+        </div>
+
+        <div id="party-list" class="party-list" role="listbox" aria-label="Party Members">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="party-formation-legend">
+          <span class="legend-chip"><span class="row-pip front"></span>Front Row: Full Melee</span>
+          <span class="legend-chip"><span class="row-pip back"></span>Back Row: -35% Phys Dmg</span>
+        </div>
+
+        <div class="party-actions">
+          <button id="btn-toggle-row" class="ff-cmd-btn" type="button" title="Swap selected character between Front and Back Row (R)">
+            <span class="cmd-glyph">⇄</span>
+            <span>ROW</span>
+          </button>
+          <button id="btn-rest-crystal" class="ff-cmd-btn is-crystal" type="button" title="Touch Save Crystal — Restore full HP, MP, and cleanse ailments">
+            <span class="cmd-glyph">✦</span>
+            <span>CRYSTAL REST</span>
+          </button>
+          <button id="btn-skirmish" class="ff-cmd-btn is-subtle" type="button" title="Simulate battle encounter wear to test healing spells &amp; Limit Breaks">
+            <span class="cmd-glyph">⚔</span>
+            <span>SKIRMISH</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- CENTER STAGE: Character Showcase, Portrait, Vitals & Combat Strip -->
+      <section class="ff-panel hero-stage" aria-label="Selected Character Showcase">
+        <div id="hero-stage-content" class="hero-stage-inner">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: Contextual Tab View (Status / Equip / Materia / Abilities) -->
+      <section class="ff-panel detail-stage" aria-label="Character Details">
+        <div id="detail-stage-content" class="detail-stage-inner">
+          <!-- Populated dynamically -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Classic Final Fantasy Bottom Help & Lore Bar -->
+    <footer class="ff-panel ff-helpbar" role="contentinfo">
+      <div class="helpbar-left">
+        <span class="help-crystal" aria-hidden="true">❖</span>
+        <p id="help-text" class="help-text">
+          Inspect party vitals, elemental affinities, equipment, and Aetherite Materia linkages.
+        </p>
+      </div>
+      <div class="helpbar-hints" aria-label="Keyboard Shortcuts">
+        <span class="key-hint"><kbd>Q</kbd>/<kbd>E</kbd> Party</span>
+        <span class="key-hint"><kbd>1</kbd>–<kbd>4</kbd> Tabs</span>
+        <span class="key-hint"><kbd>R</kbd> Row</span>
+        <span class="key-hint"><kbd>↑</kbd><kbd>↓</kbd> Select</span>
+        <span class="key-hint"><kbd>Enter</kbd> Confirm</span>
+        <span class="key-hint"><kbd>M</kbd> SFX</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Target Selection Overlay (for casting curative spells from Abilities tab) -->
+  <div id="cast-modal" class="ff-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="cast-modal-title">
+    <div class="ff-panel ff-modal">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-ornament" aria-hidden="true">✦</span>
+          <h2 id="cast-modal-title" class="panel-title">SELECT TARGET</h2>
+        </div>
+        <button id="cast-modal-close" class="modal-close-btn" type="button" aria-label="Cancel Casting">✕</button>
+      </div>
+      <div id="cast-modal-body" class="cast-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Limit Break Showcase Overlay -->
+  <div id="limit-banner" class="limit-banner" hidden aria-live="polite">
+    <div class="limit-banner-inner">
+      <div class="limit-kicker">LIMIT BREAK // OVERDRIVE</div>
+      <div id="limit-banner-title" class="limit-banner-title"></div>
+      <div id="limit-banner-sub" class="limit-banner-sub"></div>
+    </div>
+  </div>
+
+  <!-- Floating System Notification Toast -->
+  <div id="ff-toast" class="ff-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="./audio.js"></script>
+  <script src="./portraits.js"></script>
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

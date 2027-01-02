@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f2">
+  <meta name="description" content="Gather — a little more human, a lot more connected. A simple CRM for your growing team.">
+  <title>Contacts · Gather</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a href="#contacts" class="brand" aria-label="Gather home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v28M2 16h28M6.1 6.1l19.8 19.8M6.1 25.9 25.9 6.1" stroke="currentColor" stroke-width="6"/></svg>gather<span class="brand-period">.</span></a>
+    <button class="workspace-switch" data-action="workspace"><span class="workspace-logo">S<span>↗</span></span><span><strong>Studio workspace</strong><small>Team plan</small></span><span data-icon="chevrons" class="muted"></span></button>
+    <button class="sidebar-search" data-action="global-search"><span data-icon="search"></span><span>Quick search</span><kbd>⌘ K</kbd></button>
+    <div class="nav-heading">WORKSPACE</div>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#contacts" data-nav="contacts"><span data-icon="users"></span>Contacts<span class="nav-number" id="contact-count">24</span></a>
+      <a href="#deals" data-nav="deals"><span data-icon="columns"></span>Deals<span class="nav-number" id="deal-count">14</span></a>
+      <a href="#activity" data-nav="activity"><span data-icon="activity"></span>Activity</a>
+      <button data-action="tasks"><span data-icon="check-square"></span>My tasks<span class="task-dot"></span></button>
+    </nav>
+    <div class="nav-heading list-heading">YOUR LISTS<button class="icon-button" data-action="add-list" aria-label="Create a list"><span data-icon="plus"></span></button></div>
+    <nav class="list-nav" id="list-nav" aria-label="Contact lists">
+      <button data-action="list" data-list="Customer"><span class="list-dot green"></span>Customers</button>
+      <button data-action="list" data-list="Lead"><span class="list-dot purple"></span>Leads</button>
+      <button data-action="list" data-list="favorites"><span class="list-dot orange"></span>Favorites</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="team-card"><div class="team-avatars"><span class="avatar peach">SC</span><span class="avatar violet">JL</span><span class="avatar blue">MK</span><span class="team-plus">+</span></div><strong>Better, together.</strong><p>Bring your people and your<br>possibilities into one place.</p><button data-action="team">Meet your team<span data-icon="arrow-up-right"></span></button></div>
+      <button class="support-button" data-action="help"><span data-icon="help"></span>Help & getting started<span data-icon="arrow-up-right"></span></button>
+      <button class="profile-button" data-action="profile"><span class="avatar peach">SC</span><span><strong>Sam Carter</strong><small>sam@studio.co</small></span><span data-icon="chevrons"></span></button>
+    </div>
+  </aside>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="breadcrumbs"><button class="icon-button mobile-menu" data-action="menu" aria-label="Toggle navigation"><span data-icon="menu"></span></button><span data-icon="home" class="breadcrumb-home"></span><span class="breadcrumb-slash">/</span><span class="workspace-crumb">Workspace</span><span class="breadcrumb-slash">/</span><span id="breadcrumb-current">Contacts</span></div>
+      <div class="topbar-actions"><span class="today-date">Tuesday, November 17</span><span class="topbar-divider"></span><button class="icon-button" data-action="help" aria-label="Help"><span data-icon="help"></span></button><button class="icon-button notification-button" data-action="notifications" aria-label="View notifications"><span data-icon="bell"></span><span class="notification-dot"></span></button><button class="avatar peach top-avatar" data-action="profile" aria-label="Sam Carter profile">SC</button></div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="app-footer"><span><span class="sync-dot"></span><span id="save-status">All changes saved locally</span></span><span>A little more human. A lot more connected.<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16M4.4 4.4l11.2 11.2M4.4 15.6 15.6 4.4" stroke="currentColor" stroke-width="2.5"/></svg></span></footer>
+  </div>
+  <div class="mobile-scrim" data-action="menu"></div>
+  <dialog id="modal" aria-labelledby="modal-title"></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

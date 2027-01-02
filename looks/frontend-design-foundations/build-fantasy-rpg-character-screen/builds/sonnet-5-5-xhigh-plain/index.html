@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Chronicles — Character Status</title>
+<style>
+  :root{
+    --ink:#fff;
+    --dim:#9fb0ee;
+    --label:#8fc4ff;
+    --gold:#ffd86b;
+    --gold-deep:#c9962b;
+    --good:#7dffa0;
+    --bad:#ff7d7d;
+    --navy:#090d4a;
+    --line:#e6e9fa;
+    --accent:#6fb4ff;
+    --serif:"Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+    --sans:"Trebuchet MS","Segoe UI",system-ui,-apple-system,sans-serif;
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  html{background-color:#070826}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 700px at 15% -10%,#2b2f8f55,transparent 60%),
+      radial-gradient(900px 600px at 100% 110%,#5b1e8a44,transparent 60%),
+      linear-gradient(180deg,#05061c,#0a0c33 60%,#06071f);
+    background-attachment:fixed;
+    padding:28px 20px 40px;
+    display:flex;justify-content:center;
+    text-shadow:1px 1px 0 rgba(0,0,10,.75);
+    overflow-x:hidden;
+  }
+  /* drifting crystal motes */
+  .motes{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+  .motes i{position:absolute;width:3px;height:3px;background:#bcd2ff;border-radius:50%;opacity:0;
+    animation:mote linear infinite;box-shadow:0 0 6px 1px #7fa6ff}
+  @keyframes mote{0%{transform:translateY(20px);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh);opacity:0}}
+
+  .screen{
+    position:relative;z-index:1;
+    width:min(1180px,100%);
+    display:grid;gap:14px;
+    grid-template-columns:250px minmax(0,1fr) 320px;
+    grid-template-areas:
+      "top   top   top"
+      "party hero  stats"
+      "party panel stats"
+      "help  help  help";
+    outline:none;
+  }
+  .screen>*{min-width:0}
+
+  /* ---------- the classic blue window ---------- */
+  .window{
+    position:relative;
+    background:linear-gradient(165deg,#2c3dc6 0%,#151e86 52%,#090d4a 100%);
+    border:2px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    box-shadow:
+      0 0 0 2px #080b3a,
+      0 0 0 3px #6672d6,
+      0 14px 34px rgba(0,0,12,.6),
+      inset 0 0 0 2px rgba(8,11,58,.85),
+      inset 0 0 28px rgba(130,150,255,.2);
+  }
+  .window h2{
+    font:700 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px;
+  }
+  .window h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#ffd86b88,transparent)}
+
+  /* ---------- top bar ---------- */
+  .topbar{grid-area:top;display:flex;align-items:center;gap:20px;padding:10px 18px}
+  .topbar .title{font:700 20px/1 var(--serif);letter-spacing:.18em;display:flex;align-items:center;gap:12px}
+  .gem{width:16px;height:22px;background:linear-gradient(135deg,#d6f1ff,#59a8ff 45%,#2c4fd0);
+    clip-path:polygon(50% 0,100% 30%,80% 100%,20% 100%,0 30%);filter:drop-shadow(0 0 6px #7fc2ff);animation:gem 3s ease-in-out infinite}
+  @keyframes gem{50%{filter:drop-shadow(0 0 12px #bfe0ff) brightness(1.25)}}
+  .topbar .loc{color:var(--dim);font-size:13px;letter-spacing:.08em;flex:1}
+  .topbar .meta{display:flex;gap:22px;font-size:14px}
+  .topbar .meta b{color:var(--label);font-weight:700;margin-right:6px;letter-spacing:.1em;font-size:11px;text-transform:uppercase}
+  .topbar .meta span{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* ---------- party ---------- */
+  .party{grid-area:party;display:flex;flex-direction:column;gap:10px;padding:14px 12px}
+  .member{
+    position:relative;display:grid;grid-template-columns:62px 1fr;gap:10px;align-items:center;
+    padding:8px 8px 8px 22px;border-radius:8px;cursor:pointer;
+    border:1px solid transparent;transition:background .15s,border-color .15s,transform .15s;
+  }
+  .member:hover{background:rgba(160,180,255,.12)}
+  .member.sel{background:linear-gradient(90deg,rgba(150,175,255,.30),rgba(150,175,255,.06));border-color:#9fb4ff77}
+  .member .cur{position:absolute;left:3px;top:50%;width:16px;height:12px;margin-top:-6px;opacity:0}
+  .member.sel .cur{opacity:1;animation:bob 1s ease-in-out infinite}
+  .member .face{width:62px;height:62px;border-radius:8px;border:2px solid #cfd8ff;overflow:hidden;background:#0b1050;
+    box-shadow:inset 0 0 12px rgba(0,0,30,.6)}
+  .member .face svg{display:block;width:100%;height:100%}
+  .member .nm{font:700 15px/1.1 var(--serif);letter-spacing:.04em}
+  .member .sub{white-space:nowrap;font-size:11px;color:var(--dim);letter-spacing:.06em;margin:2px 0 5px}
+  .mini{display:grid;grid-template-columns:18px 1fr;align-items:center;gap:5px;margin-top:3px}
+  .mini label{font-size:9px;font-weight:700;color:var(--label);letter-spacing:.08em}
+  .mini .track{height:5px}
+  @keyframes bob{50%{transform:translateX(3px)}}
+  .party .hint{margin-top:auto;font-size:11px;color:var(--dim);text-align:center;letter-spacing:.06em;padding-top:6px;border-top:1px solid #8ea2ff33}
+
+  /* ---------- gauges ---------- */
+  .track{position:relative;height:10px;border-radius:6px;background:#04062a;border:1px solid #0a0e44;
+    box-shadow:inset 0 1px 3px #000c,0 0 0 1px #7e8cdd55;overflow:hidden}
+  .track i{position:absolute;inset:0 auto 0 0;width:0;border-radius:6px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+  .track i::after{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(#ffffff66,#ffffff00);border-radius:6px 6px 0 0}
+  .hp i{background:linear-gradient(90deg,#2da84f,#a6f06a)}
+  .mp i{background:linear-gradient(90deg,#2a62e0,#6fd0ff)}
+  .lb i{background:linear-gradient(90deg,#ff7a45,#ffd24a)}
+  .xp i{background:linear-gradient(90deg,#8d5bff,#d9a8ff)}
+  .hp.low i{background:linear-gradient(90deg,#d6362e,#ff9b6a)}
+  .hp.mid i{background:linear-gradient(90deg,#d99a1b,#ffe36a)}
+
+  /* ---------- hero ---------- */
+  .hero{grid-area:hero;display:grid;grid-template-columns:210px 1fr;gap:20px;padding:16px 18px}
+  .portrait{
+    position:relative;border-radius:8px;border:2px solid var(--gold);overflow:hidden;min-height:250px;
+    background:radial-gradient(circle at 50% 30%,#4a62e8,#1a2399 55%,#0a0e48);
+    box-shadow:0 0 0 2px #080b3a,inset 0 0 30px rgba(0,0,40,.7),0 0 18px rgba(255,216,107,.2);
+  }
+  .portrait::before{ /* crystal shards */
+    content:"";position:absolute;inset:0;opacity:.5;
+    background:
+      linear-gradient(115deg,transparent 40%,#ffffff22 41%,transparent 43%),
+      linear-gradient(65deg,transparent 60%,#ffffff1a 61%,transparent 64%),
+      linear-gradient(160deg,transparent 20%,#9fd0ff22 21%,transparent 26%);
+  }
+  .portrait svg{position:absolute;inset:0;width:100%;height:100%;animation:float 5s ease-in-out infinite}
+  .portrait.swap svg{animation:swap .45s ease-out,float 5s ease-in-out .45s infinite}
+  @keyframes float{50%{transform:translateY(-4px)}}
+  @keyframes swap{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+  .badge{position:absolute;left:8px;bottom:8px;right:8px;text-align:center;font:700 11px/1 var(--sans);
+    letter-spacing:.22em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,transparent,#0a0e48cc,transparent);padding:7px 0}
+  .info{min-width:0;display:flex;flex-direction:column}
+  .nameRow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+  .nameRow h1{font:700 34px/1 var(--serif);letter-spacing:.05em}
+  .lvl{font-size:12px;color:var(--label);letter-spacing:.14em}
+  .lvl b{font:700 26px/1 var(--serif);color:var(--ink);margin-left:6px;letter-spacing:0}
+  .cls{margin-top:6px;font:700 13px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .ttl{margin-top:5px;font:italic 14px/1.2 var(--serif);color:var(--dim)}
+  .gauges{margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .g{display:grid;grid-template-columns:54px 1fr 112px;align-items:center;gap:10px}
+  .g label{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--label)}
+  .g .track{height:13px}
+  .g .num{font:600 15px/1 var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+  .g .num small{color:var(--dim);font-size:12px}
+  .num.mid{color:#ffe36a}.num.low{color:#ff6b6b}
+  .atbRow .track{height:8px}
+  .atb i{width:0;background:linear-gradient(90deg,#b6c4ff,#fff);transition:none;animation:atb var(--atb,5s) linear infinite}
+  @keyframes atb{0%{width:0}90%{width:100%;filter:none}100%{width:100%;filter:brightness(1.5) drop-shadow(0 0 4px #fff)}}
+  .exp{margin-top:auto;padding-top:12px;font-size:12px;color:var(--dim);letter-spacing:.06em}
+  .exp b{color:var(--ink);font-family:var(--mono);font-weight:600}
+
+  /* ---------- stats ---------- */
+  .statsw{grid-area:stats;padding:14px 16px}
+  .stat{display:grid;grid-template-columns:1fr auto 54px;align-items:baseline;column-gap:8px;padding:6px 0 7px;position:relative;
+    border-bottom:1px dashed #8ea2ff2e}
+  .stat .l{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--label)}
+  .stat .l em{font-style:normal;color:var(--dim);font-weight:400;letter-spacing:.04em;text-transform:none;margin-left:6px;font-size:11px}
+  .stat .v{font:700 19px/1 var(--mono);font-variant-numeric:tabular-nums}
+  .stat .d{font:700 12px/1 var(--mono);text-align:right;min-height:12px}
+  .stat .d.up{color:var(--good)}.stat .d.dn{color:var(--bad)}
+  .stat .bar{grid-column:1/-1;height:4px;margin-top:5px;border-radius:3px;background:#04062a;overflow:hidden;position:relative;box-shadow:inset 0 1px 2px #000a}
+  .stat .bar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#4f8bff,#9fd3ff);border-radius:3px;transition:width .5s}
+  .stat .bar u{position:absolute;inset:0 auto 0 0;border-radius:3px;transition:width .3s;opacity:.0}
+  .stat .bar u.up{background:var(--good);opacity:.9}
+  .stat .bar u.dn{background:var(--bad);opacity:.9}
+  .stat.flash{animation:flash .8s ease-out}
+  @keyframes flash{0%{background:rgba(255,230,140,.38)}100%{background:transparent}}
+  .statsw .sep{height:10px}
+  .derived .stat .v{font-size:17px}
+
+  /* ---------- main panel ---------- */
+  .panel{grid-area:panel;padding:12px 16px 16px;display:flex;flex-direction:column;min-height:330px}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;border-bottom:1px solid #8ea2ff44}
+  .tab{position:relative;padding:8px 18px 9px;font:700 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;
+    color:var(--dim);border-radius:7px 7px 0 0;transition:color .15s,background .15s}
+  .tab:hover{color:#fff}
+  .tab.sel{color:var(--gold);background:linear-gradient(#ffffff1c,#ffffff00)}
+  .tab.sel::after{content:"";position:absolute;left:10px;right:10px;bottom:-1px;height:2px;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  #panelBody{min-height:300px;display:flex}
+  #panelBody>.cols{flex:1}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;flex:1}
+  .col h3{font:700 11px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--label);margin:2px 0 8px 4px}
+  .list{display:flex;flex-direction:column;gap:3px;position:relative}
+  .list.scroll{max-height:270px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:#8ea2ff88 transparent}
+  .list.scroll::-webkit-scrollbar{width:6px}
+  .list.scroll::-webkit-scrollbar-thumb{background:#8ea2ff77;border-radius:3px}
+  .row{position:relative;display:flex;align-items:center;gap:10px;min-height:38px;padding:5px 10px 5px 26px;border-radius:6px;cursor:pointer;
+    border:1px solid transparent;transition:background .12s}
+  .row:hover{background:rgba(160,180,255,.1)}
+  .row .cur{position:absolute;left:5px;top:50%;width:16px;height:12px;margin-top:-6px;opacity:0}
+  .row.sel{background:linear-gradient(90deg,rgba(160,185,255,.28),rgba(160,185,255,.04));border-color:#9fb4ff55}
+  .row.sel .cur{opacity:.55}
+  .row.sel.active .cur{opacity:1;animation:bob 1s ease-in-out infinite}
+  .row.sel.active{border-color:#c5d3ff;box-shadow:0 0 12px rgba(150,180,255,.28)}
+  .row.off{opacity:.42;cursor:not-allowed}
+  .row .ic{flex:none;width:24px;height:24px;color:var(--accent)}
+  .row .ic svg{width:100%;height:100%;display:block}
+  .row .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .row .k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .n{font:600 15px/1.1 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .n.empty{color:var(--dim);font-style:italic;font-weight:400}
+  .row .r{flex:none;font:600 12px/1 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+  .row .r .tag{color:var(--gold);letter-spacing:.1em;font-size:10px;margin-left:6px}
+  .row .r .pos{color:var(--good)}
+  .slotlist .row{min-height:46px}
+  .rar{color:#ffb86b}
+  .row .r.rar{font-size:14px}
+
+  /* abilities */
+  .ab .row{min-height:42px}
+  .elem{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px/1 var(--sans);color:#10143e;text-shadow:none;
+    box-shadow:0 0 8px currentColor, inset 0 -2px 0 #0003}
+  .detail{padding:12px 14px;border-radius:8px;background:rgba(5,8,50,.5);border:1px solid #8ea2ff44;display:flex;flex-direction:column;gap:10px;height:100%}
+  .detail .dn{font:700 22px/1.1 var(--serif);letter-spacing:.03em}
+  .detail .dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .detail p{font-size:14px;line-height:1.5;color:#e6ebff}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin-top:auto}
+  .kv dt{color:var(--label);font-size:11px;letter-spacing:.16em;text-transform:uppercase;align-self:center}
+  .kv dd{font-family:var(--mono);font-weight:600}
+  .ap{display:flex;flex-direction:column;gap:5px}
+  .ap .track{height:9px}
+  .ap .meta{display:flex;justify-content:space-between;font:600 11px/1 var(--mono);color:var(--dim)}
+  .learned{color:var(--good)}
+  .locked .n{color:#b7c2ff}
+
+  /* status */
+  .affinity{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .aff{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px;border-radius:8px;background:rgba(5,8,50,.5);border:1px solid #8ea2ff3a}
+  .aff .elem{width:26px;height:26px;font-size:12px}
+  .aff span{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .aff.weak span{color:var(--bad)}.aff.res span{color:var(--good)}.aff.imm span{color:#9fd3ff}.aff.abs span{color:var(--gold)}.aff.nor span{color:var(--dim)}
+  .bio{font:italic 14px/1.55 var(--serif);color:#dbe3ff;padding:2px 4px}
+  .stbadge{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font:700 13px/1 var(--sans);color:#10143e;text-shadow:none;box-shadow:inset 0 -3px 0 #0003}
+  .empty-note{color:var(--dim);font-style:italic;padding:10px 6px;font-size:14px}
+
+  /* ---------- help ---------- */
+  .help{grid-area:help;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 18px;min-height:52px}
+  #help{font:15px/1.35 var(--serif);flex:1;min-width:0}
+  #help b{color:var(--gold)}
+  .keys{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;font-size:11px;color:var(--dim);letter-spacing:.06em}
+  kbd{font:700 10px/1 var(--mono);padding:3px 6px;border-radius:4px;border:1px solid #aab8ff88;background:#0a0f55;color:#fff;margin-right:4px;box-shadow:0 2px 0 #04062a}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:5;pointer-events:none;
+    padding:9px 18px;border-radius:8px;border:2px solid var(--line);background:linear-gradient(#2c3dc6,#0a0e55);font:600 14px var(--serif);
+    transition:opacity .25s,transform .25s;box-shadow:0 8px 24px #000a}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1080px){
+    .screen{grid-template-columns:250px minmax(0,1fr);grid-template-areas:"top top" "party hero" "party panel" "stats stats" "help help"}
+    .statsw .grid2{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  }
+  @media (max-width:720px){
+    body{padding:12px 10px 30px}
+    .screen{grid-template-columns:1fr;grid-template-areas:"top" "party" "hero" "panel" "stats" "help"}
+    .party{flex-direction:row;overflow-x:auto;padding:10px}
+    .member{min-width:210px}
+    .party .hint{display:none}
+    .hero{grid-template-columns:1fr}
+    .portrait{width:216px;height:270px;min-height:0;margin:0 auto}
+    .info{align-items:stretch}
+    .nameRow{justify-content:center}.cls,.ttl{text-align:center}
+    .topbar .loc{order:3;flex-basis:100%;font-size:12px}
+    .stat .l em{display:none}
+    .g{grid-template-columns:44px 1fr 122px}
+    .g .num{font-size:14px;white-space:nowrap}
+    .statsw .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px}
+    .stat{grid-template-columns:minmax(0,1fr) auto 40px}
+    .stat .l{letter-spacing:.08em}
+    .cols{grid-template-columns:1fr}
+    .topbar{flex-wrap:wrap;gap:8px}
+    .keys{display:none}
+    .affinity{grid-template-columns:repeat(4,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .atb i{width:60%}
+  }
+</style>
+</head>
+<body>
+<div class="motes" id="motes" aria-hidden="true"></div>
+
+<main class="screen" id="screen" role="application" aria-label="Character status screen" tabindex="0">
+  <header class="window topbar">
+    <div class="title"><span class="gem"></span>STATUS</div>
+    <div class="loc">Crystal Spire &nbsp;·&nbsp; Floor 3 &nbsp;·&nbsp; The Hall of Echoes</div>
+    <div class="meta"><span><b>Gil</b>128,450</span><span><b>Time</b><span id="clock">42:17:09</span></span></div>
+  </header>
+
+  <nav class="window party" id="party" role="tablist" aria-label="Party members" aria-orientation="vertical"></nav>
+
+  <section class="window hero" id="hero" aria-live="polite">
+    <div class="portrait" id="portrait"></div>
+    <div class="info">
+      <div class="nameRow"><h1 id="name"></h1><span class="lvl">LV<b id="lv"></b></span></div>
+      <div class="cls" id="cls"></div>
+      <div class="ttl" id="ttl"></div>
+      <div class="gauges">
+        <div class="g hp" id="gHp"><label>HP</label><div class="track"><i></i></div><div class="num"></div></div>
+        <div class="g mp" id="gMp"><label>MP</label><div class="track"><i></i></div><div class="num"></div></div>
+        <div class="g lb" id="gLb"><label>LIMIT</label><div class="track"><i></i></div><div class="num"></div></div>
+        <div class="g atb atbRow" id="gAtb"><label>TIME</label><div class="track"><i></i></div><div class="num"><small>ATB</small></div></div>
+      </div>
+      <div class="exp" id="exp"></div>
+    </div>
+  </section>
+
+  <section class="window statsw" id="stats">
+    <h2>Attributes</h2>
+    <div class="grid2" id="primary"></div>
+    <div class="sep"></div>
+    <h2>Combat</h2>
+    <div class="grid2 derived" id="derived"></div>
+  </section>
+
+  <section class="window panel" id="panel">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div>
+    <div id="panelBody"></div>
+  </section>
+
+  <footer class="window help">
+    <div id="help"></div>
+    <div class="keys">
+      <span><kbd>↑</kbd><kbd>↓</kbd>Move</span>
+      <span><kbd>←</kbd><kbd>→</kbd>Tab</span>
+      <span><kbd>Enter</kbd>Select</span>
+      <span><kbd>Esc</kbd>Back</span>
+      <span><kbd>Q</kbd><kbd>E</kbd>Party</span>
+    </div>
+  </footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+
+/* =====================================================================
+   DATA
+   ===================================================================== */
+const PRIM = [
+  {k:"str", n:"Strength",  s:"physical power"},
+  {k:"mag", n:"Magic",     s:"spell power"},
+  {k:"vit", n:"Vitality",  s:"toughness"},
+  {k:"spr", n:"Spirit",    s:"magic resist"},
+  {k:"dex", n:"Dexterity", s:"speed & aim"},
+  {k:"lck", n:"Luck",      s:"fortune"},
+];
+const DERIVED = [
+  {k:"atk", n:"Attack",        max:220},
+  {k:"def", n:"Defense",       max:220},
+  {k:"mat", n:"Magic Power",   max:220},
+  {k:"mdf", n:"Magic Defense", max:220},
+  {k:"eva", n:"Evasion",       max:60, suf:"%"},
+  {k:"crt", n:"Critical",      max:40, suf:"%"},
+];
+const SLOTS = [
+  {k:"weapon",  n:"Weapon"},
+  {k:"offhand", n:"Off-hand"},
+  {k:"head",    n:"Head"},
+  {k:"body",    n:"Body"},
+  {k:"acc",     n:"Accessory"},
+];
+const ELEM = {
+  fire:  {n:"Fire",    c:"#ff7a55", g:"F"},
+  ice:   {n:"Ice",     c:"#7fdcff", g:"I"},
+  bolt:  {n:"Thunder", c:"#ffe55e", g:"T"},
+  water: {n:"Water",   c:"#5fa6ff", g:"W"},
+  earth: {n:"Earth",   c:"#c9a063", g:"E"},
+  wind:  {n:"Wind",    c:"#82f0b0", g:"A"},
+  holy:  {n:"Holy",    c:"#fff3b5", g:"H"},
+  dark:  {n:"Dark",    c:"#b98aff", g:"D"},
+  none:  {n:"Neutral", c:"#d3daf2", g:"·"},
+};
+const AFF = {"-1":["weak","Weak"], 0:["nor","Normal"], 1:["res","Resist"], 2:["imm","Immune"], 3:["abs","Absorb"]};
+
+const STATUS = {
+  protect:{n:"Protect", g:"P", c:"#ffd86b", d:"Reduces physical damage taken by a third."},
+  shell:  {n:"Shell",   g:"S", c:"#9fd3ff", d:"Reduces magical damage taken by a third."},
+  regen:  {n:"Regen",   g:"R", c:"#8cf0a0", d:"Restores a little HP at the start of each turn."},
+  haste:  {n:"Haste",   g:"H", c:"#ffb86b", d:"Fills the time gauge faster."},
+  faith:  {n:"Faith",   g:"F", c:"#fff3b5", d:"Boosts Holy damage and healing power."},
+  focus:  {n:"Focus",   g:"◎", c:"#d9a8ff", d:"Spell costs reduced; casting cannot be interrupted."},
+  drag:   {n:"Dragon Blood", g:"D", c:"#ff8a8a", d:"Gains ATK as HP falls. Immune to Poison."},
+  bulwark:{n:"Bulwark", g:"B", c:"#cfd8ff", d:"Cannot be knocked back or staggered."},
+};
+
+/* Equipment. who = classes that may equip it. qty = owned by the party. */
+const ITEMS = {
+  /* weapons */
+  iron:     {n:"Iron Sword",       slot:"weapon", who:["knight","dragoon"], atk:14, qty:2, desc:"A sturdy, honest blade issued to every recruit of the Guard."},
+  mythril:  {n:"Mythril Blade",    slot:"weapon", who:["knight","dragoon"], atk:30, mod:{dex:2}, qty:1, desc:"Light as a feather, sharp as winter. Forged from Spire-silver."},
+  dawn:     {n:"Dawnbringer",      slot:"weapon", who:["knight"], atk:48, mod:{str:5}, qty:1, rare:1, desc:"A legendary sword said to glow when evil is near. Its edge never dulls."},
+  wyrm:     {n:"Wyrmspear",        slot:"weapon", who:["dragoon"], atk:44, mod:{str:3,dex:3}, qty:1, rare:1, desc:"Carved from the fang of an elder drake. Hums in the air before a leap."},
+  oak:      {n:"Oak Staff",        slot:"weapon", who:["whitemage","blackmage"], atk:4, mat:10, qty:2, desc:"A plain walking staff, polished by many a pilgrim's hands."},
+  crystal:  {n:"Crystal Rod",      slot:"weapon", who:["whitemage"], atk:3, mat:26, mod:{spr:4}, qty:1, rare:1, desc:"A rod tipped with a shard of living crystal. Soothes the soul."},
+  archmage: {n:"Archmage Staff",   slot:"weapon", who:["blackmage"], atk:5, mat:38, mod:{mag:6}, qty:1, rare:1, desc:"Wrapped in runes of unmaking. The wood is warm to the touch."},
+  /* off-hand */
+  buckler:  {n:"Buckler",          slot:"offhand", who:["knight","dragoon","whitemage"], def:6, qty:2, desc:"A small round shield. Better than nothing, and cheap."},
+  drake:    {n:"Drake Scale Shield",slot:"offhand", who:["knight","dragoon"], def:14, mdf:6, qty:1, desc:"Scales from a fire drake, riveted to a steel frame."},
+  aegis:    {n:"Aegis Shield",     slot:"offhand", who:["knight"], def:22, mdf:12, mod:{vit:2}, qty:1, rare:1, desc:"Blessed by the High Oracle. Turns aside both blade and spell."},
+  tome:     {n:"Mage's Tome",      slot:"offhand", who:["whitemage","blackmage"], mdf:8, mod:{mag:3}, qty:2, desc:"Margins crowded with a dozen generations of notes."},
+  /* head */
+  helm:     {n:"Iron Helm",        slot:"head", who:["knight","dragoon"], def:6, qty:2, desc:"Dented in a few places, which is how you know it works."},
+  dhelm:    {n:"Dragon Helm",      slot:"head", who:["knight","dragoon"], def:12, mod:{str:2}, qty:1, rare:1, desc:"Winged and horned. Dragoons of old wore these into the clouds."},
+  wiz:      {n:"Wizard Hat",       slot:"head", who:["blackmage"], mdf:8, mod:{mag:2}, qty:1, desc:"Pointed, wide-brimmed, and a little bit smug."},
+  circlet:  {n:"Silver Circlet",   slot:"head", who:["whitemage","blackmage"], mdf:10, mod:{spr:2}, qty:1, desc:"Cool against the brow. Quiets a restless mind."},
+  /* body */
+  chain:    {n:"Chain Mail",       slot:"body", who:["knight","dragoon"], def:14, qty:2, desc:"Thousands of tiny rings. Heavy, but reliable."},
+  plate:    {n:"Plate of Valor",   slot:"body", who:["knight"], def:30, mdf:6, mod:{vit:3}, qty:1, rare:1, desc:"Gleaming plate engraved with the oaths of fallen knights."},
+  scale:    {n:"Dragonscale Mail", slot:"body", who:["dragoon"], def:24, eva:3, mod:{dex:3}, qty:1, rare:1, desc:"Overlapping scales that flex like a second skin."},
+  silk:     {n:"Silk Robe",        slot:"body", who:["whitemage","blackmage"], def:4, mdf:12, qty:2, desc:"Fine silk, woven with a mild ward against curses."},
+  vest:     {n:"Sage's Vestments", slot:"body", who:["whitemage"], def:6, mdf:24, mod:{spr:4}, qty:1, rare:1, desc:"White and gold, blessed at the Cathedral of Dawn."},
+  void:     {n:"Void Mantle",      slot:"body", who:["blackmage"], def:5, mdf:22, mod:{mag:4}, qty:1, rare:1, desc:"Stitched from midnight. Stars seem to drift across the weave."},
+  /* accessories */
+  band:     {n:"Power Wristband",  slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{str:4}, qty:1, desc:"A leather band studded with iron."},
+  mind:     {n:"Mind Ring",        slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{mag:4}, qty:1, desc:"A gold ring set with a sapphire."},
+  shoes:    {n:"Sprint Shoes",     slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{dex:4}, eva:2, qty:1, desc:"Light boots that make you feel faster than you are."},
+  charm:    {n:"Lucky Charm",      slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{lck:8}, qty:1, desc:"A four-leaf clover pressed in glass."},
+  pendant:  {n:"Phoenix Pendant",  slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{vit:3,spr:3}, qty:1, rare:1, desc:"A warm ember sleeps within. Said to mend the wearer's spirit."},
+  tear:     {n:"Fairy's Tear",     slot:"acc", who:["knight","dragoon","whitemage","blackmage"], mod:{spr:5}, mdf:4, qty:1, desc:"A drop of dew that never evaporates."},
+};
+
+const PARTY = [
+  {
+    id:"aldric", name:"Aldric", cls:"Paladin", ck:"knight", title:"Sworn Shield of Valtheon",
+    lv:42, hp:4120, mhp:5120, mp:186, mmp:240, lb:72, lbn:"Crusader's Oath", exp:18450, next:21000,
+    base:{str:38,mag:14,vit:36,spr:22,dex:24,lck:18},
+    eq:{weapon:"mythril", offhand:"aegis", head:"helm", body:"plate", acc:"band"},
+    aff:{fire:0,ice:0,bolt:1,water:0,earth:0,wind:-1,holy:1,dark:-1},
+    status:[{id:"protect",t:"4 turns"},{id:"bulwark",t:"Passive"}],
+    bio:"Once the youngest captain in the Valtheon Guard, Aldric laid down his post to escort the Crystal Bearer across a world coming apart. He rarely speaks of the siege that took his order — but he has never once let a friend fall.",
+    abilities:[
+      {n:"Cover",        t:"Command", mp:0,  e:"none", ap:[300,300], d:"Step in front of a wounded ally and take the next blow meant for them."},
+      {n:"Shield Bash",  t:"Skill",   mp:12, e:"none", ap:[400,400], d:"Slam your shield into a foe, dealing damage and briefly stunning them."},
+      {n:"Holy Strike",  t:"Skill",   mp:28, e:"holy", ap:[600,600], d:"Wreathe the blade in radiant light and strike for Holy damage."},
+      {n:"Cure",         t:"Magic",   mp:8,  e:"holy", ap:[250,250], d:"Restore a modest amount of HP to a single ally."},
+      {n:"Rampart",      t:"Skill",   mp:20, e:"earth",ap:[500,500], d:"Raise a wall of stone, halving all physical damage to the party for one turn."},
+      {n:"Divine Aegis", t:"Ultimate",mp:60, e:"holy", ap:[640,900], d:"Wrap the entire party in a sacred barrier, granting Protect and Shell."},
+    ],
+  },
+  {
+    id:"lyra", name:"Lyra", cls:"White Mage", ck:"whitemage", title:"Acolyte of the Dawn Cathedral",
+    lv:41, hp:2380, mhp:2860, mp:412, mmp:480, lb:38, lbn:"Benediction", exp:16900, next:19800,
+    base:{str:12,mag:34,vit:20,spr:40,dex:26,lck:28},
+    eq:{weapon:"crystal", offhand:"buckler", head:"circlet", body:"vest", acc:"tear"},
+    aff:{fire:0,ice:0,bolt:0,water:0,earth:0,wind:0,holy:3,dark:-1},
+    status:[{id:"regen",t:"6 turns"},{id:"faith",t:"Passive"}],
+    bio:"Raised among the cloisters of Dawn, Lyra left the cathedral with a borrowed staff and a head full of hymns. She hides her fear behind a smile, and is the only one who remembers everyone's favorite meal.",
+    abilities:[
+      {n:"Cure",   t:"White Magic", mp:6,  e:"holy", ap:[200,200], d:"Restore HP to one ally."},
+      {n:"Cura",   t:"White Magic", mp:18, e:"holy", ap:[450,450], d:"Restore a large amount of HP to one ally."},
+      {n:"Esuna",  t:"White Magic", mp:14, e:"holy", ap:[350,350], d:"Remove most negative status effects from one ally."},
+      {n:"Raise",  t:"White Magic", mp:30, e:"holy", ap:[500,500], d:"Revive a fallen ally with a sliver of HP."},
+      {n:"Holy",   t:"White Magic", mp:46, e:"holy", ap:[700,700], d:"Call down a pillar of white light, dealing heavy Holy damage to one foe."},
+      {n:"Arise",  t:"Ultimate",    mp:80, e:"holy", ap:[410,800], d:"Revive a fallen ally at full HP and cleanse every ailment."},
+    ],
+  },
+  {
+    id:"mirelle", name:"Mirelle", cls:"Black Mage", ck:"blackmage", title:"Exile of the Umbral Library",
+    lv:41, hp:1710, mhp:2240, mp:488, mmp:560, lb:100, lbn:"Cataclysm", exp:17320, next:19800,
+    base:{str:10,mag:44,vit:16,spr:30,dex:28,lck:22},
+    eq:{weapon:"archmage", offhand:"tome", head:"wiz", body:"void", acc:"mind"},
+    aff:{fire:1,ice:1,bolt:1,water:-1,earth:-1,wind:0,holy:-1,dark:2},
+    status:[{id:"focus",t:"3 turns"},{id:"haste",t:"5 turns"}],
+    bio:"Banished from the Umbral Library for reading the wrong book, Mirelle speaks softly and burns brightly. Her hat is older than she is, and she will not say where she found it.",
+    abilities:[
+      {n:"Fire",      t:"Black Magic", mp:8,  e:"fire",  ap:[200,200], d:"Hurl a bolt of flame at one foe."},
+      {n:"Blizzard",  t:"Black Magic", mp:8,  e:"ice",   ap:[200,200], d:"Strike a foe with a shard of ice and chance to Slow."},
+      {n:"Thunder",   t:"Black Magic", mp:10, e:"bolt",  ap:[250,250], d:"Call lightning down upon one foe."},
+      {n:"Drain",     t:"Black Magic", mp:22, e:"dark",  ap:[500,500], d:"Siphon HP from a foe and return it to the caster."},
+      {n:"Flare",     t:"Black Magic", mp:52, e:"fire",  ap:[750,750], d:"A searing white-hot blast that ignores magical defense."},
+      {n:"Meteor",    t:"Ultimate",    mp:99, e:"dark",  ap:[520,1000],d:"Summon a falling star to crush every enemy on the field."},
+    ],
+  },
+  {
+    id:"kaine", name:"Kaine", cls:"Dragoon", ck:"dragoon", title:"Last Wing of the Skyspear Order",
+    lv:40, hp:3650, mhp:4010, mp:98, mmp:160, lb:55, lbn:"Stardiver", exp:15210, next:18400,
+    base:{str:36,mag:12,vit:28,spr:16,dex:34,lck:24},
+    eq:{weapon:"wyrm", offhand:"drake", head:"dhelm", body:"scale", acc:"shoes"},
+    aff:{fire:1,ice:-1,bolt:-1,water:0,earth:2,wind:1,holy:0,dark:0},
+    status:[{id:"drag",t:"Passive"},{id:"haste",t:"2 turns"}],
+    bio:"The Skyspear Order fell from the sky and Kaine was the only one who landed on his feet. He fights like he has something to prove, and laughs like he has nothing to lose. Both are only half true.",
+    abilities:[
+      {n:"Jump",         t:"Command", mp:0,  e:"wind",  ap:[300,300], d:"Leap high out of reach, then strike from above for a heavy physical blow."},
+      {n:"Lancet",       t:"Skill",   mp:10, e:"dark",  ap:[350,350], d:"A quick thrust that drains a little HP from the target."},
+      {n:"Dragon Dive",  t:"Skill",   mp:24, e:"wind",  ap:[600,600], d:"Dive onto a foe with the weight of a falling drake."},
+      {n:"Wyrm's Roar",  t:"Skill",   mp:30, e:"bolt",  ap:[550,550], d:"Roar with draconic might, shocking all foes and lowering their attack."},
+      {n:"Blood Pact",   t:"Skill",   mp:0,  e:"fire",  ap:[200,450], d:"Sacrifice HP to greatly boost physical power for three turns."},
+      {n:"Stardiver",    t:"Ultimate",mp:70, e:"holy",  ap:[180,900], d:"Leap past the clouds and return as a comet, dealing massive damage."},
+    ],
+  },
+];
+
+/* =====================================================================
+   PORTRAIT ART  (flat SVG, no ids so it can be reused at any size)
+   ===================================================================== */
+const SK = "#f3cfae", SKS = "#d9ac86";
+const eyes = (col="#2a4a9a", y=120) => `
+  <ellipse cx="106" cy="${y}" rx="5" ry="6" fill="#fff"/><ellipse cx="134" cy="${y}" rx="5" ry="6" fill="#fff"/>
+  <circle cx="106.5" cy="${y+.5}" r="3.4" fill="${col}"/><circle cx="133.5" cy="${y+.5}" r="3.4" fill="${col}"/>
+  <circle cx="105.3" cy="${y-1}" r="1.2" fill="#fff"/><circle cx="132.3" cy="${y-1}" r="1.2" fill="#fff"/>`;
+const face = (browCol) => `
+  <path d="M98 108 Q106 104 114 108" stroke="${browCol}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M126 108 Q134 104 142 108" stroke="${browCol}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M120 124 q-2 8 1 10" stroke="${SKS}" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M110 143 Q120 149 130 143" stroke="#a65b52" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+const headBase = `
+  <rect x="106" y="148" width="28" height="34" fill="${SKS}"/>
+  <ellipse cx="120" cy="116" rx="35" ry="41" fill="${SK}"/>
+  <ellipse cx="87" cy="122" rx="5" ry="8" fill="${SKS}"/><ellipse cx="153" cy="122" rx="5" ry="8" fill="${SKS}"/>`;
+const SHOULDERS = "M18 300 C18 224 62 186 120 182 C178 186 222 224 222 300 Z";
+
+const ART = {
+  aldric: () => `
+    <path d="M6 300 C6 214 52 166 120 162 C188 166 234 214 234 300Z" fill="#2c4fc0"/>
+    <path d="M6 300 C6 250 20 214 44 190 C30 230 34 270 40 300Z" fill="#1d3796"/>
+    <g transform="rotate(22 198 150)"><rect x="193" y="14" width="10" height="150" rx="2" fill="#dfe8f6"/><rect x="196" y="14" width="3" height="150" fill="#fff" opacity=".7"/>
+      <rect x="178" y="160" width="40" height="8" rx="3" fill="#e8b94a"/><rect x="194" y="168" width="8" height="26" fill="#6b3b2a"/><circle cx="198" cy="198" r="6" fill="#e8b94a"/></g>
+    <path d="${SHOULDERS}" fill="#b4c0d6"/>
+    <path d="M60 300 L72 236 C90 222 150 222 168 236 L180 300Z" fill="#cfd9ea"/>
+    <path d="M120 232 L134 256 L120 280 L106 256Z" fill="#e8b94a" stroke="#a97c1c" stroke-width="2"/>
+    <path d="M120 240 v32 M110 256 h20" stroke="#fff4c8" stroke-width="2.5"/>
+    <ellipse cx="54" cy="218" rx="38" ry="26" fill="#d6dff0" stroke="#e8b94a" stroke-width="3"/>
+    <ellipse cx="186" cy="218" rx="38" ry="26" fill="#d6dff0" stroke="#e8b94a" stroke-width="3"/>
+    <path d="M84 190 Q120 212 156 190 L150 176 Q120 192 90 176Z" fill="#e8b94a"/>
+    ${headBase}
+    <path d="M82 118 C72 66 104 52 122 52 C148 52 172 66 158 118 C154 96 146 84 136 82 C128 94 112 94 104 82 C94 86 86 98 82 118Z" fill="#ecdfa6"/>
+    <path d="M104 82 C112 70 128 70 136 82 C128 94 112 94 104 82Z" fill="#d7c786"/>
+    <path d="M78 128 C70 106 74 88 84 78 C80 98 84 114 88 124Z" fill="#ecdfa6"/><path d="M162 128 C170 106 166 88 156 78 C160 98 156 114 152 124Z" fill="#ecdfa6"/>
+    ${eyes("#2a5db0")}${face("#b9a35a")}
+    <path d="M97 131 l9 4" stroke="#c0675d" stroke-width="2" opacity=".55"/>`,
+
+  lyra: () => `
+    <path d="M70 112 C52 176 58 246 78 280 L162 280 C182 246 188 176 170 112Z" fill="#c4683f"/>
+    <path d="M70 150 C60 200 66 240 78 270 C84 230 82 190 90 150Z" fill="#a9532f"/>
+    <path d="${SHOULDERS}" fill="#f6f3ff"/>
+    <path d="M60 300 C64 250 90 222 120 222 C150 222 176 250 180 300Z" fill="#e7e1fa"/>
+    <path d="M88 190 L120 262 L152 190 L142 184 L120 226 L98 184Z" fill="#d8444a"/>
+    <path d="M120 226 L120 300" stroke="#e8b94a" stroke-width="3"/>
+    <path d="M18 300 C18 224 62 186 120 182" stroke="#e8b94a" stroke-width="3" fill="none"/><path d="M222 300 C222 224 178 186 120 182" stroke="#e8b94a" stroke-width="3" fill="none"/>
+    <path d="M120 238 l9 11 -9 13 -9 -13Z" fill="#ff8fb4" stroke="#fff" stroke-width="2"/>
+    <ellipse cx="120" cy="108" rx="52" ry="62" fill="#f6f3ff"/>
+    <ellipse cx="120" cy="108" rx="52" ry="62" fill="none" stroke="#e6e0f8" stroke-width="3"/>
+    <path d="M72 100 C74 50 166 50 168 100" stroke="#d8444a" stroke-width="4" fill="none"/>
+    ${headBase}
+    <path d="M85 112 C84 80 98 66 120 66 C142 66 156 80 155 112 C148 96 140 88 128 86 C122 94 112 94 108 88 C98 92 90 100 85 112Z" fill="#c4683f"/>
+    <path d="M76 120 C72 98 80 80 92 74 C84 92 86 108 92 122Z" fill="#c4683f"/>
+    <path d="M72 100 C74 50 166 50 168 100 C160 82 150 74 120 72 C92 74 80 82 72 100Z" fill="#f6f3ff" stroke="#d8444a" stroke-width="3"/>
+    ${eyes("#2f9a63")}${face("#9a4e2c")}
+    <ellipse cx="97" cy="134" rx="7" ry="4" fill="#ff9aa0" opacity=".5"/><ellipse cx="143" cy="134" rx="7" ry="4" fill="#ff9aa0" opacity=".5"/>`,
+
+  mirelle: () => `
+    <path d="${SHOULDERS}" fill="#232c6e"/>
+    <path d="M60 300 C64 250 90 226 120 226 C150 226 176 250 180 300Z" fill="#1a2158"/>
+    <path d="M120 226 L120 300" stroke="#e8b94a" stroke-width="2.5"/>
+    <circle cx="120" cy="246" r="4.5" fill="#e8b94a"/><circle cx="120" cy="268" r="4.5" fill="#e8b94a"/>
+    <path d="M18 300 C18 224 62 186 120 182" stroke="#6b78e8" stroke-width="2.5" fill="none" opacity=".7"/><path d="M222 300 C222 224 178 186 120 182" stroke="#6b78e8" stroke-width="2.5" fill="none" opacity=".7"/>
+    <path d="M70 160 L88 196 L120 206 L88 178Z" fill="#3a47a8"/><path d="M170 160 L152 196 L120 206 L152 178Z" fill="#3a47a8"/>
+    <path d="M58 190 L82 158 L100 176 L88 208Z" fill="#323f9c"/><path d="M182 190 L158 158 L140 176 L152 208Z" fill="#323f9c"/>
+    <rect x="106" y="148" width="28" height="34" fill="#120d2a"/>
+    <ellipse cx="120" cy="118" rx="38" ry="40" fill="#150f32"/>
+    <path d="M86 128 C86 150 100 160 120 160 C140 160 154 150 154 128 C150 140 140 148 120 148 C100 148 90 140 86 128Z" fill="#251a4e"/>
+    <g fill="#ffe45e"><rect x="98" y="116" width="14" height="9" rx="3"/><rect x="128" y="116" width="14" height="9" rx="3"/></g>
+    <g fill="#ffe45e" opacity=".28"><circle cx="105" cy="120" r="14"/><circle cx="135" cy="120" r="14"/></g>
+    <ellipse cx="120" cy="92" rx="82" ry="14" fill="#171c52"/>
+    <path d="M72 92 C76 62 100 40 156 14 C148 40 158 64 168 92Z" fill="#202878"/>
+    <path d="M156 14 C172 14 184 26 188 42 C174 32 164 24 156 14Z" fill="#202878"/>
+    <path d="M72 92 C76 82 80 76 84 70 L162 70 C166 78 168 86 168 92 C150 98 90 98 72 92Z" fill="#171c52"/>
+    <path d="M76 84 C100 92 140 92 164 84 L166 76 C140 84 100 84 74 76Z" fill="#e8b94a"/>
+    <rect x="112" y="72" width="16" height="16" rx="2" fill="#e8b94a" stroke="#a97c1c" stroke-width="2"/>
+    <circle cx="120" cy="80" r="3.5" fill="#7a3cc8"/>`,
+
+  kaine: () => `
+    <path d="M20 190 C0 220 -4 258 6 300 L52 300 C40 260 44 224 64 196Z" fill="#a8323a"/>
+    <path d="${SHOULDERS}" fill="#4a3a86"/>
+    <path d="M60 300 L72 238 C90 224 150 224 168 238 L180 300Z" fill="#5d4aa4"/>
+    <path d="M120 232 V300 M96 250 L120 262 L144 250" stroke="#c4cde4" stroke-width="3" fill="none"/>
+    <path d="M24 214 L12 166 L44 190 L74 196 L66 238Z" fill="#8fa0d0" stroke="#d7def0" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M216 214 L228 166 L196 190 L166 196 L174 238Z" fill="#8fa0d0" stroke="#d7def0" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M82 184 Q120 214 158 184 L162 202 Q120 232 78 202Z" fill="#c13c46"/>
+    <path d="M142 196 C160 214 176 244 170 292 L150 292 C156 252 148 226 130 208Z" fill="#a8323a"/>
+    ${headBase}
+    <path d="M84 104 C80 78 88 66 100 60 L98 74 L110 54 L112 70 L124 50 L128 68 L140 54 L142 72 L154 60 C160 70 162 90 158 108 L150 100 C140 88 100 88 90 100Z" fill="#b83a30"/>
+    <path d="M86 106 C80 52 160 52 154 106 L148 98 C138 86 102 86 92 98Z" fill="#6f84c0" stroke="#d7def0" stroke-width="2"/>
+    <rect x="117" y="82" width="6" height="28" rx="2" fill="#d7def0"/>
+    <path d="M84 98 L38 66 L56 98 L34 112 L86 114Z" fill="#c4cde4" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M156 98 L202 66 L184 98 L206 112 L154 114Z" fill="#c4cde4" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M118 82 L122 82 L120 74Z" fill="#ffd86b"/>
+    ${eyes("#d2552f")}${face("#7a2c25")}
+    <path d="M100 132 l7 3 M133 135 l7 -3" stroke="#c0675d" stroke-width="2" opacity=".0"/>`,
+};
+
+function portrait(id, crop=false){
+  const vb = crop ? "58 36 124 124" : "0 0 240 300";
+  return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${id} portrait">${ART[id]()}</svg>`;
+}
+
+/* tiny icons */
+const ICON = {
+  weapon:  `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4l-1 5-9 9-3-3 9-9z"/><path d="M7 15l-3 3M5 19l-1 1M9 13l2 2"/></svg>`,
+  offhand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/><path d="M12 7v11" opacity=".6"/></svg>`,
+  head:    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 18v-6a8 8 0 0116 0v6h-5v-4H9v4z"/><path d="M12 4v5" opacity=".6"/></svg>`,
+  body:    `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 4L3 8l2 4 3-1v9h8v-9l3 1 2-4-5-4c-1 2-7 2-8 0z"/></svg>`,
+  acc:     `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="15" r="6"/><path d="M12 2.5l3 3-3 3-3-3z"/></svg>`,
+};
+const CURSOR = `<svg class="cur" viewBox="0 0 26 16" aria-hidden="true"><path d="M1 5h13V1l11 7-11 7v-4H1z" fill="#fff" stroke="#0a0e48" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+
+/* =====================================================================
+   STATE + LOGIC
+   ===================================================================== */
+const S = { c:0, tab:"equip", mode:"slots", slot:0, pick:0, ab:0, st:0, preview:null };
+const TABS = [["equip","Equipment"],["abilities","Abilities"],["status","Status"]];
+const $ = (s, r=document) => r.querySelector(s);
+const cur = () => PARTY[S.c];
+const fmt = n => n.toLocaleString("en-US");
+
+function compute(ch, eq = ch.eq){
+  const its = SLOTS.map(s => ITEMS[eq[s.k]]).filter(Boolean);
+  const sum = k => its.reduce((a,i) => a + (i[k]||0), 0);
+  const t = {};
+  for(const {k} of PRIM) t[k] = ch.base[k] + its.reduce((a,i) => a + ((i.mod && i.mod[k])||0), 0);
+  return { ...t,
+    atk: t.str*2 + sum("atk"),
+    def: t.vit*2 + sum("def"),
+    mat: t.mag*2 + sum("mat"),
+    mdf: t.spr*2 + sum("mdf"),
+    eva: Math.floor(t.dex*.6) + sum("eva"),
+    crt: Math.floor(t.lck*.4 + t.dex*.1),
+  };
+}
+function used(id){ let n=0; for(const p of PARTY) for(const s of SLOTS) if(p.eq[s.k]===id) n++; return n; }
+function candidates(ch, slotKey){
+  const list = Object.entries(ITEMS).filter(([,i]) => i.slot===slotKey && i.who.includes(ch.ck)).map(([id,i]) => ({id,...i}));
+  list.sort((a,b) => (b.rare?1:0)-(a.rare?1:0) || power(b)-power(a));
+  list.push({id:null});   /* "Remove" row */
+  return list;
+}
+function power(i){ return (i.atk||0)+(i.def||0)+(i.mat||0)+(i.mdf||0)+Object.values(i.mod||{}).reduce((a,b)=>a+b*3,0); }
+function itemSummary(i){
+  const out = [];
+  for(const [k,l] of [["atk","ATK"],["def","DEF"],["mat","MATK"],["mdf","MDEF"],["eva","EVA"]]) if(i[k]) out.push(`${l} +${i[k]}`);
+  for(const [k,v] of Object.entries(i.mod||{})) out.push(`${k.toUpperCase()} ${v>0?"+":""}${v}`);
+  return out;
+}
+function whoHas(id, except){
+  for(const p of PARTY) for(const s of SLOTS) if(p.eq[s.k]===id && !(p===except.p && s.k===except.s)) return p.name;
+  return null;
+}
+
+/* =====================================================================
+   RENDER — persistent pieces
+   ===================================================================== */
+function buildParty(){
+  $("#party").innerHTML = PARTY.map((p,i) => `
+    <div class="member" role="tab" data-i="${i}" id="mem${i}">
+      ${CURSOR}
+      <div class="face">${portrait(p.id,true)}</div>
+      <div>
+        <div class="nm">${p.name}</div>
+        <div class="sub">${p.cls} · Lv ${p.lv}</div>
+        <div class="mini hp" data-hp="${i}"><label>HP</label><div class="track"><i></i></div></div>
+        <div class="mini mp"><label>MP</label><div class="track"><i style="width:${p.mp/p.mmp*100}%"></i></div></div>
+      </div>
+    </div>`).join("") + `<div class="hint">Press <kbd>1</kbd>–<kbd>4</kbd> to jump</div>`;
+  PARTY.forEach((p,i) => {
+    const el = $(`[data-hp="${i}"]`); const r = p.hp/p.mhp;
+    el.classList.toggle("low", r<.25); el.classList.toggle("mid", r>=.25 && r<.5);
+    requestAnimationFrame(() => requestAnimationFrame(() => $("i",el).style.width = r*100+"%"));
+  });
+}
+function buildStats(){
+  const row = (o, cls="") => `
+    <div class="stat ${cls}" data-k="${o.k}">
+      <span class="l">${o.n}${o.s?`<em>${o.s}</em>`:""}</span><span class="v"></span><span class="d"></span>
+      <div class="bar"><i></i><u></u></div>
+    </div>`;
+  $("#primary").innerHTML = PRIM.map(o => row(o)).join("");
+  $("#derived").innerHTML = DERIVED.map(o => row(o)).join("");
+}
+function buildTabs(){
+  $("#tabs").innerHTML = TABS.map(([k,n]) => `<div class="tab" role="tab" data-tab="${k}">${n}</div>`).join("");
+}
+
+function setGauge(id, val, max, txt){
+  const g = $(id); const r = Math.max(0, Math.min(1, val/max));
+  requestAnimationFrame(() => $(".track i", g).style.width = (r*100)+"%");
+  if(txt!==undefined) $(".num", g).innerHTML = txt;
+}
+
+function renderHero(swap=false){
+  const p = cur();
+  $("#name").textContent = p.name;
+  $("#lv").textContent = p.lv;
+  $("#cls").textContent = p.cls;
+  $("#ttl").textContent = p.title;
+  const por = $("#portrait");
+  por.innerHTML = portrait(p.id) + `<div class="badge">${p.cls}</div>`;
+  if(swap){ por.classList.remove("swap"); void por.offsetWidth; por.classList.add("swap"); }
+
+  const r = p.hp/p.mhp, cls = r<.25 ? "low" : r<.5 ? "mid" : "";
+  $("#gHp").className = "g hp " + cls;
+  setGauge("#gHp", p.hp, p.mhp, `<span class="${cls}">${fmt(p.hp)}</span> <small>/ ${fmt(p.mhp)}</small>`);
+  $("#gHp .num").className = "num " + cls;
+  setGauge("#gMp", p.mp, p.mmp, `${fmt(p.mp)} <small>/ ${fmt(p.mmp)}</small>`);
+  setGauge("#gLb", p.lb, 100, p.lb>=100 ? `<span style="color:#ffe36a">MAX!</span>` : `${p.lb}<small>%</small>`);
+  $("#gLb label").textContent = "LIMIT";
+  const t = compute(p);
+  $("#gAtb").style.setProperty("--atb", (7 - t.dex/10).toFixed(2)+"s");
+
+  $("#exp").innerHTML = `EXP <b>${fmt(p.exp)}</b> &nbsp;·&nbsp; NEXT LEVEL <b>${fmt(p.next-p.exp)}</b>
+    <div class="g xp" style="grid-template-columns:1fr;margin-top:7px"><div class="track" style="height:7px"><i></i></div></div>
+    <div style="margin-top:8px">Limit Break &nbsp;<b style="color:var(--gold);font-family:var(--serif);font-size:13px;letter-spacing:.06em">${p.lbn}</b></div>`;
+  requestAnimationFrame(() => $("#exp .xp i").style.width = (p.exp/p.next*100)+"%");
+}
+
+function renderParty(){
+  document.querySelectorAll(".member").forEach(m => {
+    const on = +m.dataset.i === S.c;
+    m.classList.toggle("sel", on); m.setAttribute("aria-selected", on);
+  });
+}
+
+let lastVals = null;
+function renderStats(flash=false){
+  const p = cur();
+  const base = compute(p);
+  const prev = S.preview ? compute(p, {...p.eq, [S.preview.slot]: S.preview.id}) : null;
+  const all = [...PRIM, ...DERIVED];
+  for(const o of all){
+    const el = $(`.stat[data-k="${o.k}"]`);
+    const v = prev ? prev[o.k] : base[o.k];
+    const d = prev ? prev[o.k] - base[o.k] : 0;
+    const suf = o.suf||"";
+    $(".v", el).textContent = v + suf;
+    const de = $(".d", el);
+    de.textContent = d ? (d>0 ? "▲ +"+d : "▼ "+d) : "";
+    de.className = "d " + (d>0 ? "up" : d<0 ? "dn" : "");
+    const max = o.max || 60;
+    const w = Math.min(100, (prev ? Math.min(v,base[o.k]) : v) / max * 100);
+    $(".bar i", el).style.width = w + "%";
+    const u = $(".bar u", el);
+    u.className = d>0 ? "up" : d<0 ? "dn" : "";
+    u.style.width = d ? Math.min(100, Math.max(v, base[o.k]) / max * 100) + "%" : "0";
+    if(u.className==="dn") { u.style.width = Math.min(100, base[o.k]/max*100)+"%"; $(".bar i", el).style.width = Math.min(100, v/max*100)+"%"; }
+    if(flash && lastVals && lastVals[o.k] !== base[o.k]){ el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash"); }
+  }
+  if(!prev) lastVals = base;
+}
+
+function renderTabs(){
+  document.querySelectorAll(".tab").forEach(t => {
+    const on = t.dataset.tab === S.tab;
+    t.classList.toggle("sel", on); t.setAttribute("aria-selected", on);
+  });
+}
+
+/* =====================================================================
+   RENDER — panel
+   ===================================================================== */
+let lastPickKey = "";
+function keepInView(){
+  const l = $(".list.scroll"), r = l && $(".row.sel.active", l);
+  if(!r) return;
+  if(r.offsetTop < l.scrollTop) l.scrollTop = Math.max(0, r.offsetTop - 4);
+  else if(r.offsetTop + r.offsetHeight > l.scrollTop + l.clientHeight) l.scrollTop = r.offsetTop + r.offsetHeight - l.clientHeight + 4;
+}
+function renderPanel(){
+  const body = $("#panelBody"), p = cur();
+  const oldList = $(".list.scroll"), pickKey = S.tab+":"+S.c+":"+S.slot+":"+S.mode;
+  const keepScroll = oldList && pickKey===lastPickKey ? oldList.scrollTop : 0;
+  lastPickKey = pickKey;
+  if(S.tab==="equip"){
+    const slotKey = SLOTS[S.slot].k;
+    const cands = candidates(p, slotKey);
+    const inPicker = S.mode==="picker";
+    body.innerHTML = `
+    <div class="cols">
+      <div class="col">
+        <h3>Equipped</h3>
+        <div class="list slotlist" role="listbox" aria-label="Equipment slots">
+          ${SLOTS.map((s,i) => {
+            const it = ITEMS[p.eq[s.k]];
+            return `<div class="row ${i===S.slot?"sel":""} ${i===S.slot&&!inPicker?"active":""}" data-slot="${i}" role="option" aria-selected="${i===S.slot}">
+              ${CURSOR}<span class="ic">${ICON[s.k]}</span>
+              <span class="tx"><span class="k">${s.n}</span><span class="n ${it?"":"empty"}">${it?it.n:"— Nothing —"}</span></span>
+              ${it && it.rare ? `<span class="r rar">★</span>`:""}
+            </div>`;}).join("")}
+        </div>
+      </div>
+      <div class="col" style="${inPicker?"":"opacity:.7"}">
+        <h3>${SLOTS[S.slot].n} — Inventory</h3>
+        <div class="list scroll" role="listbox" aria-label="Available items">
+          ${cands.map((c,i) => {
+            if(c.id===null){
+              return `<div class="row ${inPicker&&i===S.pick?"sel active":""}" data-pick="${i}">${CURSOR}<span class="ic">✕</span><span class="tx"><span class="n empty">Remove</span></span></div>`;
+            }
+            const mine = p.eq[slotKey]===c.id;
+            const free = c.qty - used(c.id);
+            const off = !mine && free<=0;
+            const other = off ? whoHas(c.id,{p,s:slotKey}) : null;
+            return `<div class="row ${inPicker&&i===S.pick?"sel active":""} ${off?"off":""}" data-pick="${i}" role="option" aria-disabled="${off}">
+              ${CURSOR}<span class="ic">${ICON[slotKey]}</span>
+              <span class="tx"><span class="n ${c.rare?"rar":""}">${c.n}</span><span class="k" style="letter-spacing:.06em;text-transform:none;font-size:11px">${itemSummary(c).join(" · ")}</span></span>
+              <span class="r">${mine?`<span class="tag">EQUIPPED</span>`: off?`<span class="tag" style="color:var(--dim)">${other?other.toUpperCase():"IN USE"}</span>`:`×${free}`}</span>
+            </div>`;}).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+  else if(S.tab==="abilities"){
+    const ab = p.abilities, a = ab[S.ab];
+    const known = a.ap[0] >= a.ap[1], e = ELEM[a.e];
+    body.innerHTML = `
+    <div class="cols ab">
+      <div class="col">
+        <h3>Abilities</h3>
+        <div class="list" role="listbox">
+          ${ab.map((x,i) => {
+            const k = x.ap[0]>=x.ap[1];
+            return `<div class="row ${i===S.ab?"sel active":""} ${k?"":"locked"}" data-ab="${i}" role="option" aria-selected="${i===S.ab}">
+              ${CURSOR}<span class="elem" style="background:${ELEM[x.e].c};color:${ELEM[x.e].c}"><span style="color:#10143e">${ELEM[x.e].g}</span></span>
+              <span class="tx"><span class="n">${k?x.n:x.n}</span></span>
+              <span class="r">${k? (x.mp?x.mp+" MP":"—") : `<span class="tag" style="margin:0">AP ${Math.round(x.ap[0]/x.ap[1]*100)}%</span>`}</span>
+            </div>`;}).join("")}
+        </div>
+      </div>
+      <div class="col">
+        <div class="detail">
+          <div><div class="dt">${a.t}</div><div class="dn">${a.n}</div></div>
+          <p>${a.d}</p>
+          <dl class="kv">
+            <dt>Element</dt><dd style="color:${e.c}">${e.n}</dd>
+            <dt>MP Cost</dt><dd>${a.mp?a.mp:"—"}</dd>
+            <dt>Status</dt><dd class="${known?"learned":""}">${known?"Learned":"Locked"}</dd>
+          </dl>
+          <div class="ap">
+            <div class="meta"><span>ABILITY POINTS</span><span>${a.ap[0]} / ${a.ap[1]}</span></div>
+            <div class="track xp"><i style="width:${Math.min(100,a.ap[0]/a.ap[1]*100)}%;transition:none"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }
+  else {
+    const sts = p.status;
+    const sel = sts[Math.min(S.st, sts.length-1)];
+    body.innerHTML = `
+    <div class="cols">
+      <div class="col">
+        <h3>Active Effects</h3>
+        <div class="list" role="listbox">
+          ${sts.length ? sts.map((x,i) => { const d = STATUS[x.id];
+            return `<div class="row ${i===S.st?"sel active":""}" data-st="${i}" role="option">
+              ${CURSOR}<span class="stbadge" style="background:${d.c}">${d.g}</span>
+              <span class="tx"><span class="n">${d.n}</span></span><span class="r">${x.t}</span></div>`; }).join("")
+            : `<div class="empty-note">No status effects.</div>`}
+        </div>
+        <h3 style="margin-top:16px">Biography</h3>
+        <p class="bio">${p.bio}</p>
+      </div>
+      <div class="col">
+        <h3>Elemental Affinity</h3>
+        <div class="affinity">
+          ${Object.keys(ELEM).filter(k=>k!=="none").map(k => { const [c,l] = AFF[p.aff[k]];
+            return `<div class="aff ${c}" data-aff="${k}"><span class="elem" style="background:${ELEM[k].c};color:${ELEM[k].c}"><span style="color:#10143e">${ELEM[k].g}</span></span><span>${l}</span></div>`; }).join("")}
+        </div>
+        <div class="detail" style="height:auto">
+          <div class="dt">${sel?STATUS[sel.id].n:"—"}</div>
+          <p>${sel?STATUS[sel.id].d:""}</p>
+        </div>
+      </div>
+    </div>`;
+  }
+  const nl = $(".list.scroll");
+  if(nl){ nl.scrollTop = keepScroll; keepInView(); }
+  renderHelp();
+}
+
+function renderHelp(msg){
+  const p = cur(), h = $("#help");
+  if(msg){ h.innerHTML = msg; return; }
+  if(S.tab==="equip"){
+    if(S.mode==="picker"){
+      const c = candidates(p, SLOTS[S.slot].k)[S.pick];
+      h.innerHTML = c.id===null ? `Unequip the current ${SLOTS[S.slot].n.toLowerCase()}.` : `<b>${c.n}</b> — ${c.desc}`;
+    } else {
+      const it = ITEMS[p.eq[SLOTS[S.slot].k]];
+      h.innerHTML = it ? `<b>${it.n}</b> — ${it.desc}` : `Nothing equipped. Press <b>Enter</b> to choose.`;
+    }
+  } else if(S.tab==="abilities"){
+    const a = p.abilities[S.ab]; h.innerHTML = `<b>${a.n}</b> — ${a.d}`;
+  } else {
+    const x = p.status[S.st]; h.innerHTML = x ? `<b>${STATUS[x.id].n}</b> — ${STATUS[x.id].d}` : `${p.name} is in good shape.`;
+  }
+}
+
+function renderAll(swap=false){
+  renderParty(); renderHero(swap); renderTabs(); renderStats(); renderPanel();
+}
+
+/* =====================================================================
+   ACTIONS
+   ===================================================================== */
+function setChar(i){
+  const n = (i + PARTY.length) % PARTY.length;
+  if(n===S.c) return;
+  S.c = n; S.mode = "slots"; S.preview = null; S.ab = 0; S.st = 0; S.pick = 0;
+  renderAll(true);
+}
+function setTab(i){
+  const n = (i + TABS.length) % TABS.length;
+  S.tab = TABS[n][0]; S.mode = "slots"; S.preview = null;
+  renderTabs(); renderStats(); renderPanel();
+}
+const tabIndex = () => TABS.findIndex(t => t[0]===S.tab);
+
+function setPreview(){
+  if(S.tab==="equip" && S.mode==="picker"){
+    const c = candidates(cur(), SLOTS[S.slot].k)[S.pick];
+    const mine = cur().eq[SLOTS[S.slot].k]===c.id;
+    S.preview = mine ? null : {slot:SLOTS[S.slot].k, id:c.id};
+  } else S.preview = null;
+}
+function enterPicker(startAt){
+  const p = cur(), cands = candidates(p, SLOTS[S.slot].k);
+  const eqId = p.eq[SLOTS[S.slot].k];
+  S.mode = "picker";
+  S.pick = startAt!==undefined ? startAt : Math.max(0, cands.findIndex(c => c.id===eqId));
+  setPreview(); renderStats(); renderPanel();
+}
+function leavePicker(){ S.mode="slots"; S.preview=null; renderStats(); renderPanel(); }
+
+function equip(){
+  const p = cur(), key = SLOTS[S.slot].k, c = candidates(p,key)[S.pick];
+  const mine = p.eq[key]===c.id;
+  if(mine){ leavePicker(); return; }
+  if(c.id!==null && c.qty-used(c.id)<=0){ toast("That item is already in use by "+whoHas(c.id,{p,s:key})+"."); return; }
+  const before = compute(p);
+  lastVals = before;
+  p.eq[key] = c.id;
+  S.mode="slots"; S.preview=null;
+  renderStats(true); renderPanel(); renderHero();
+  const msg = c.id===null ? `${p.name} unequipped the ${SLOTS[S.slot].n.toLowerCase()}.` : `${p.name} equipped <b>${c.n}</b>.`;
+  renderHelp(msg); toast(msg.replace(/<\/?b>/g,""));
+}
+function confirm(){
+  if(S.tab==="equip"){
+    if(S.mode==="slots") enterPicker(); else equip();
+  } else if(S.tab==="abilities"){
+    const a = cur().abilities[S.ab]; toast(a.ap[0]>=a.ap[1] ? `${a.n} is ready to use in battle.` : `${a.n} needs ${a.ap[1]-a.ap[0]} more AP.`);
+  }
+}
+function back(){ if(S.mode==="picker") leavePicker(); }
+function move(d){
+  const wrap = (v,n) => (v+d+n)%n;
+  if(S.tab==="equip"){
+    if(S.mode==="slots"){ S.slot = wrap(S.slot, SLOTS.length); renderPanel(); }
+    else { S.pick = wrap(S.pick, candidates(cur(), SLOTS[S.slot].k).length); setPreview(); renderStats(); renderPanel(); }
+  } else if(S.tab==="abilities"){ S.ab = wrap(S.ab, cur().abilities.length); renderPanel(); }
+  else { const n = cur().status.length; if(n){ S.st = wrap(S.st, n); renderPanel(); } }
+}
+
+let toastT;
+function toast(m){
+  const t = $("#toast"); t.textContent = m; t.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* =====================================================================
+   INPUT
+   ===================================================================== */
+document.addEventListener("keydown", e => {
+  if(e.ctrlKey || e.metaKey || e.altKey) return;
+  let ok = true;
+  switch(e.key){
+    case "ArrowUp":   move(-1); break;
+    case "ArrowDown": move(1); break;
+    case "ArrowLeft": S.mode==="picker" ? back() : setTab(tabIndex()-1); break;
+    case "ArrowRight":if(S.mode!=="picker") setTab(tabIndex()+1); break;
+    case "Enter": case " ": case "z": case "Z": confirm(); break;
+    case "Escape": case "Backspace": case "x": case "X": back(); break;
+    case "q": case "Q": case "PageUp":   setChar(S.c-1); break;
+    case "e": case "E": case "PageDown": setChar(S.c+1); break;
+    case "1": case "2": case "3": case "4": setChar(+e.key-1); break;
+    default: ok = false;
+  }
+  if(ok) e.preventDefault();
+});
+
+document.addEventListener("click", e => {
+  const m = e.target.closest(".member"); if(m){ setChar(+m.dataset.i); return; }
+  const t = e.target.closest(".tab"); if(t){ setTab(TABS.findIndex(x => x[0]===t.dataset.tab)); return; }
+  const sl = e.target.closest("[data-slot]"); if(sl){ S.slot = +sl.dataset.slot; enterPicker(); return; }
+  const pk = e.target.closest("[data-pick]");
+  if(pk){
+    const i = +pk.dataset.pick;
+    if(S.mode==="picker"){ S.pick = i; equip(); } else enterPicker(i);
+    return;
+  }
+  const ab = e.target.closest("[data-ab]"); if(ab){ S.ab = +ab.dataset.ab; renderPanel(); return; }
+  const st = e.target.closest("[data-st]"); if(st){ S.st = +st.dataset.st; renderPanel(); return; }
+});
+/* hover previews the stat change, like the real thing */
+document.addEventListener("mouseover", e => {
+  const pk = e.target.closest("[data-pick]");
+  if(!pk || S.tab!=="equip" || S.mode!=="picker") return;
+  const i = +pk.dataset.pick; if(i===S.pick) return;
+  S.pick = i; setPreview(); renderStats();
+  document.querySelectorAll("[data-pick]").forEach(r => r.classList.remove("sel","active"));
+  pk.classList.add("sel","active"); renderHelp();
+});
+
+/* =====================================================================
+   BOOT
+   ===================================================================== */
+(function motes(){
+  const box = $("#motes");
+  for(let i=0;i<22;i++){
+    const m = document.createElement("i");
+    m.style.left = Math.random()*100+"%"; m.style.top = (40+Math.random()*60)+"%";
+    m.style.animationDuration = (9+Math.random()*12)+"s"; m.style.animationDelay = (-Math.random()*20)+"s";
+    box.appendChild(m);
+  }
+})();
+(function clock(){
+  let s = 42*3600 + 17*60 + 9; const el = $("#clock");
+  const tick = () => { const h=Math.floor(s/3600), m=Math.floor(s%3600/60), x=s%60; el.textContent = [h,m,x].map(n=>String(n).padStart(2,"0")).join(":"); s++; };
+  tick(); setInterval(tick, 1000);
+})();
+
+buildParty(); buildStats(); buildTabs();
+renderAll();
+$("#screen").focus({preventScroll:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1412">
+<meta name="description" content="Explore the party, abilities, and equipment of Everveil Chronicles.">
+<title>Everveil Chronicles · Character</title>
+<link rel="icon" href="crest.svg" type="image/svg+xml">
+<link rel="preload" href="assets/kael-forest.webp" as="image" fetchpriority="high">
+<link rel="preload" href="assets/garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="screen.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wordmark"><img src="crest.svg" alt="" width="43" height="49"><div><span>Everveil</span><small>Chronicles</small></div></div>
+  <nav aria-label="Game menu" id="navigation"></nav>
+  <div class="utility"><span class="gil" aria-label="24,850 gil"><i data-icon="coin"></i>24,850 <small>G</small></span><span class="divider"></span><button class="icon-button" id="settings" aria-label="Open settings" title="Settings"><i data-icon="settings"></i></button></div>
+</header>
+<main id="stage" class="stage">
+  <div class="scene" aria-hidden="true"><div id="scene-background"></div><div class="companion" id="companion"></div><div class="shade"></div><div class="motes"></div></div>
+  <div id="main-content"></div>
+</main>
+<footer class="footbar"><div class="location"><i data-icon="compass"></i><span>The Verdant Reach</span></div><div class="key-hints"><span><kbd>Q</kbd><kbd>E</kbd> Switch character</span><span><kbd>I</kbd> Inventory</span><span><kbd>J</kbd> Journal</span></div></footer>
+<dialog id="dialog"><div class="modal"><button class="icon-button close" aria-label="Close dialog"><i data-icon="close"></i></button><div id="dialog-content"></div></div></dialog>
+<div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>

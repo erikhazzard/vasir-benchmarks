@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050c19">
+  <title>Characters · The Astral Crown</title>
+  <link rel="icon" href="assets/item-15.webp">
+  <link rel="preload" as="image" href="assets/hero.webp">
+  <link rel="stylesheet" href="styles.css">
+  <script src="icons.js" defer></script>
+  <script src="characters.js" defer></script>
+  <script src="menu.js" defer></script>
+</head>
+<body>
+  <main class="character-screen">
+    <div class="hero-art" aria-hidden="true">
+      <img class="hero-art__image is-active" alt="" src="assets/hero.webp" fetchpriority="high">
+      <img class="hero-art__image" alt="" src="assets/kael.webp" fetchpriority="low">
+      <img class="hero-art__image" alt="" src="assets/mira.webp" fetchpriority="low">
+    </div>
+    <header class="menu-header">
+      <div class="menu-header__title"><img class="menu-header__crest" src="assets/item-15.webp" alt="">Characters</div>
+      <nav class="character-tabs" aria-label="Character menu" role="tablist"></nav>
+      <div class="party-wallet">
+        <div class="party-wallet__gil">
+          <span id="coins" class="party-wallet__currency"></span> 48,250 G
+        </div>
+        <button class="ui-control" id="sound" data-action="sound" aria-label="Menu sound"></button>
+        <button class="ui-control" id="settings" data-action="settings" aria-label="Settings" title="Settings" aria-haspopup="dialog"></button>
+      </div>
+    </header>
+    <section class="character-sheet" id="sheet" role="tabpanel"></section>
+    <footer class="party-controls">
+      <button class="party-controls__prompt" data-action="next">
+        <span class="party-controls__keys"><kbd class="ui-key">Q</kbd><kbd class="ui-key">E</kbd></span>Switch Character
+      </button>
+      <div class="party-selector" role="group" aria-label="Party"></div>
+      <button class="party-controls__prompt party-controls__prompt--art" data-action="art" aria-haspopup="dialog">
+        <span class="party-controls__expand"></span><kbd class="ui-key">F</kbd>View Artwork
+      </button>
+    </footer>
+  </main>
+  <dialog class="game-modal" aria-labelledby="modal-title"></dialog>
+  <dialog class="art-view" aria-label="Character artwork"></dialog>
+  <div class="announcement" role="status"></div>
+</body>
+</html>

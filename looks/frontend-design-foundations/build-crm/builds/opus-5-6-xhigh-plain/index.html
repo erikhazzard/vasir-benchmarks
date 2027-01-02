@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4bf2f">
+  <title>Deals · Feltham Acoustics</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f4bf2f'/%3E%3Cpath d='M10 7h13v4.5h-8V15h7v4.5h-7V26h-5z' fill='%2316191d'/%3E%3C/svg%3E">
+
+  <!-- Archivo loads without blocking the page. Offline, the page falls back to Helvetica or Arial. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&amp;display=swap">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-action="skip">Skip to content</a>
+
+  <header class="bar">
+    <a class="brand" href="#/deals">Feltham<span class="brand-rest"> Acoustics</span></a>
+    <nav class="tabs" aria-label="Main">
+      <a href="#/deals" data-nav="deals">Deals</a>
+      <a href="#/contacts" data-nav="contacts">Contacts</a>
+    </nav>
+    <button type="button" class="me" popovertarget="me-menu">
+      <span>Megan<span class="me-rest"> Pryce</span></span>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div id="me-menu" class="menu" popover>
+      <p>This is sample data. Your changes are saved in this browser only.</p>
+      <button type="button" class="btn" data-action="reset">Reset sample data</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <noscript><p class="page">This page needs JavaScript to show contacts and deals.</p></noscript>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  <div id="toasts" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9fc">
+  <title>Contacts · Bloom CRM</title>
+  <link rel="icon" href="assets/bloom.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Workspace sidebar">
+      <a class="brand" href="#contacts" aria-label="Bloom CRM home">
+        <img src="assets/bloom.svg" alt="" width="36" height="36">
+        <span>bloom<span class="brand-period">.</span></span>
+      </a>
+      <div class="workspace">
+        <span class="workspace-mark" aria-hidden="true">S</span>
+        <div><strong>Studio North</strong><span>Sales workspace</span></div>
+      </div>
+      <div class="sidebar-section">
+        <div class="nav-label">Workspace</div>
+        <nav class="nav" aria-label="Main navigation" id="navigation"></nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="profile">
+          <span class="avatar tone-lavender" aria-hidden="true">AM</span>
+          <div><strong>Alex Morgan</strong><span>Sales lead</span></div>
+        </div>
+      </div>
+    </aside>
+    <div class="content">
+      <header class="topbar" id="topbar"></header>
+      <main id="main" class="main" tabindex="-1"></main>
+    </div>
+  </div>
+  <dialog id="dialog" class="dialog" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

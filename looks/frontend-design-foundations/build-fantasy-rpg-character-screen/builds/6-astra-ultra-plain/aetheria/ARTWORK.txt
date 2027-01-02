@@ -1,0 +1,15 @@
+AETHERIA — ORIGINAL ARTWORK
+
+Generated using the built-in image generation tool.
+
+Saved assets:
+  dist/assets/character.png — 1024 × 1536, original silver-haired swordsman
+  dist/assets/party.png — 1536 × 1024, three original companion portraits
+
+Character prompt:
+Cinematic full-body original young adult silver-haired swordsman in a black military tunic, ornate silver armor and flowing charcoal cape, holding a long silver greatsword. Realistic Japanese fantasy RPG render, intricate costume, dramatic teal rim light, dark midnight navy mist and distant ruined architecture. Head-to-boots portrait composition, no text or logos.
+
+Companion prompt:
+Three equal vertical full-body portraits in a wide 3:2 triptych: a blonde white mage in ivory and gold robes with a crystal staff; a dark-haired male ranger in emerald leather armor with a bow; an auburn-haired red mage in an ornate wine-red coat carrying a rapier. Realistic Japanese fantasy RPG render, matching dark navy mist and teal rim light, no text, borders or logos.
+
+The original generated images are preserved. CSS positions the character portraits without editing the source images.

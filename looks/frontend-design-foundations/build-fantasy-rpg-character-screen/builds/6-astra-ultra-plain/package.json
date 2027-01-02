@@ -1,0 +1,5 @@
+{
+  "name": "aetheria-workspace",
+  "private": true,
+  "scripts": { "dev": "node aetheria/server.mjs", "start": "node aetheria/server.mjs", "check": "node --check aetheria/dist/app.js" }
+}

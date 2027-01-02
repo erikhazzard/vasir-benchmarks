@@ -1,0 +1,1 @@
+{"name":"aetheria-character","version":"1.0.0","private":true,"description":"An original fantasy RPG character screen","scripts":{"dev":"python3 -m http.server 4173 --directory dist","check":"node --check dist/app.js"}}

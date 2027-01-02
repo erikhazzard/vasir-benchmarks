@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#203e35">
+  <meta name="description" content="Fieldwork sales workspace. Manage contacts, track deals, and keep relationship notes together.">
+  <title>Contacts · Fieldwork</title>
+  <link rel="icon" href="assets/fieldwork.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="record-views.css">
+  <script defer src="data.js"></script>
+  <script defer src="icons.js"></script>
+  <script defer src="companies.js"></script>
+  <script defer src="forms.js"></script>
+  <script defer src="record-views.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#view">Skip to content</a>
+  <div id="backdrop" data-action="close-sidebar"></div>
+  <aside id="sidebar" aria-label="Workspace navigation"></aside>
+  <div class="workspace">
+    <header id="topbar"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+  <dialog id="modal"></dialog>
+  <div id="floating"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "aetherbound-character-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node aetherbound/server.mjs",
+    "start": "node aetherbound/server.mjs",
+    "build": "node aetherbound/verify.mjs",
+    "check": "node aetherbound/verify.mjs"
+  }
+}
